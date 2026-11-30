@@ -8,6 +8,88 @@ import { insecables } from "@/lib/typographie";
 import { prenom } from "@/lib/prenom";
 import Image from "next/image";
 
+type Personne = (typeof temoignagesImmersion)[number];
+
+/* Leur `color(srgb 1 1 1 / 0.04)`, rendu aux deux thèmes. `color-mix` sur
+   `currentColor` donne du clair sur le sombre et du sombre sur le clair sans
+   qu'on écrive deux valeurs : c'est déjà l'adaptation faite pour le panneau
+   des menus relevé chez eux, et elle est écrite dans `AGENTS.md`. */
+const FOND = {
+  backgroundColor: "color-mix(in srgb, currentColor 4%, transparent)",
+};
+
+/** La carte, cliquable ou non : voir plus bas pour chaque valeur. */
+const CARTE =
+  "relief-verre flex h-full flex-col justify-between rounded-[25px] px-[18px] py-5 text-left text-foreground";
+
+/** Le contenu d'une carte : le portrait, le nom, la citation, le résultat. */
+function CorpsCarte({ personne }: { personne: Personne }) {
+  return (
+    <>
+      <div className="flex flex-col gap-4">
+        <div className="flex items-center gap-3">
+          {/* `rounded-full` sur une photo de profil : la seule exception
+              que la règle des 5 px autorise depuis toujours. */}
+          <Image
+            src={personne.portrait}
+            alt={`Portrait de ${personne.nom}`}
+            width={96}
+            height={96}
+            loading="lazy"
+            className="size-11 shrink-0 rounded-full object-cover"
+          />
+
+          <div className="min-w-0">
+            {/* Le nom complet quand il existe, sur demande de Rémy, et
+                les trois cartes du hero suivent les vingt-deux de la
+                galerie : ce sont les mêmes entretiens, et deux façons de
+                nommer les mêmes gens sur une seule page se lisent comme
+                une inattention. Le titre de la vidéo garde le prénom,
+                lui : il annonce une conversation, pas une fiche. */}
+            <p className="font-medium">{personne.nom}</p>
+            {/* Une seule ligne, comme leur `u-text-clamp-1` : dans une
+                rangée de trois, un métier qui passe à deux lignes décale
+                la citation de sa voisine et le peigne est perdu.
+                `text-white/50`, leur `text-a50`. */}
+            <p className="line-clamp-1 text-sm text-muted-foreground">
+              {personne.metier}
+            </p>
+          </div>
+        </div>
+
+        {/* Les guillemets français sont dans le contenu, et `insecables`
+            y pose l'espace qui va avec : sans elle, un « peut finir seul
+            en bout de ligne. */}
+        <blockquote className="text-[0.9375em] leading-relaxed font-medium text-pretty">
+          {insecables(`« ${personne.citation} »`)}
+        </blockquote>
+      </div>
+
+      {/* La ligne du résultat, leur `hero_review__data` : le chiffre en
+          gros, sa légende en petit et atténuée, sur la même ligne et
+          calés sur la même base.
+
+          **Le `pt-6` n'est pas un `mt-*`.** Le bloc est déjà poussé en
+          bas par `justify-between` ; une marge haute automatique entrerait
+          en conflit avec elle, et c'est la règle que le dépôt écrit déjà
+          pour `mt-auto`.
+
+          Le chiffre et sa légende viennent de l'accroche déjà relue dans
+          `temoignages`, coupée en deux dans `contenu/immersion.ts` et
+          jamais réécrite : ce sont les mots de Rémy, et chaque chiffre
+          qu'ils portent est prononcé dans l'entretien. */}
+      <p className="flex items-baseline gap-2 pt-6">
+        <span className="titre text-2xl tracking-tight sm:text-3xl">
+          {insecables(personne.chiffre)}
+        </span>
+        <span className="text-sm text-muted-foreground">
+          {insecables(personne.legende)}
+        </span>
+      </p>
+    </>
+  );
+}
+
 /**
  * Les trois cartes de témoignage court, dans le hero.
  *
@@ -53,7 +135,24 @@ import Image from "next/image";
  * la marque de quelqu'un. La pastille est donc absente tant que les trois
  * fichiers n'existent pas.
  */
-export function CartesTemoignage() {
+export function CartesTemoignage({
+  fenetre = true,
+  bordure = false,
+}: {
+  /**
+   * `false` : la carte ne s'ouvre pas et ne grossit pas au survol, sur la
+   * page de préparation de Course modèle (`/inside-formateurs`, Rémy, 30
+   * novembre 2026), qui montre déjà les entretiens plus bas. Le dessin est
+   * le même.
+   */
+  fenetre?: boolean;
+  /**
+   * Le filet de la carte grise de la confirmation B (1 px, `#cdcdcd`)
+   * autour de chaque carte, sur la page de préparation (Rémy, 30 novembre
+   * 2026). Ailleurs, la carte n'a que son relief.
+   */
+  bordure?: boolean;
+} = {}) {
   return (
     <ul /* Pas de marge haute : l'écart avec la vidéo est tenu par le
          rembourrage de la section, à un seul endroit. Les deux s'ajoutaient. */
@@ -86,6 +185,14 @@ export function CartesTemoignage() {
               Un `button` et non un lien : ça n'emmène nulle part, ça ouvre une
               fenêtre. Et la carte entière est la cible, donc pas de bouton à
               l'intérieur, ce serait une cible dans une cible. */}
+          {!fenetre ? (
+            <div
+              style={FOND}
+              className={`${CARTE}${bordure ? " border border-[#cdcdcd]" : ""}`}
+            >
+              <CorpsCarte personne={personne} />
+            </div>
+          ) : (
           <ModaleAvis
             precharge={personne.id}
             titre={`Entretien avec ${prenom(personne.nom)}`}
@@ -93,15 +200,7 @@ export function CartesTemoignage() {
             declencheur={
           <button
             type="button"
-            style={{
-              /* Leur `color(srgb 1 1 1 / 0.04)`, rendu aux deux thèmes.
-                 `color-mix` sur `currentColor` donne du clair sur le sombre et
-                 du sombre sur le clair sans qu'on écrive deux valeurs : c'est
-                 déjà l'adaptation faite pour le panneau des menus relevé chez
-                 eux, et elle est écrite dans `AGENTS.md`. */
-              backgroundColor:
-                "color-mix(in srgb, currentColor 4%, transparent)",
-            }}
+            style={FOND}
             /* `grossit-au-survol` : la même règle que les gélules du hero, dans
                `globals.css`, sur demande de Rémy. Deux pour cent et non quatre :
                une carte fait trois cent cinquante pixels, la proportion des
@@ -111,68 +210,9 @@ export function CartesTemoignage() {
                Le `brightness` du survol reste, et les deux transitions sont
                écrites séparément : celle de l'échelle vit dans `globals.css`
                avec sa garde de mouvement réduit, celle de la couleur ici. */
-            className="relief-verre grossit-au-survol flex h-full flex-col justify-between rounded-[25px] px-[18px] py-5 text-left text-foreground transition-colors hover:brightness-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            className={`${CARTE} grossit-au-survol transition-colors hover:brightness-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring`}
           >
-            <div className="flex flex-col gap-4">
-              <div className="flex items-center gap-3">
-                {/* `rounded-full` sur une photo de profil : la seule exception
-                    que la règle des 5 px autorise depuis toujours. */}
-                <Image
-                  src={personne.portrait}
-                  alt={`Portrait de ${personne.nom}`}
-                  width={96}
-                  height={96}
-                  loading="lazy"
-                  className="size-11 shrink-0 rounded-full object-cover"
-                />
-
-                <div className="min-w-0">
-                  {/* Le nom complet quand il existe, sur demande de Rémy, et
-                      les trois cartes du hero suivent les vingt-deux de la
-                      galerie : ce sont les mêmes entretiens, et deux façons de
-                      nommer les mêmes gens sur une seule page se lisent comme
-                      une inattention. Le titre de la vidéo garde le prénom,
-                      lui : il annonce une conversation, pas une fiche. */}
-                  <p className="font-medium">{personne.nom}</p>
-                  {/* Une seule ligne, comme leur `u-text-clamp-1` : dans une
-                      rangée de trois, un métier qui passe à deux lignes décale
-                      la citation de sa voisine et le peigne est perdu.
-                      `text-white/50`, leur `text-a50`. */}
-                  <p className="line-clamp-1 text-sm text-muted-foreground">
-                    {personne.metier}
-                  </p>
-                </div>
-              </div>
-
-              {/* Les guillemets français sont dans le contenu, et `insecables`
-                  y pose l'espace qui va avec : sans elle, un « peut finir seul
-                  en bout de ligne. */}
-              <blockquote className="text-[0.9375em] leading-relaxed font-medium text-pretty">
-                {insecables(`« ${personne.citation} »`)}
-              </blockquote>
-            </div>
-
-            {/* La ligne du résultat, leur `hero_review__data` : le chiffre en
-                gros, sa légende en petit et atténuée, sur la même ligne et
-                calés sur la même base.
-
-                **Le `pt-6` n'est pas un `mt-*`.** Le bloc est déjà poussé en
-                bas par `justify-between` ; une marge haute automatique entrerait
-                en conflit avec elle, et c'est la règle que le dépôt écrit déjà
-                pour `mt-auto`.
-
-                Le chiffre et sa légende viennent de l'accroche déjà relue dans
-                `temoignages`, coupée en deux dans `contenu/immersion.ts` et
-                jamais réécrite : ce sont les mots de Rémy, et chaque chiffre
-                qu'ils portent est prononcé dans l'entretien. */}
-            <p className="flex items-baseline gap-2 pt-6">
-              <span className="titre text-2xl tracking-tight sm:text-3xl">
-                {insecables(personne.chiffre)}
-              </span>
-              <span className="text-sm text-muted-foreground">
-                {insecables(personne.legende)}
-              </span>
-            </p>
+            <CorpsCarte personne={personne} />
           </button>
             }
           >
@@ -180,6 +220,7 @@ export function CartesTemoignage() {
                 `EntretienCharge`. */}
             <EntretienCharge id={personne.id} />
           </ModaleAvis>
+          )}
           </Apparition>
         </li>
         );

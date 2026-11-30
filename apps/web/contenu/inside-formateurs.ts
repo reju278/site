@@ -42,30 +42,6 @@ export const plateformeInsideFormateurs = {
   },
 } as const;
 
-/** Les trois témoignages courts, sous la vidéo, relevés sur la page source. */
-export const temoignagesInsideFormateurs = [
-  {
-    nom: "Roland Buffet",
-    metier: "Formateur dans le Bâtiment",
-    citation:
-      "C'est incroyable comme c'est mathématique [...]. Je suis épaté par leur capacité à accompagner",
-    portrait: "/immersion/temoignage-roland-buffet.jpg",
-  },
-  {
-    nom: "Valérie Di Falco",
-    metier: "Psychologue clinicienne",
-    citation: "C'est l'explosion, j'ai presque doublé mon nombre de client.",
-    portrait: "/immersion/temoignage-valerie-di-falco.jpg",
-  },
-  {
-    nom: "Christian Joyce",
-    metier: "Formateur en société de nettoyage",
-    citation:
-      "Grâce à Rémy, j'ai pu réaliser plus de 160'000€ en commençant de zéro",
-    portrait: "/immersion/temoignage-christian-joyce.jpg",
-  },
-] as const;
-
 export const modeleInsideFormateurs = {
   titre: "Extrait de Formation : Présentation du modèle de Funnels Club",
   video: {

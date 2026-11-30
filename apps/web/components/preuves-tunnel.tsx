@@ -1,9 +1,7 @@
-import { MurCommunaute } from "@/components/mur-communaute";
 import { PileEntretiens } from "@/components/pile-entretiens";
 import { SectionEquipe } from "@/components/section-equipe";
-import { TitreRoulant } from "@/components/titre-roulant";
+import { SectionMur } from "@/components/section-mur";
 import { entretiensPile } from "@/contenu/entretiens-pile";
-import { confirmationThanks } from "@/contenu/thanks";
 
 /**
  * La suite de `/thanks` à partir de Roland : les entretiens, le mur de la
@@ -49,18 +47,7 @@ export function PreuvesTunnel({
           puis ce que les membres écrivent au quotidien, puis qui les
           accompagne. Les mêmes composants, pour que les deux confirmations
           ne divergent pas. */}
-      <div className="pt-16 sm:pt-20">
-        {/* Le mur sans ses portraits flottants ni son en-tête, retirés ici
-            sur demande de Rémy, et sous un titre à lui, qu'il a dicté. */}
-        <div className="mx-auto max-w-3xl px-5 pb-8 text-center sm:pb-10">
-          <TitreRoulant
-            as="h2"
-            segments={[{ texte: confirmationThanks.titreMur }]}
-            className="titre text-[1.625rem] text-balance text-foreground sm:text-4xl"
-          />
-        </div>
-        <MurCommunaute defilant entete={false} />
-      </div>
+      <SectionMur />
 
       <SectionEquipe />
     </>

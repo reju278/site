@@ -2806,7 +2806,15 @@ sans titre), et la confirmation garde sa bannière sans pied de page :
   Wistia tels quels** (`natif`, Rémy, 30 novembre 2026) : ni carte blanche
   autour, ni affiche ni bouton à nous, l'ombre légère de la confirmation B
   dessous. Chacun ne se charge qu'à l'approche de l'écran (`loading="lazy"`) :
-  un seul part à l'ouverture. Les trois témoignages gardent leur carte. Ses textes
+  un seul part à l'ouverture. **Sous la vidéo, les trois cartes de
+  `/immersion`** (`CartesTemoignage fenetre={false} bordure`, Rémy) : le
+  résultat en gros, sans la fenêtre de l'entretien ni le grossissement au
+  survol, cernées du filet de la carte grise de la confirmation B. **En bas,
+  le mur de la communauté puis « Notre équipe »** (`SectionMur`,
+  `SectionEquipe`, sortis de `PreuvesTunnel`). Sur téléphone, les trois
+  pastilles du haut tiennent sur une rangée (trois cases, la coche au-dessus),
+  et le bouton de la fiche sur une ligne (19 px gardés, sans espacement des
+  lettres, à 8 px des bords : dès 354 px d'écran). Ses textes
   sont ceux de la page source et non ceux de `/immersion`, qui s'en est
   éloignée sur demande de Rémy ; portraits et affiches sont les mêmes
   fichiers. **C'est l'étape #5 de Course modèle dans le CRM** (« Page de

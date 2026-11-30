@@ -1,7 +1,10 @@
 import { BoutonGenesis } from "@/components/bouton-genesis";
+import { CartesTemoignage } from "@/components/cartes-temoignage";
 import { CompteurVue } from "@/components/compteur-vue";
 import { LecteurVideo } from "@/components/lecteur-video";
 import { LogoFunnels } from "@/components/logo-funnels";
+import { SectionEquipe } from "@/components/section-equipe";
+import { SectionMur } from "@/components/section-mur";
 import {
   ancresInsideFormateurs,
   avisInsideFormateurs,
@@ -9,7 +12,6 @@ import {
   identiteInsideFormateurs,
   modeleInsideFormateurs,
   plateformeInsideFormateurs,
-  temoignagesInsideFormateurs,
 } from "@/contenu/inside-formateurs";
 import { temoignages } from "@/contenu/site";
 import { insecables } from "@/lib/typographie";
@@ -41,9 +43,6 @@ export const metadata: Metadata = {
   description: identiteInsideFormateurs.description,
   alternates: { canonical: "https://go.funnels.club/inside-formateurs" },
 };
-
-/** La carte blanche à ombre douce de la confirmation : les témoignages. */
-const CARTE = "bg-white p-4 shadow-[0_0_39px_-8px_rgba(0,0,0,0.15)] sm:p-7";
 
 /** L'ombre légère sous une vidéo, celle de la confirmation B. */
 const OMBRE = "shadow-[0_6px_24px_-8px_rgba(0,0,0,0.22)]";
@@ -98,11 +97,15 @@ export default function InsideFormateurs() {
       {/* LA PLATEFORME : le titre, ses trois points, la vidéo. */}
       <section id="programme" className={`${SECTION} pt-8 sm:pt-12`}>
         <h1 className={TITRE}>{insecables(plateforme.titre)}</h1>
-        <ul className="mt-5 flex flex-wrap justify-center gap-2.5 sm:mt-6 sm:gap-4">
+        {/* Sur une seule rangée, ordinateur comme téléphone (Rémy). Sur
+            téléphone, trois cases égales, la coche au-dessus du mot : à une
+            ligne chacune, elles ne tiennent pas en 335 px, même à 11,5 px
+            (mesuré : 375 px). */}
+        <ul className="mt-5 grid grid-cols-3 gap-2 sm:mt-6 sm:flex sm:flex-wrap sm:justify-center sm:gap-4">
           {plateforme.points.map((point) => (
             <li
               key={point}
-              className="flex items-center gap-2 bg-white px-3.5 py-2 text-[15px] font-bold shadow-[0_0_24px_-8px_rgba(0,0,0,0.18)] sm:text-[17px]"
+              className="flex flex-col items-center justify-center gap-1 bg-white px-2 py-2 text-center text-[13px] leading-tight font-bold shadow-[0_0_24px_-8px_rgba(0,0,0,0.18)] sm:flex-row sm:gap-2 sm:px-3.5 sm:text-left sm:text-[17px] sm:leading-normal"
             >
               <CircleCheck
                 aria-hidden
@@ -126,34 +129,13 @@ export default function InsideFormateurs() {
         </div>
       </section>
 
-      {/* LES TROIS TÉMOIGNAGES, sous la vidéo : le portrait, le nom, le
-          métier en bleu, la citation. */}
+      {/* LES TROIS TÉMOIGNAGES, sous la vidéo : les cartes de `/immersion`
+          (Rémy, 30 novembre 2026), le résultat de chacun en gros, **sans la
+          fenêtre de l'entretien** qu'elles y ouvrent : la carte ne se clique
+          pas et ne grossit pas au survol. Les entretiens sont plus bas. Le
+          filet de la carte grise de la confirmation B autour (Rémy). */}
       <section aria-label="Témoignages" className={`${SECTION} pt-8 sm:pt-10`}>
-        <ul className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-3">
-          {temoignagesInsideFormateurs.map((t) => (
-            <li
-              key={t.nom}
-              className={`${CARTE} flex flex-col items-center gap-2 text-center`}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element -- un portrait servi tel quel */}
-              <img
-                src={t.portrait}
-                alt=""
-                width={83}
-                height={83}
-                loading="lazy"
-                className="size-[72px] rounded-full object-cover sm:size-[83px]"
-              />
-              <p className="titre mt-1 text-xl leading-tight sm:text-[1.375rem]">
-                {t.nom}
-              </p>
-              <p className="text-[15px] text-[var(--genesis-bleu)]">{t.metier}</p>
-              <p className="text-[16px] leading-[1.5] text-pretty">
-                « {insecables(t.citation)} »
-              </p>
-            </li>
-          ))}
-        </ul>
+        <CartesTemoignage fenetre={false} bordure />
       </section>
 
       {/* LE MODÈLE : la vidéo, la fiche, le schéma. */}
@@ -174,7 +156,10 @@ export default function InsideFormateurs() {
           <BoutonGenesis
             href={modele.fiche.href}
             nouvelOnglet
-            className="w-full flex-col gap-1 sm:w-fit sm:min-w-[26rem] sm:px-12"
+            // Sur une ligne sur téléphone (Rémy) : à 19 px, le plancher du
+            // bouton, sans l'espacement des lettres et à 8 px des bords, le
+            // libellé tient dès 354 px d'écran (mesuré : 298 px).
+            className="w-full flex-col gap-1 max-sm:px-2 max-sm:tracking-normal sm:w-fit sm:min-w-[26rem] sm:px-12"
           >
             {modele.fiche.libelle}
             <span className="font-[family-name:var(--font-genesis)] text-[14px] font-normal tracking-normal normal-case opacity-90">
@@ -198,7 +183,9 @@ export default function InsideFormateurs() {
       {/* LE COACHING : le texte, puis les deux extraits côte à côte. */}
       <section id="coaching" className={`${SECTION} pt-14 sm:pt-20`}>
         <h2 className={TITRE}>{insecables(coaching.titre)}</h2>
-        <p className="mx-auto mt-4 max-w-[36rem] text-center text-[17px] leading-[1.6] text-pretty sm:text-xl">
+        {/* Sur deux lignes égales sur ordinateur (Rémy) : 46 rem de large,
+            lignes équilibrées (mesuré : 699 et 669 px). */}
+        <p className="mx-auto mt-4 max-w-[36rem] text-center text-[17px] leading-[1.6] text-pretty sm:max-w-[46rem] sm:text-xl sm:text-balance">
           {coaching.texte.map((morceau, i) =>
             typeof morceau === "string" ? (
               <Fragment key={i}>{insecables(morceau)}</Fragment>
@@ -227,7 +214,9 @@ export default function InsideFormateurs() {
       {/* LES ENTRETIENS : les quatorze de la page source, deux par rangée. */}
       <section id="avis" className={`${SECTION} pt-14 sm:pt-20`}>
         <h2 className={TITRE}>{insecables(avis.titre)}</h2>
-        <p className="mx-auto mt-3 max-w-[36rem] text-center text-[17px] leading-[1.6] text-pretty sm:text-xl">
+        {/* Sur une ligne sur ordinateur (Rémy) : sans la largeur maximale,
+            la phrase tient dans la colonne. */}
+        <p className="mx-auto mt-3 max-w-[36rem] text-center text-[17px] leading-[1.6] text-pretty sm:max-w-none sm:text-xl">
           {insecables(avis.sousTitre)}
         </p>
         <div className="mt-6 grid grid-cols-1 gap-4 sm:mt-8 sm:gap-5 md:grid-cols-2">
@@ -251,6 +240,15 @@ export default function InsideFormateurs() {
           })}
         </div>
       </section>
+
+      {/* LE MUR DE LA COMMUNAUTÉ, sous les vidéos (Rémy, 30 novembre 2026) :
+          celui des confirmations, « Quelques résultats clients partagés dans
+          notre groupe privé ». */}
+      <SectionMur />
+
+      {/* « Notre équipe », sous le mur, dans l'ordre des confirmations
+          (Rémy, 30 novembre 2026). */}
+      <SectionEquipe />
     </main>
   );
 }
