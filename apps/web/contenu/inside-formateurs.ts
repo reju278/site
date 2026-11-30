@@ -24,12 +24,16 @@ export const identiteInsideFormateurs = {
     "La plateforme de formation, le modèle de Funnels Club, des extraits de coaching et les histoires des membres accompagnés.",
 } as const;
 
-/** Les quatre ancres du haut, dans l'ordre de la page source. */
+/**
+ * Les quatre ancres du haut, **dans l'ordre de la page** (Rémy, 30 novembre
+ * 2026) : la page source mettait Avis avant Coaching, que la page montre
+ * pourtant d'abord.
+ */
 export const ancresInsideFormateurs = [
   { id: "programme", libelle: "Programme" },
   { id: "strategie", libelle: "Stratégie" },
-  { id: "avis", libelle: "Avis" },
   { id: "coaching", libelle: "Coaching" },
+  { id: "avis", libelle: "Avis" },
 ] as const;
 
 export const plateformeInsideFormateurs = {

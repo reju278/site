@@ -3,6 +3,7 @@ import { CartesTemoignage } from "@/components/cartes-temoignage";
 import { CompteurVue } from "@/components/compteur-vue";
 import { LecteurVideo } from "@/components/lecteur-video";
 import { LogoFunnels } from "@/components/logo-funnels";
+import { NavAncres } from "@/components/nav-ancres";
 import { SectionEquipe } from "@/components/section-equipe";
 import { SectionMur } from "@/components/section-mur";
 import {
@@ -69,7 +70,8 @@ export default function InsideFormateurs() {
           (Rémy, 30 novembre 2026) : la visite compte sous `preparation`. */}
       <CompteurVue tunnel="course-modele" etape="preparation" />
       {/* La barre du haut de la page source : le logo, puis les quatre
-          ancres. Collée en haut, sur le fond du tunnel. */}
+          ancres, dans l'ordre de la page, l'onglet actif souligné en bleu.
+          Collée en haut, sur le fond du tunnel. */}
       <nav
         aria-label="Sections de la page"
         className="sticky top-0 z-30 border-b border-black/10 bg-[var(--genesis-fond)]"
@@ -79,18 +81,12 @@ export default function InsideFormateurs() {
             <LogoFunnels className="size-[18px]" />
             <span className="max-sm:sr-only">Funnels.club</span>
           </span>
-          <ul className="flex items-center gap-3.5 font-[family-name:var(--font-genesis-bouton)] text-[12px] font-bold tracking-[0.04em] uppercase sm:gap-7 sm:text-[13px]">
-            {ancresInsideFormateurs.map((ancre) => (
-              <li key={ancre.id}>
-                <a
-                  href={`#${ancre.id}`}
-                  className="underline-offset-4 hover:text-[var(--genesis-bleu)] hover:underline"
-                >
-                  {ancre.libelle}
-                </a>
-              </li>
-            ))}
-          </ul>
+          {/* L'onglet de la section où l'on est, au clic comme au défilement
+              (Rémy) : `NavAncres`. */}
+          <NavAncres
+            ancres={ancresInsideFormateurs}
+            className="flex items-center gap-3.5 font-[family-name:var(--font-genesis-bouton)] text-[12px] font-bold tracking-[0.04em] uppercase sm:gap-7 sm:text-[13px]"
+          />
         </div>
       </nav>
 
@@ -98,18 +94,21 @@ export default function InsideFormateurs() {
       <section id="programme" className={`${SECTION} pt-8 sm:pt-12`}>
         <h1 className={TITRE}>{insecables(plateforme.titre)}</h1>
         {/* Sur une seule rangée, ordinateur comme téléphone (Rémy). Sur
-            téléphone, trois cases égales, la coche au-dessus du mot : à une
-            ligne chacune, elles ne tiennent pas en 335 px, même à 11,5 px
-            (mesuré : 375 px). */}
-        <ul className="mt-5 grid grid-cols-3 gap-2 sm:mt-6 sm:flex sm:flex-wrap sm:justify-center sm:gap-4">
+            téléphone, **un bandeau blanc, trois mots sur une ligne chacun,
+            séparés par un filet, sans la coche** (Rémy) : à 12 px, les trois
+            mots font 290 px pour 335 disponibles à 375 px d'écran (mesuré).
+            La taille suit la largeur de l'écran (12 px à 375, 13 px dès
+            406), pour tenir aussi sur un téléphone de 360 px. Sur
+            ordinateur, les trois pastilles de toujours, coche comprise. */}
+        <ul className="mt-5 flex divide-x divide-black/[0.08] bg-white shadow-[0_0_24px_-8px_rgba(0,0,0,0.18)] sm:mt-6 sm:flex-wrap sm:justify-center sm:gap-4 sm:divide-x-0 sm:bg-transparent sm:shadow-none">
           {plateforme.points.map((point) => (
             <li
               key={point}
-              className="flex flex-col items-center justify-center gap-1 bg-white px-2 py-2 text-center text-[13px] leading-tight font-bold shadow-[0_0_24px_-8px_rgba(0,0,0,0.18)] sm:flex-row sm:gap-2 sm:px-3.5 sm:text-left sm:text-[17px] sm:leading-normal"
+              className="flex flex-auto items-center justify-center gap-2 px-1.5 py-3 text-[clamp(11px,3.2vw,13px)] font-bold whitespace-nowrap sm:flex-none sm:bg-white sm:px-3.5 sm:py-2 sm:text-[17px] sm:shadow-[0_0_24px_-8px_rgba(0,0,0,0.18)]"
             >
               <CircleCheck
                 aria-hidden
-                className="size-[18px] shrink-0 text-[var(--genesis-bleu)]"
+                className="size-[18px] shrink-0 text-[var(--genesis-bleu)] max-sm:hidden"
                 strokeWidth={2.25}
               />
               {point}

@@ -2811,9 +2811,16 @@ sans titre), et la confirmation garde sa bannière sans pied de page :
   résultat en gros, sans la fenêtre de l'entretien ni le grossissement au
   survol, cernées du filet de la carte grise de la confirmation B. **En bas,
   le mur de la communauté puis « Notre équipe »** (`SectionMur`,
-  `SectionEquipe`, sortis de `PreuvesTunnel`). Sur téléphone, les trois
-  pastilles du haut tiennent sur une rangée (trois cases, la coche au-dessus),
-  et le bouton de la fiche sur une ligne (19 px gardés, sans espacement des
+  `SectionEquipe`, sortis de `PreuvesTunnel`). **La barre du haut suit la
+  page** (`NavAncres`, `components/nav-ancres.tsx`, Rémy) : ancres dans
+  l'ordre de la page (Programme, Stratégie, Coaching, Avis), l'onglet de la
+  section où l'on est en bleu souligné, au clic comme au défilement (la
+  dernière section dont le haut est passé sous la barre ; un clic tient son
+  onglet pendant le défilement qu'il lance). Testé dans Chrome : l'onglet
+  d'arrière-plan de l'aperçu ne déclenche pas d'événements de défilement.
+  Sur téléphone, les trois pastilles du haut sont un bandeau blanc, trois
+  mots sur une ligne chacun séparés d'un filet, sans la coche (12 px à
+  375 px d'écran, la taille suit la largeur), et le bouton de la fiche sur une ligne (19 px gardés, sans espacement des
   lettres, à 8 px des bords : dès 354 px d'écran). Ses textes
   sont ceux de la page source et non ceux de `/immersion`, qui s'en est
   éloignée sur demande de Rémy ; portraits et affiches sont les mêmes
