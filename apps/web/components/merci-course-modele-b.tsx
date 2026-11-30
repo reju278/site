@@ -1,4 +1,3 @@
-import { BoutonGenesis } from "@/components/bouton-genesis";
 import { CompteurReservationAppel } from "@/components/compteur-reservation-appel";
 import { CompteurVue } from "@/components/compteur-vue";
 import { LecteurVideo } from "@/components/lecteur-video";
@@ -18,7 +17,8 @@ const CARTE = "bg-white p-4 shadow-[0_0_39px_-8px_rgba(0,0,0,0.15)] sm:p-7";
  * `go.funnels.club/course-modele/thanks/mu2go`, sur demande de Rémy le 30
  * novembre 2026 : **la page `funnels.club/thanks-demo`**, textes au mot près,
  * **au dessin de la version A** (fond, titres, gélule rouge, carte blanche,
- * lecteur carré, bouton bleu du tunnel).
+ * lecteur carré), **sauf la carte de la page de préparation**, qui garde
+ * celui de la démonstration pour mettre son bouton en avant (Rémy).
  *
  * Plus courte que la A : un titre, la consigne dans la gélule, la vidéo de
  * confirmation (« Confirmation appel visioconférence », à la place de celle
@@ -73,16 +73,23 @@ export function MerciCourseModeleB() {
             natif
             carre
           />
-          <p className="mt-6 border-t border-black/10 pt-6 text-center text-[17px] leading-[1.6] text-pretty sm:mt-8 sm:pt-8 sm:text-xl">
+          {/* Sans filet entre la vidéo et l'avertissement, sur demande de
+              Rémy. */}
+          <p className="mt-6 text-center text-[17px] leading-[1.6] text-pretty sm:mt-8 sm:text-xl">
             <strong className="font-bold text-[#dc2626]">{important.mot}</strong>{" "}
             {insecables(important.texte)}
           </p>
         </div>
       </section>
 
-      {/* La page de préparation : le texte et le bouton bleu du tunnel. */}
+      {/* **La page de préparation, mise en avant comme sur la page de
+          démonstration**, sur demande de Rémy : sa carte grise bordée et son
+          gros bouton jaune, à leurs couleurs à elle (relevées le 30 novembre
+          2026 : fond #f8f8f8, bordure #cdcdcd, rayon 10 px ; bouton #f8cd5f,
+          filet noir à 14 %, rayon 5 px, texte foncé en serif gras). C'est
+          l'écart voulu au dessin du tunnel, et le seul de la page. */}
       <section className="mx-auto max-w-[960px] px-5 pt-6 sm:px-8 sm:pt-8">
-        <div className={`${CARTE} flex flex-col items-center gap-6 text-center`}>
+        <div className="flex flex-col items-center gap-6 rounded-[10px] border border-[#cdcdcd] bg-[#f8f8f8] px-4 py-7 text-center sm:gap-7 sm:px-10 sm:py-9">
           <p className="text-[17px] leading-[1.6] text-pretty sm:text-xl">
             {preparation.map((morceau, i) =>
               typeof morceau === "string" ? (
@@ -96,13 +103,15 @@ export function MerciCourseModeleB() {
               ),
             )}
           </p>
-          <BoutonGenesis
+          <a
             href={CHEMIN_INSIDE_FORMATEURS}
-            nouvelOnglet
-            className="w-full sm:w-fit sm:min-w-[28rem] sm:px-12"
+            target="_blank"
+            rel="noopener"
+            className="titre flex min-h-16 w-full items-center justify-center rounded-[5px] border border-black/[0.14] bg-[#f8cd5f] px-6 py-3 text-center text-[22px] leading-tight font-bold text-[#1a1a1a] transition-[filter,scale] duration-150 hover:brightness-[0.97] active:brightness-95 motion-safe:active:scale-[0.98] sm:min-h-[4.5rem] sm:w-fit sm:min-w-[32rem] sm:px-12 sm:text-[28px]"
           >
             {bouton}
-          </BoutonGenesis>
+            <span className="sr-only"> (nouvel onglet)</span>
+          </a>
         </div>
       </section>
     </main>
