@@ -23,17 +23,18 @@ import { Fragment } from "react";
  * ClickFunnels du même nom, **à peu près telle quelle**, dans le même ordre
  * (la plateforme, trois témoignages, le modèle, le coaching, les
  * entretiens), mais **au dessin de la confirmation de Course modèle** : fond
- * et titres du tunnel, cartes blanches à ombre douce, lecteurs carrés,
- * bouton bleu à angles droits. Le bouton de la confirmation B y mène.
+ * et titres du tunnel, lecteurs carrés, bouton bleu à angles droits. Le
+ * bouton de la confirmation B y mène.
  *
  * **C'est l'étape #5 de Course modèle dans le CRM** (« Page de
  * préparation », `funnels.ts`) : ses visites s'y comptent sous l'étape
  * `preparation`, déclarée dans `ETAPES_MESUREES`.
  *
- * **Un seul lecteur Wistia chargé d'office**, celui de la plateforme, en
- * haut. Les dix-sept autres vidéos sont une affiche et un bouton à nous,
- * l'iframe ne venant qu'au clic : dix-huit lecteurs natifs pèseraient
- * quelque neuf mégaoctets (voir `AGENTS.md`, `/immersion`).
+ * **Les vidéos sont les lecteurs Wistia tels quels** (Rémy, 30 novembre
+ * 2026) : ni carte blanche autour, ni affiche ni bouton à nous par-dessus,
+ * seulement l'ombre légère de la vidéo de la confirmation B. Chaque lecteur
+ * ne se charge qu'à l'approche de l'écran (`loading="lazy"` du mode
+ * `natif`) : les dix-huit ne partent pas à l'ouverture de la page.
  */
 export const metadata: Metadata = {
   title: { absolute: identiteInsideFormateurs.titrePage },
@@ -41,8 +42,11 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://go.funnels.club/inside-formateurs" },
 };
 
-/** La carte blanche à ombre douce de la confirmation. */
+/** La carte blanche à ombre douce de la confirmation : les témoignages. */
 const CARTE = "bg-white p-4 shadow-[0_0_39px_-8px_rgba(0,0,0,0.15)] sm:p-7";
+
+/** L'ombre légère sous une vidéo, celle de la confirmation B. */
+const OMBRE = "shadow-[0_6px_24px_-8px_rgba(0,0,0,0.22)]";
 
 /** Un titre de section, celui de la carte de la confirmation. */
 const TITRE =
@@ -109,7 +113,7 @@ export default function InsideFormateurs() {
             </li>
           ))}
         </ul>
-        <div className={`${CARTE} mt-6 sm:mt-8`}>
+        <div className={`${OMBRE} mt-6 sm:mt-8`}>
           <LecteurVideo
             id={plateforme.video.id}
             titre={plateforme.video.titre}
@@ -155,14 +159,15 @@ export default function InsideFormateurs() {
       {/* LE MODÈLE : la vidéo, la fiche, le schéma. */}
       <section id="strategie" className={`${SECTION} pt-14 sm:pt-20`}>
         <h2 className={TITRE}>{insecables(modele.titre)}</h2>
-        <div className={`${CARTE} mt-6 flex flex-col items-center gap-6 sm:mt-8`}>
-          <div className="w-full">
+        <div className="mt-6 flex flex-col items-center gap-6 sm:mt-8">
+          <div className={`${OMBRE} w-full`}>
             <LecteurVideo
               id={modele.video.id}
               titre={modele.video.titre}
               secondes={modele.video.secondes}
               affiche={`/temoignages/${modele.video.id}.jpg`}
               afficheAlt={modele.video.titre}
+              natif
               carre
             />
           </div>
@@ -204,13 +209,14 @@ export default function InsideFormateurs() {
         </p>
         <div className="mt-6 grid grid-cols-1 gap-4 sm:mt-8 sm:gap-5 md:grid-cols-2">
           {coaching.extraits.map((extrait) => (
-            <div key={extrait.id} className={CARTE}>
+            <div key={extrait.id} className={OMBRE}>
               <LecteurVideo
                 id={extrait.id}
                 titre={extrait.titre}
                 secondes={extrait.secondes}
                 affiche={`/temoignages/${extrait.id}.jpg`}
                 afficheAlt={extrait.titre}
+                natif
                 carre
               />
             </div>
@@ -230,13 +236,14 @@ export default function InsideFormateurs() {
             if (!t) return null;
             const titre = `Entretien avec ${t.nom}`;
             return (
-              <div key={id} className={CARTE}>
+              <div key={id} className={OMBRE}>
                 <LecteurVideo
                   id={id}
                   titre={titre}
                   secondes={t.secondes}
                   affiche={`/temoignages/${id}.jpg`}
                   afficheAlt={titre}
+                  natif
                   carre
                 />
               </div>

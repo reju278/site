@@ -78,9 +78,10 @@ export function MerciCourseModeleB() {
             carre
           />
         </div>
-        {/* Un peu plus petit que le corps de la page, pour tenir sur moins
-            de lignes (Rémy) : 15 px sur téléphone, 17 sur ordinateur. */}
-        <p className="mt-5 text-center text-[15px] leading-[1.55] text-pretty sm:mt-7 sm:text-[17px]">
+        {/* 15 px sur téléphone, pour tenir sur moins de lignes ; 22 px sur
+            ordinateur, où ses deux lignes font à peu près la largeur de la
+            vidéo (884 et 850 px sur 896, mesuré). Rémy, 30 novembre 2026. */}
+        <p className="mt-5 text-center text-[15px] leading-[1.55] text-pretty sm:mt-7 sm:text-[22px] sm:leading-[1.5]">
           <strong className="font-bold text-[#dc2626]">{important.mot}</strong>{" "}
           {insecables(important.texte)}
         </p>
@@ -95,7 +96,12 @@ export function MerciCourseModeleB() {
           jour). */}
       <section className="mx-auto max-w-[960px] px-5 pt-6 sm:px-8 sm:pt-8">
         <div className="flex flex-col items-center gap-6 rounded-[10px] border border-[#cdcdcd] bg-[#f8f8f8] px-4 py-7 text-center sm:gap-7 sm:px-10 sm:py-9">
-          <p className="text-[17px] leading-[1.6] text-pretty sm:text-xl">
+          {/* Mesuré (Rémy veut un texte « ultra optimisé ») : 19 px sur
+              ordinateur tiennent en trois lignes pleines, là où 20 px en
+              laissaient une quatrième pour « Funnels Club. » ; 16 px sur
+              téléphone, sept lignes comme à 15 ou 17 (les mots longs fixent
+              les coupures), au corps de lecture d'un téléphone. */}
+          <p className="text-[16px] leading-[1.55] text-pretty sm:text-[19px] sm:leading-[1.6]">
             {preparation.map((morceau, i) =>
               typeof morceau === "string" ? (
                 <Fragment key={i}>{insecables(morceau)}</Fragment>

@@ -2777,8 +2777,11 @@ sans titre), et la confirmation garde sa bannière sans pied de page :
   `TitreConfirmationForm`, son texte centré sur téléphone par `centre`), la
   vidéo « Confirmation appel visioconférence » (`iy1oc7x94s`, son affiche
   dans `public/temoignages`) **à même la page, une ombre légère dessous et
-  sans carte blanche**, puis l'avertissement, plus petit que le corps
-  (15 / 17 px) pour tenir sur moins de lignes (Rémy). **La carte de la page
+  sans carte blanche**, puis l'avertissement : 15 px sur téléphone pour
+  tenir sur moins de lignes, 22 px sur ordinateur, où ses deux lignes font à
+  peu près la largeur de la vidéo (Rémy, mesuré). Le texte de la carte de
+  préparation : 19 px sur ordinateur (trois lignes pleines, 20 px en
+  laissait une quatrième pour « Funnels Club. »), 16 px sur téléphone. **La carte de la page
   de préparation garde le dessin de la démonstration**, à la demande de
   Rémy, pour mettre son bouton en avant : carte grise bordée (#f8f8f8,
   bordure #cdcdcd, 10 px). C'est le seul écart au dessin du tunnel sur la
@@ -2796,8 +2799,11 @@ sans titre), et la confirmation garde sa bannière sans pied de page :
   Avis, Coaching), la plateforme et ses trois points, trois témoignages, le
   modèle (fiche et schéma), deux extraits de coaching, les quatorze
   entretiens de la page source. Un tunnel (`lib/tunnels.ts`), gabarit
-  Genesis sans pied, non indexé. **Un seul lecteur natif**, la plateforme ;
-  les dix-sept autres vidéos sont une affiche, l'iframe au clic. Ses textes
+  Genesis sans pied, non indexé. **Ses dix-huit vidéos sont les lecteurs
+  Wistia tels quels** (`natif`, Rémy, 30 novembre 2026) : ni carte blanche
+  autour, ni affiche ni bouton à nous, l'ombre légère de la confirmation B
+  dessous. Chacun ne se charge qu'à l'approche de l'écran (`loading="lazy"`) :
+  un seul part à l'ouverture. Les trois témoignages gardent leur carte. Ses textes
   sont ceux de la page source et non ceux de `/immersion`, qui s'en est
   éloignée sur demande de Rémy ; portraits et affiches sont les mêmes
   fichiers. **C'est l'étape #5 de Course modèle dans le CRM** (« Page de
