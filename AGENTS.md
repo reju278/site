@@ -2783,9 +2783,12 @@ sans titre), et la confirmation garde sa bannière sans pied de page :
   Rémy, pour mettre son bouton en avant : carte grise bordée (#f8f8f8,
   bordure #cdcdcd, 10 px). C'est le seul écart au dessin du tunnel sur la
   page : **son bouton est `BoutonGenesis`**, comme les autres, à la taille
-  de celui de la VSL (le jaune de la démonstration a été retiré). **Ni
-  prénom ni date** : ses textes sont ceux de la démonstration, et le relevé
-  de Calendly ne sert qu'au CRM.
+  de celui de la VSL (le jaune de la démonstration a été retiré). **Le
+  titre salue la personne** (`TitreConfirmationB`, Rémy, 30 novembre
+  2026) : « Félicitations Julie, c'est réservé pour le mercredi 2 décembre
+  à 11 h ! », les mots de la démonstration plus le prénom (Calendly, sinon
+  l'opt-in) et la date de la réservation, à l'heure du visiteur comme la A.
+  Sans rien, le titre de la démonstration.
 - **`/inside-formateurs`** (`app/inside-formateurs`, textes dans
   `contenu/inside-formateurs.ts`) : `www.funnels.club/inside-formateurs`
   reproduite à peu près telle quelle, au dessin de la confirmation (Rémy, 30

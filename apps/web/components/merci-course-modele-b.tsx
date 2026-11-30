@@ -2,6 +2,7 @@ import { BoutonGenesis } from "@/components/bouton-genesis";
 import { CompteurReservationAppel } from "@/components/compteur-reservation-appel";
 import { CompteurVue } from "@/components/compteur-vue";
 import { LecteurVideo } from "@/components/lecteur-video";
+import { TitreConfirmationB } from "@/components/titre-confirmation-b";
 import { GeluleAlerte } from "@/components/titre-confirmation-form";
 import { VisiteAppelCrm } from "@/components/visite-appel-crm";
 import { confirmationCourseModeleB } from "@/contenu/course-modele";
@@ -47,9 +48,11 @@ export function MerciCourseModeleB() {
       />
 
       <header className="mx-auto max-w-[960px] px-5 pt-8 text-center sm:px-8 sm:pt-12">
-        <h1 className="titre text-center text-[clamp(1.5rem,6.5vw,2.375rem)] leading-[1.15] text-balance">
-          {insecables(titre)}
-        </h1>
+        {/* Le prénom et la date de la réservation, quand on les a (Rémy). */}
+        <TitreConfirmationB
+          titre={titre}
+          className="titre text-center text-[clamp(1.5rem,6.5vw,2.375rem)] leading-[1.15] text-balance"
+        />
         {/* Texte centré sur téléphone (Rémy). */}
         <GeluleAlerte centre>
           {consigne.avant}
