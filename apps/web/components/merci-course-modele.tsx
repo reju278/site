@@ -1,3 +1,4 @@
+import { CompteurReservationAppel } from "@/components/compteur-reservation-appel";
 import { CompteurVue } from "@/components/compteur-vue";
 import { LecteurVideo } from "@/components/lecteur-video";
 import { ReprendreVsl } from "@/components/reprendre-vsl";
@@ -5,6 +6,7 @@ import { PreuvesTunnel } from "@/components/preuves-tunnel";
 import { RendezVousCloseur } from "@/components/rendez-vous-closeur";
 import { TitreConfirmationForm } from "@/components/titre-confirmation-form";
 import { VideoDepartZero } from "@/components/video-depart-zero";
+import { VisiteAppelCrm } from "@/components/visite-appel-crm";
 import {
   CHEMINS_COURSE_MODELE,
   confirmationCourseModele,
@@ -12,10 +14,18 @@ import {
 import { confirmationThanks, identiteThanks } from "@/contenu/thanks";
 import { scriptCapture } from "@/lib/reservation-capture";
 import { insecables } from "@/lib/typographie";
+import type { VersionAB } from "@/lib/version-ab";
 import type { Metadata } from "next";
 
 /**
- * La confirmation de Course modèle, `go.funnels.club/course-modele/thanks`,
+ * **La confirmation de Course modèle**, servie par ses deux versions du test
+ * A/B (30 novembre 2026) : `/course-modele/thanks/iehtr` (A) et
+ * `/course-modele/thanks/mu2go` (B), où `/course-modele/thanks`, l'adresse
+ * où Calendly renvoie, répartit (`app/course-modele/thanks/route.ts`). La
+ * version B est pour l'instant la copie de la A : elle s'en écartera quand
+ * Rémy dira quoi changer.
+ *
+ * La confirmation, `go.funnels.club/course-modele/thanks`,
  * où Calendly renverra une fois l'appel réservé : **`go.funnels.club/thanks`
  * sous une autre adresse**, sur demande de Rémy, au dessin du tunnel (comme
  * `/reservation-thanks` pour Genesis).
@@ -37,7 +47,7 @@ import type { Metadata } from "next";
  * **Calendly doit y renvoyer** : réglage de l'événement à faire par Rémy
  * (page de confirmation externe, détails de l'événement transmis).
  */
-export const metadata: Metadata = {
+export const metadataMerci: Metadata = {
   title: { absolute: `${confirmationCourseModele.titrePage} · Funnels Club` },
   description: identiteThanks.description,
   alternates: { canonical: `https://go.funnels.club${CHEMINS_COURSE_MODELE.thanks}` },
@@ -56,7 +66,7 @@ const LARGEUR_VSL =
 /** La carte blanche à ombre douce du tunnel, celle de la fenêtre d'inscription. */
 const CARTE = "bg-white p-4 shadow-[0_0_39px_-8px_rgba(0,0,0,0.15)] sm:p-7";
 
-export default function MerciCourseModele() {
+export function MerciCourseModele({ version }: { version: VersionAB }) {
   const { etape1 } = confirmationThanks;
   const { video1 } = confirmationCourseModele;
 
@@ -72,8 +82,15 @@ export default function MerciCourseModele() {
       }
     >
       {/* La visite compte dans le tunnel « Course modèle » du CRM : un
-          visiteur de cette page est un appel réservé. */}
+          visiteur de cette page est un appel réservé. Puis dans sa version
+          du test A/B, et dans la version de la prise d'appel d'où vient la
+          réservation (`appel-a-reserve`, `appel-b-reserve`). */}
       <CompteurVue tunnel="course-modele" etape="merci" />
+      <CompteurVue tunnel="course-modele" etape={`merci-${version}`} />
+      <CompteurReservationAppel />
+      {/* Et la version de chaque personne que le CRM connaît : la colonne
+          « Version confirmation » de l'onglet Inscription. */}
+      <VisiteAppelCrm etape="merci" version={version} />
       {/* **Le relevé de la réservation**, en HTML brut et en tête de page,
           comme sur `/thanks` : il lit ce que Calendly a mis dans l'adresse et
           l'en retire pendant la lecture du HTML, donc avant Google Tag

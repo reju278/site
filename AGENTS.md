@@ -2734,7 +2734,30 @@ sans titre), et la confirmation garde sa bannière sans pied de page :
   Les codes sont tirés au hasard : seule la redirection les révèle.
   Chaque version compte sa visite deux fois (`optin` et `optin-a` /
   `optin-b`) et la fenêtre dit sa version au CRM (`version` de
-  `FenetreCourseModele`), qui compte les inscrits de chacune.
+  `FenetreCourseModele`), qui compte les inscrits de chacune. La
+  répartition est commune aux trois tests : `repartir` de `lib/test-ab.ts`.
+- **Les tests A/B de la prise d'appel et de la confirmation** (30 novembre
+  2026, sur demande de Rémy), sur le même modèle. `/course-modele/appel`
+  (le bouton de la VSL, les e-mails) répartit vers `/appel/occhw` (A) et
+  `/appel/7sd92` (B), cookie `cm-version-appel` ; `/course-modele/thanks`
+  (là où Calendly renvoie) vers `/thanks/iehtr` (A) et `/thanks/mu2go` (B),
+  cookie `cm-version-thanks`. **Les versions vivent sous l'adresse qui
+  répartit** : « thanks » et « appel » restent dans leur adresse, et la
+  redirection garde les paramètres (le contact d'un lien d'e-mail, les
+  détails de la réservation que Calendly transmet). Le corps de chaque page
+  est un composant, `AppelCourseModele` et `MerciCourseModele`
+  (`components/appel-course-modele.tsx`, `merci-course-modele.tsx`), qui
+  reçoit sa `version` ; **la B est d'abord la copie de la A**, et s'en
+  écarte quand Rémy dit quoi changer. Chaque version compte sa visite deux
+  fois (`appel` et `appel-a` / `appel-b`, `merci` et `merci-a` / `merci-b`)
+  et dit sa version au CRM sous l'adresse de l'opt-in (`VisiteAppelCrm`,
+  `etape="merci"` sur la confirmation, qui prend à défaut l'adresse que
+  Calendly a transmise). **La confirmation range aussi la réservation sous
+  la version de la prise d'appel d'où elle vient**
+  (`CompteurReservationAppel`, qui lit le cookie de la prise d'appel :
+  `appel-a-reserve` / `appel-b-reserve`) : c'est le taux de réservation de
+  chaque version dans le CRM. Les cookies se lisent dans la page
+  (`versionGardee`, `lib/version-ab.ts`).
 - **`/course-modele/thanks`**, `/thanks` sous une autre adresse, au dessin du
   tunnel. **« thanks » doit rester dans l'adresse**, sur demande expresse de
   Rémy (elle s'appelait d'abord `/merci`). L'étape du CRM garde sa clé
@@ -2767,7 +2790,7 @@ depuis son JSON, `cn` corrigé, au dessin du tunnel (choix courant sur le
 bleu, texte noir).
 
 Chaque page compte sa visite (`CompteurVue tunnel="course-modele"`, étapes
-`optin`, `video`, `appel`, `merci`). Une étape de plus se déclare ici par son
+`optin`, `video`, `appel`, `merci`, et les versions des tests A/B). Une étape de plus se déclare ici par son
 `CompteurVue`, et dans le CRM dans `TUNNELS` et `ETAPES_MESUREES`.
 
 **Ajouter une page** : une clé dans `lib/pages-temoignage.ts`, une entrée dans

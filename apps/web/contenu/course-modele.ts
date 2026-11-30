@@ -15,6 +15,15 @@ import { optinGenesis } from "@/contenu/formation-genesis";
 /** Le cookie qui garde à un visiteur sa version de l'opt-in (test A/B). */
 export const COOKIE_VERSION_OPTIN = "cm-version";
 
+/**
+ * Les cookies des tests A/B de la prise d'appel et de la confirmation
+ * (30 novembre 2026). **Lisibles par la page** (pas `httpOnly`) : la
+ * confirmation lit celui de la prise d'appel pour dire au CRM de quelle
+ * version vient la réservation.
+ */
+export const COOKIE_VERSION_APPEL = "cm-version-appel";
+export const COOKIE_VERSION_THANKS = "cm-version-thanks";
+
 /** La racine du tunnel, écrite une fois. */
 export const RACINE_COURSE_MODELE = "/course-modele";
 
@@ -58,10 +67,20 @@ export const CHEMINS_COURSE_MODELE = {
      (24 novembre 2026). L'ancienne, `/video`, y redirige. La clé reste
      `video`, comme l'étape du CRM. */
   video: `${RACINE_COURSE_MODELE}/vsl`,
+  /* **L'adresse qui répartit 50 / 50** entre les deux versions de la prise
+     d'appel (test A/B, sur demande de Rémy le 30 novembre 2026) : celle du
+     bouton de la VSL et des e-mails. Voir `course-modele/appel/route.ts`.
+     Les versions vivent dessous, `appel` reste ainsi dans leur adresse. */
   appel: `${RACINE_COURSE_MODELE}/appel`,
+  appelA: `${RACINE_COURSE_MODELE}/appel/occhw`,
+  appelB: `${RACINE_COURSE_MODELE}/appel/7sd92`,
   /* **« thanks » doit être dans l'adresse de la confirmation**, sur demande
-     expresse de Rémy : ne pas la renommer. */
+     expresse de Rémy : ne pas la renommer. Elle répartit aussi 50 / 50
+     (même jour, `course-modele/thanks/route.ts`) : c'est là que Calendly
+     renvoie, et ses versions vivent dessous, « thanks » compris. */
   thanks: `${RACINE_COURSE_MODELE}/thanks`,
+  thanksA: `${RACINE_COURSE_MODELE}/thanks/iehtr`,
+  thanksB: `${RACINE_COURSE_MODELE}/thanks/mu2go`,
 } as const;
 
 /** Où l'on arrive après l'inscription : la vidéo. */

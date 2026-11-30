@@ -7,10 +7,17 @@ import {
   CHEMINS_COURSE_MODELE,
 } from "@/contenu/course-modele";
 import { scriptContactEspace } from "@/lib/contact-lien";
+import type { VersionAB } from "@/lib/version-ab";
 import type { Metadata } from "next";
 
 /**
- * La prise d'appel de Course modèle, `go.funnels.club/course-modele/appel`,
+ * **La prise d'appel de Course modèle**, servie par ses deux versions du test
+ * A/B (30 novembre 2026) : `/course-modele/appel/occhw` (A) et
+ * `/course-modele/appel/7sd92` (B), où `/course-modele/appel` répartit
+ * (`app/course-modele/appel/route.ts`). La version B est pour l'instant la
+ * copie de la A : elle s'en écartera quand Rémy dira quoi changer.
+ *
+ * La prise d'appel, `go.funnels.club/course-modele/appel`,
  * où mène le bouton de la vidéo : `funnels.club/appel-2025-fb` (le
  * formulaire Calendly seul), sur la structure de `/reservation` de Genesis,
  * sur demande de Rémy. Mêmes composants, donc mêmes réglages éprouvés :
@@ -29,12 +36,12 @@ import type { Metadata } from "next";
  * (voir `appelCourseModele.calendly`), dont la confirmation renvoie sur
  * `/course-modele/thanks`.
  */
-export const metadata: Metadata = {
+export const metadataAppel: Metadata = {
   title: { absolute: `${appelCourseModele.titrePage} · Funnels Club` },
   alternates: { canonical: `https://go.funnels.club${CHEMINS_COURSE_MODELE.appel}` },
 };
 
-export default function AppelCourseModele() {
+export function AppelCourseModele({ version }: { version: VersionAB }) {
   return (
     <main className="bg-[var(--genesis-fond)] text-[var(--genesis-encre)]">
       {/* **Le relevé du lien d'e-mail**, en HTML brut et avant le formulaire :
@@ -46,11 +53,14 @@ export default function AppelCourseModele() {
           __html: `<script>${scriptContactEspace}</script>`,
         }}
       />
-      {/* La visite compte dans le tunnel « Course modèle » du CRM. */}
+      {/* La visite compte dans le tunnel « Course modèle » du CRM, et dans
+          sa version du test A/B. */}
       <CompteurVue tunnel="course-modele" etape="appel" />
-      {/* Et, sous l'adresse de l'opt-in, qui y est passé : la colonne
-          « Page d'appel » de l'onglet Inscription du CRM. */}
-      <VisiteAppelCrm />
+      <CompteurVue tunnel="course-modele" etape={`appel-${version}`} />
+      {/* Et, sous l'adresse de l'opt-in, qui y est passé, et sur quelle
+          version : les colonnes « Page d'appel » et « Version appel » de
+          l'onglet Inscription du CRM. */}
+      <VisiteAppelCrm version={version} />
       {/* Le formulaire d'abord, sans bannière ni logo ni titre, sur demande
           de Rémy. */}
       <div className="mx-auto max-w-[72rem] px-5 pt-6 sm:px-8 sm:pt-10">
