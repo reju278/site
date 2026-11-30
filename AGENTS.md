@@ -2774,14 +2774,18 @@ sans titre), et la confirmation garde sa bannière sans pied de page :
   `merci-course-modele-b.tsx`) est `funnels.club/thanks-demo`, textes au mot
   près et au vouvoiement (`confirmationCourseModeleB`), au dessin de la A :
   le titre, la consigne dans la gélule rouge (`GeluleAlerte`, sortie de
-  `TitreConfirmationForm`), la vidéo « Confirmation appel visioconférence »
-  (`iy1oc7x94s`, son affiche dans `public/temoignages`) et l'avertissement
-  dans la carte, sans filet entre les deux (Rémy). **La carte de la page de
-  préparation garde le dessin de la démonstration**, à la demande de Rémy,
-  pour mettre son bouton en avant : carte grise bordée (#f8f8f8, bordure
-  #cdcdcd, 10 px), gros bouton jaune (#f8cd5f, filet noir à 14 %, 5 px),
-  texte foncé en serif gras. C'est le seul écart au dessin du tunnel sur la
-  page.
+  `TitreConfirmationForm`, son texte centré sur téléphone par `centre`), la
+  vidéo « Confirmation appel visioconférence » (`iy1oc7x94s`, son affiche
+  dans `public/temoignages`) **à même la page, une ombre légère dessous et
+  sans carte blanche**, puis l'avertissement, plus petit que le corps
+  (15 / 17 px) pour tenir sur moins de lignes (Rémy). **La carte de la page
+  de préparation garde le dessin de la démonstration**, à la demande de
+  Rémy, pour mettre son bouton en avant : carte grise bordée (#f8f8f8,
+  bordure #cdcdcd, 10 px). C'est le seul écart au dessin du tunnel sur la
+  page : **son bouton est `BoutonGenesis`**, comme les autres, à la taille
+  de celui de la VSL (le jaune de la démonstration a été retiré). **Ni
+  prénom ni date** : ses textes sont ceux de la démonstration, et le relevé
+  de Calendly ne sert qu'au CRM.
 - **`/inside-formateurs`** (`app/inside-formateurs`, textes dans
   `contenu/inside-formateurs.ts`) : `www.funnels.club/inside-formateurs`
   reproduite à peu près telle quelle, au dessin de la confirmation (Rémy, 30

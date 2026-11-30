@@ -1,3 +1,4 @@
+import { BoutonGenesis } from "@/components/bouton-genesis";
 import { CompteurReservationAppel } from "@/components/compteur-reservation-appel";
 import { CompteurVue } from "@/components/compteur-vue";
 import { LecteurVideo } from "@/components/lecteur-video";
@@ -9,16 +10,14 @@ import { scriptCapture } from "@/lib/reservation-capture";
 import { insecables } from "@/lib/typographie";
 import { Fragment } from "react";
 
-/** La carte blanche à ombre douce du tunnel, celle de la version A. */
-const CARTE = "bg-white p-4 shadow-[0_0_39px_-8px_rgba(0,0,0,0.15)] sm:p-7";
-
 /**
  * **La version B de la confirmation de Course modèle**,
  * `go.funnels.club/course-modele/thanks/mu2go`, sur demande de Rémy le 30
  * novembre 2026 : **la page `funnels.club/thanks-demo`**, textes au mot près,
- * **au dessin de la version A** (fond, titres, gélule rouge, carte blanche,
- * lecteur carré), **sauf la carte de la page de préparation**, qui garde
- * celui de la démonstration pour mettre son bouton en avant (Rémy).
+ * **au dessin de la version A** (fond, titres, gélule rouge, lecteur carré,
+ * bouton du tunnel), **sauf la carte de la page de préparation**, qui garde
+ * celle de la démonstration pour mettre son bouton en avant (Rémy). La
+ * vidéo n'est pas dans une carte blanche : une ombre légère, sans plus.
  *
  * Plus courte que la A : un titre, la consigne dans la gélule, la vidéo de
  * confirmation (« Confirmation appel visioconférence », à la place de celle
@@ -51,7 +50,8 @@ export function MerciCourseModeleB() {
         <h1 className="titre text-center text-[clamp(1.5rem,6.5vw,2.375rem)] leading-[1.15] text-balance">
           {insecables(titre)}
         </h1>
-        <GeluleAlerte>
+        {/* Texte centré sur téléphone (Rémy). */}
+        <GeluleAlerte centre>
           {consigne.avant}
           <strong className="font-bold underline decoration-white/70 decoration-2 underline-offset-4">
             {consigne.confirmer}
@@ -60,10 +60,11 @@ export function MerciCourseModeleB() {
         </GeluleAlerte>
       </header>
 
-      {/* La vidéo, puis l'avertissement dessous, dans la carte, comme la
-          vidéo et le mot du closeur de la version A. */}
+      {/* La vidéo, puis l'avertissement dessous, **à même la page** : plus
+          de carte blanche autour d'eux, seulement une ombre légère sous la
+          vidéo (Rémy, 30 novembre 2026). Sans filet entre les deux. */}
       <section className="mx-auto max-w-[960px] px-5 pt-8 sm:px-8 sm:pt-10">
-        <div className={CARTE}>
+        <div className="shadow-[0_6px_24px_-8px_rgba(0,0,0,0.22)]">
           <LecteurVideo
             id={video.id}
             titre={video.titre}
@@ -73,21 +74,22 @@ export function MerciCourseModeleB() {
             natif
             carre
           />
-          {/* Sans filet entre la vidéo et l'avertissement, sur demande de
-              Rémy. */}
-          <p className="mt-6 text-center text-[17px] leading-[1.6] text-pretty sm:mt-8 sm:text-xl">
-            <strong className="font-bold text-[#dc2626]">{important.mot}</strong>{" "}
-            {insecables(important.texte)}
-          </p>
         </div>
+        {/* Un peu plus petit que le corps de la page, pour tenir sur moins
+            de lignes (Rémy) : 15 px sur téléphone, 17 sur ordinateur. */}
+        <p className="mt-5 text-center text-[15px] leading-[1.55] text-pretty sm:mt-7 sm:text-[17px]">
+          <strong className="font-bold text-[#dc2626]">{important.mot}</strong>{" "}
+          {insecables(important.texte)}
+        </p>
       </section>
 
       {/* **La page de préparation, mise en avant comme sur la page de
-          démonstration**, sur demande de Rémy : sa carte grise bordée et son
-          gros bouton jaune, à leurs couleurs à elle (relevées le 30 novembre
-          2026 : fond #f8f8f8, bordure #cdcdcd, rayon 10 px ; bouton #f8cd5f,
-          filet noir à 14 %, rayon 5 px, texte foncé en serif gras). C'est
-          l'écart voulu au dessin du tunnel, et le seul de la page. */}
+          démonstration**, sur demande de Rémy : sa carte grise bordée, à ses
+          couleurs à elle (relevées le 30 novembre 2026 : fond #f8f8f8,
+          bordure #cdcdcd, rayon 10 px). C'est l'écart voulu au dessin du
+          tunnel, et le seul de la page : **son bouton est celui du tunnel**
+          (`BoutonGenesis`), plus le jaune de la démonstration (Rémy, le même
+          jour). */}
       <section className="mx-auto max-w-[960px] px-5 pt-6 sm:px-8 sm:pt-8">
         <div className="flex flex-col items-center gap-6 rounded-[10px] border border-[#cdcdcd] bg-[#f8f8f8] px-4 py-7 text-center sm:gap-7 sm:px-10 sm:py-9">
           <p className="text-[17px] leading-[1.6] text-pretty sm:text-xl">
@@ -103,15 +105,15 @@ export function MerciCourseModeleB() {
               ),
             )}
           </p>
-          <a
+          {/* Le bouton du tunnel, comme les autres (Rémy, 30 novembre
+              2026), à la taille de celui de la VSL sur ordinateur. */}
+          <BoutonGenesis
             href={CHEMIN_INSIDE_FORMATEURS}
-            target="_blank"
-            rel="noopener"
-            className="titre flex min-h-16 w-full items-center justify-center rounded-[5px] border border-black/[0.14] bg-[#f8cd5f] px-6 py-3 text-center text-[22px] leading-tight font-bold text-[#1a1a1a] transition-[filter,scale] duration-150 hover:brightness-[0.97] active:brightness-95 motion-safe:active:scale-[0.98] sm:min-h-[4.5rem] sm:w-fit sm:min-w-[32rem] sm:px-12 sm:text-[28px]"
+            nouvelOnglet
+            className="w-full sm:min-h-16 sm:w-fit sm:min-w-[32rem] sm:px-14 sm:text-[21px]"
           >
             {bouton}
-            <span className="sr-only"> (nouvel onglet)</span>
-          </a>
+          </BoutonGenesis>
         </div>
       </section>
     </main>

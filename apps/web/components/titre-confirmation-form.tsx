@@ -93,8 +93,18 @@ export function TitreConfirmationForm({
  * le 30 novembre 2026 pour la version B de la confirmation de Course modèle,
  * qui y met sa propre consigne (« Regardez la rapide vidéo ci-dessous pour
  * CONFIRMER votre rendez-vous »).
+ *
+ * **`centre`** centre le texte sur téléphone, où il passe sur deux lignes :
+ * la confirmation B le demande (Rémy, 30 novembre 2026). Les autres pages
+ * gardent leur texte aligné à gauche.
  */
-export function GeluleAlerte({ children }: { children: React.ReactNode }) {
+export function GeluleAlerte({
+  children,
+  centre,
+}: {
+  children: React.ReactNode;
+  centre?: boolean;
+}) {
   return (
     /* `div` et non `p` : `ShineBorder` rend une `div`, qu'un paragraphe ne
        peut pas contenir (voir `app/thanks/page.tsx`). 16 px sur téléphone et
@@ -102,7 +112,7 @@ export function GeluleAlerte({ children }: { children: React.ReactNode }) {
     <div
       role="note"
       style={{ "--teinte": "#ffffff" } as React.CSSProperties}
-      className="relative mt-6 inline-flex max-w-full items-center gap-3 overflow-hidden rounded-[1.25rem] bg-[#dc2626] px-5 py-3 text-left text-base leading-snug font-medium text-white max-sm:mt-5 max-sm:gap-2.5 max-sm:px-4 max-sm:py-2.5 max-sm:text-sm shadow-[0_14px_34px_-14px_rgba(220,38,38,0.65)] sm:mt-7 sm:rounded-full sm:px-6 sm:py-3 sm:text-lg"
+      className={`relative mt-6 inline-flex max-w-full items-center gap-3 overflow-hidden rounded-[1.25rem] bg-[#dc2626] px-5 py-3 text-left text-base leading-snug font-medium text-white max-sm:mt-5 max-sm:gap-2.5 max-sm:px-4 max-sm:py-2.5 max-sm:text-sm shadow-[0_14px_34px_-14px_rgba(220,38,38,0.65)] sm:mt-7 sm:rounded-full sm:px-6 sm:py-3 sm:text-lg${centre ? " max-sm:text-center" : ""}`}
     >
       {/* Le liseré en rouges clairs, et non dans les rouges presque noirs
           de /thanks : sur ce fond crème, ils se lisaient comme une ombre
