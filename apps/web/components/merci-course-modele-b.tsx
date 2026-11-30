@@ -2,6 +2,7 @@ import { BoutonGenesis } from "@/components/bouton-genesis";
 import { CompteurReservationAppel } from "@/components/compteur-reservation-appel";
 import { CompteurVue } from "@/components/compteur-vue";
 import { LecteurVideo } from "@/components/lecteur-video";
+import { SectionEquipe } from "@/components/section-equipe";
 import { TitreConfirmationB } from "@/components/titre-confirmation-b";
 import { GeluleAlerte } from "@/components/titre-confirmation-form";
 import { VisiteAppelCrm } from "@/components/visite-appel-crm";
@@ -125,6 +126,10 @@ export function MerciCourseModeleB() {
           </BoutonGenesis>
         </div>
       </section>
+
+      {/* « Notre équipe », celle de la confirmation A, seule en bas de page
+          (Rémy, 30 novembre 2026). */}
+      <SectionEquipe />
     </main>
   );
 }

@@ -2791,7 +2791,10 @@ sans titre), et la confirmation garde sa bannière sans pied de page :
   2026) : « Félicitations Julie, c'est réservé pour le mercredi 2 décembre
   à 11 h ! », les mots de la démonstration plus le prénom (Calendly, sinon
   l'opt-in) et la date de la réservation, à l'heure du visiteur comme la A.
-  Sans rien, le titre de la démonstration.
+  Sans rien, le titre de la démonstration. **En bas de page, « Notre
+  équipe »** (Rémy), seule, sans les entretiens ni le mur : `SectionEquipe`
+  (`components/section-equipe.tsx`), sortie de `PreuvesTunnel`, qui la tire
+  aussi.
 - **`/inside-formateurs`** (`app/inside-formateurs`, textes dans
   `contenu/inside-formateurs.ts`) : `www.funnels.club/inside-formateurs`
   reproduite à peu près telle quelle, au dessin de la confirmation (Rémy, 30

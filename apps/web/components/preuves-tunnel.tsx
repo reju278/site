@@ -1,9 +1,8 @@
 import { MurCommunaute } from "@/components/mur-communaute";
 import { PileEntretiens } from "@/components/pile-entretiens";
-import { RangeeEquipe } from "@/components/rangee-equipe";
+import { SectionEquipe } from "@/components/section-equipe";
 import { TitreRoulant } from "@/components/titre-roulant";
 import { entretiensPile } from "@/contenu/entretiens-pile";
-import { equipeImmersion } from "@/contenu/immersion";
 import { confirmationThanks } from "@/contenu/thanks";
 
 /**
@@ -63,19 +62,7 @@ export function PreuvesTunnel({
         <MurCommunaute defilant entete={false} />
       </div>
 
-      <section id="equipe" className="scroll-mt-24">
-        <div className="mx-auto max-w-6xl px-5 py-9 sm:py-12">
-          <div className="mx-auto max-w-3xl pt-10 text-center sm:pt-16">
-            <TitreRoulant
-              as="h2"
-              segments={[{ texte: equipeImmersion.titre }]}
-              className="titre text-[1.625rem] text-balance text-foreground sm:text-4xl"
-            />
-          </div>
-
-          <RangeeEquipe />
-        </div>
-      </section>
+      <SectionEquipe />
     </>
   );
 }
