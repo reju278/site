@@ -2758,6 +2758,13 @@ sans titre), et la confirmation garde sa bannière sans pied de page :
   `appel-a-reserve` / `appel-b-reserve`) : c'est le taux de réservation de
   chaque version dans le CRM. Les cookies se lisent dans la page
   (`versionGardee`, `lib/version-ab.ts`).
+- **La part du trafic de chaque test** se règle dans
+  `PART_B_COURSE_MODELE` (`contenu/course-modele.ts`), la part de la B de 0
+  à 1, que `repartir` reçoit (`partB`). L'opt-in est à moitié-moitié ; **la
+  prise d'appel et la confirmation envoient tout sur la B** depuis le 30
+  novembre 2026 (Rémy). Une version à 0 ne garde plus ses visiteurs : leur
+  cookie les renvoie sur l'autre. **Le CRM affiche la même part** (`part`
+  des `variantes`, `funnels.ts`) : une part changée ici se change là-bas.
 - **Les deux versions B, remplies le 30 novembre 2026** (Rémy). **La prise
   d'appel B** intègre « Candidature Funnels Club »
   (`appelCourseModele.calendlyB`, `appel-decouverte-v-clone`, 45 min, les
@@ -2786,7 +2793,8 @@ sans titre), et la confirmation garde sa bannière sans pied de page :
   les dix-sept autres vidéos sont une affiche, l'iframe au clic. Ses textes
   sont ceux de la page source et non ceux de `/immersion`, qui s'en est
   éloignée sur demande de Rémy ; portraits et affiches sont les mêmes
-  fichiers.
+  fichiers. **C'est l'étape #5 de Course modèle dans le CRM** (« Page de
+  préparation ») : sa visite compte sous `preparation` (`CompteurVue`).
 - **`/course-modele/thanks`**, `/thanks` sous une autre adresse, au dessin du
   tunnel. **« thanks » doit rester dans l'adresse**, sur demande expresse de
   Rémy (elle s'appelait d'abord `/merci`). L'étape du CRM garde sa clé
@@ -2819,7 +2827,8 @@ depuis son JSON, `cn` corrigé, au dessin du tunnel (choix courant sur le
 bleu, texte noir).
 
 Chaque page compte sa visite (`CompteurVue tunnel="course-modele"`, étapes
-`optin`, `video`, `appel`, `merci`, et les versions des tests A/B). Une étape de plus se déclare ici par son
+`optin`, `video`, `appel`, `merci`, `preparation` sur `/inside-formateurs`,
+et les versions des tests A/B). Une étape de plus se déclare ici par son
 `CompteurVue`, et dans le CRM dans `TUNNELS` et `ETAPES_MESUREES`.
 
 **Ajouter une page** : une clé dans `lib/pages-temoignage.ts`, une entrée dans

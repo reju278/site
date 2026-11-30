@@ -1,4 +1,5 @@
 import { BoutonGenesis } from "@/components/bouton-genesis";
+import { CompteurVue } from "@/components/compteur-vue";
 import { LecteurVideo } from "@/components/lecteur-video";
 import { LogoFunnels } from "@/components/logo-funnels";
 import {
@@ -24,6 +25,10 @@ import { Fragment } from "react";
  * entretiens), mais **au dessin de la confirmation de Course modèle** : fond
  * et titres du tunnel, cartes blanches à ombre douce, lecteurs carrés,
  * bouton bleu à angles droits. Le bouton de la confirmation B y mène.
+ *
+ * **C'est l'étape #5 de Course modèle dans le CRM** (« Page de
+ * préparation », `funnels.ts`) : ses visites s'y comptent sous l'étape
+ * `preparation`, déclarée dans `ETAPES_MESUREES`.
  *
  * **Un seul lecteur Wistia chargé d'office**, celui de la plateforme, en
  * haut. Les dix-sept autres vidéos sont une affiche et un bouton à nous,
@@ -57,6 +62,9 @@ export default function InsideFormateurs() {
 
   return (
     <main className="bg-[var(--genesis-fond)] pb-16 text-[var(--genesis-encre)] sm:pb-24">
+      {/* L'étape #5 de Course modèle dans le CRM, « Page de préparation »
+          (Rémy, 30 novembre 2026) : la visite compte sous `preparation`. */}
+      <CompteurVue tunnel="course-modele" etape="preparation" />
       {/* La barre du haut de la page source : le logo, puis les quatre
           ancres. Collée en haut, sur le fond du tunnel. */}
       <nav

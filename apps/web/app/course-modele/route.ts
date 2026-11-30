@@ -1,6 +1,7 @@
 import {
   CHEMINS_COURSE_MODELE,
   COOKIE_VERSION_OPTIN,
+  PART_B_COURSE_MODELE,
 } from "@/contenu/course-modele";
 import { repartir } from "@/lib/test-ab";
 import type { NextRequest } from "next/server";
@@ -21,5 +22,6 @@ export function GET(request: NextRequest) {
     cookie: COOKIE_VERSION_OPTIN,
     a: CHEMINS_COURSE_MODELE.optinA,
     b: CHEMINS_COURSE_MODELE.optinB,
+    partB: PART_B_COURSE_MODELE.optin,
   });
 }

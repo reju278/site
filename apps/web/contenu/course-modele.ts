@@ -24,6 +24,23 @@ export const COOKIE_VERSION_OPTIN = "cm-version";
 export const COOKIE_VERSION_APPEL = "cm-version-appel";
 export const COOKIE_VERSION_THANKS = "cm-version-thanks";
 
+/**
+ * **La part du trafic que reçoit la version B** de chaque test A/B, de 0
+ * (tout sur A) à 1 (tout sur B). L'opt-in reste à moitié-moitié ; la prise
+ * d'appel et la confirmation envoient **tout le trafic sur la B** depuis le
+ * 30 novembre 2026, sur demande de Rémy.
+ *
+ * **Le CRM affiche la même répartition** (`part` des `variantes` de chaque
+ * étape, `funnels.ts`, en pour cent) : une part changée ici se change
+ * là-bas, sans quoi l'onglet Funnels annonce une répartition qui n'est plus
+ * la vraie.
+ */
+export const PART_B_COURSE_MODELE = {
+  optin: 0.5,
+  appel: 1,
+  thanks: 1,
+} as const;
+
 /** La racine du tunnel, écrite une fois. */
 export const RACINE_COURSE_MODELE = "/course-modele";
 
