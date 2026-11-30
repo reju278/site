@@ -71,36 +71,49 @@ export function TitreConfirmationForm({
           confirmationFormFunnel.titreGenerique
         )}
       </h1>
-      {/* `div` et non `p` : `ShineBorder` rend une `div`, qu'un paragraphe
-          ne peut pas contenir (voir `app/thanks/page.tsx`). 16 px sur
-          téléphone et non 14, sur demande de Rémy. */}
-      <div
-        role="note"
-        style={{ "--teinte": "#ffffff" } as React.CSSProperties}
-        className="relative mt-6 inline-flex max-w-full items-center gap-3 overflow-hidden rounded-[1.25rem] bg-[#dc2626] px-5 py-3 text-left text-base leading-snug font-medium text-white max-sm:mt-5 max-sm:gap-2.5 max-sm:px-4 max-sm:py-2.5 max-sm:text-sm shadow-[0_14px_34px_-14px_rgba(220,38,38,0.65)] sm:mt-7 sm:rounded-full sm:px-6 sm:py-3 sm:text-lg"
-      >
-        {/* Le liseré en rouges clairs, et non dans les rouges presque noirs
-            de /thanks : sur ce fond crème, ils se lisaient comme une ombre
-            noire autour de la gélule (relevé par Rémy). */}
-        <ShineBorder
-          borderWidth={2}
-          duration={8}
-          shineColor={["#fca5a5", "#f87171"]}
-        />
-        <PointGelule />
-        <span>
-          <strong className="font-bold">{alerte.important}</strong>
-          {alerte.avant}
-          <strong className="font-bold underline decoration-white/70 decoration-2 underline-offset-4">
-            {alerte.videos}
-          </strong>
-          {alerte.milieu}
-          <strong className="font-bold underline decoration-white/70 decoration-2 underline-offset-4">
-            {alerte.confirmez}
-          </strong>
-          {alerte.apres}
-        </span>
-      </div>
+      <GeluleAlerte>
+        <strong className="font-bold">{alerte.important}</strong>
+        {alerte.avant}
+        <strong className="font-bold underline decoration-white/70 decoration-2 underline-offset-4">
+          {alerte.videos}
+        </strong>
+        {alerte.milieu}
+        <strong className="font-bold underline decoration-white/70 decoration-2 underline-offset-4">
+          {alerte.confirmez}
+        </strong>
+        {alerte.apres}
+      </GeluleAlerte>
     </>
+  );
+}
+
+/**
+ * **La gélule rouge de la confirmation**, sous le titre : le liseré qui
+ * tourne, le point qui palpite, le texte. Sortie de `TitreConfirmationForm`
+ * le 30 novembre 2026 pour la version B de la confirmation de Course modèle,
+ * qui y met sa propre consigne (« Regardez la rapide vidéo ci-dessous pour
+ * CONFIRMER votre rendez-vous »).
+ */
+export function GeluleAlerte({ children }: { children: React.ReactNode }) {
+  return (
+    /* `div` et non `p` : `ShineBorder` rend une `div`, qu'un paragraphe ne
+       peut pas contenir (voir `app/thanks/page.tsx`). 16 px sur téléphone et
+       non 14, sur demande de Rémy. */
+    <div
+      role="note"
+      style={{ "--teinte": "#ffffff" } as React.CSSProperties}
+      className="relative mt-6 inline-flex max-w-full items-center gap-3 overflow-hidden rounded-[1.25rem] bg-[#dc2626] px-5 py-3 text-left text-base leading-snug font-medium text-white max-sm:mt-5 max-sm:gap-2.5 max-sm:px-4 max-sm:py-2.5 max-sm:text-sm shadow-[0_14px_34px_-14px_rgba(220,38,38,0.65)] sm:mt-7 sm:rounded-full sm:px-6 sm:py-3 sm:text-lg"
+    >
+      {/* Le liseré en rouges clairs, et non dans les rouges presque noirs
+          de /thanks : sur ce fond crème, ils se lisaient comme une ombre
+          noire autour de la gélule (relevé par Rémy). */}
+      <ShineBorder
+        borderWidth={2}
+        duration={8}
+        shineColor={["#fca5a5", "#f87171"]}
+      />
+      <PointGelule />
+      <span>{children}</span>
+    </div>
   );
 }

@@ -2758,6 +2758,30 @@ sans titre), et la confirmation garde sa bannière sans pied de page :
   `appel-a-reserve` / `appel-b-reserve`) : c'est le taux de réservation de
   chaque version dans le CRM. Les cookies se lisent dans la page
   (`versionGardee`, `lib/version-ab.ts`).
+- **Les deux versions B, remplies le 30 novembre 2026** (Rémy). **La prise
+  d'appel B** intègre « Candidature Funnels Club »
+  (`appelCourseModele.calendlyB`, `appel-decouverte-v-clone`, 45 min, les
+  questions de la A dans le même ordre, téléphone en `a1`) : **un événement
+  partagé avec un autre tunnel**, dont la confirmation chez Calendly vaut
+  pour les deux. **La confirmation B** (`MerciCourseModeleB`,
+  `merci-course-modele-b.tsx`) est `funnels.club/thanks-demo`, textes au mot
+  près et au vouvoiement (`confirmationCourseModeleB`), au dessin de la A :
+  le titre, la consigne dans la gélule rouge (`GeluleAlerte`, sortie de
+  `TitreConfirmationForm`), la vidéo « Confirmation appel visioconférence »
+  (`iy1oc7x94s`, son affiche dans `public/temoignages`) et l'avertissement
+  dans la carte, puis la carte de la page de préparation et son bouton bleu.
+- **`/inside-formateurs`** (`app/inside-formateurs`, textes dans
+  `contenu/inside-formateurs.ts`) : `www.funnels.club/inside-formateurs`
+  reproduite à peu près telle quelle, au dessin de la confirmation (Rémy, 30
+  novembre 2026). La barre d'ancres collée en haut (Programme, Stratégie,
+  Avis, Coaching), la plateforme et ses trois points, trois témoignages, le
+  modèle (fiche et schéma), deux extraits de coaching, les quatorze
+  entretiens de la page source. Un tunnel (`lib/tunnels.ts`), gabarit
+  Genesis sans pied, non indexé. **Un seul lecteur natif**, la plateforme ;
+  les dix-sept autres vidéos sont une affiche, l'iframe au clic. Ses textes
+  sont ceux de la page source et non ceux de `/immersion`, qui s'en est
+  éloignée sur demande de Rémy ; portraits et affiches sont les mêmes
+  fichiers.
 - **`/course-modele/thanks`**, `/thanks` sous une autre adresse, au dessin du
   tunnel. **« thanks » doit rester dans l'adresse**, sur demande expresse de
   Rémy (elle s'appelait d'abord `/merci`). L'étape du CRM garde sa clé

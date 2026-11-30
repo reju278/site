@@ -257,9 +257,64 @@ export const appelCourseModele = {
    * oblige à changer les deux.
    */
   calendly: "https://calendly.com/funnels-club/candidature-funnels-club-yt-clone-2",
+  /**
+   * **Le formulaire de la version B** (test A/B, 30 novembre 2026), donné par
+   * Rémy : « Candidature Funnels Club » (`appel-decouverte-v-clone`, 45 min),
+   * les mêmes questions dans le même ordre, téléphone en `a1`. **Il est
+   * partagé** avec un autre tunnel (des réservations y arrivent d'ailleurs) :
+   * sa confirmation chez Calendly vaut pour les deux. Le CRM le reconnaît
+   * pour poser « Appel réservé » (`EVENEMENTS_APPEL_RESERVE`).
+   */
+  calendlyB: "https://calendly.com/funnels-club/appel-decouverte-v-clone",
   /** « Téléphone / WhatsApp », la première question (`a1`), relevée par
    *  l'API de Calendly le 24 novembre 2026. */
   questionTelephone: "a1",
+};
+
+/**
+ * **La version B de la confirmation** (`/course-modele/thanks/mu2go`), sur
+ * demande de Rémy le 30 novembre 2026 : la page `funnels.club/thanks-demo`,
+ * textes **au mot près** (au vouvoiement, comme elle), au dessin de la
+ * version A. Un titre, la consigne dans la gélule rouge, la vidéo de
+ * confirmation, l'avertissement, puis la carte qui mène à la page de
+ * préparation (`/inside-formateurs`, reproduite sur go.funnels.club).
+ */
+export const confirmationCourseModeleB = {
+  titre: "Félicitations, c'est réservé !",
+  /* La consigne, en rouge sur la page de démonstration : ici dans la gélule
+     de la version A. « CONFIRMER » souligné, comme là-bas. */
+  consigne: {
+    avant: "Regardez la rapide vidéo ci-dessous pour ",
+    confirmer: "CONFIRMER",
+    apres: " votre rendez-vous :",
+  },
+  /* « Confirmation appel visioconférence » chez Wistia (3 min 10), donnée
+     par Rémy à la place de « Page de confirmation : 2027 (N) ». */
+  video: {
+    id: "iy1oc7x94s",
+    titre: "La vidéo pour confirmer votre rendez-vous",
+    secondes: 190,
+  },
+  important: {
+    mot: "IMPORTANT :",
+    texte:
+      "Ce rendez-vous est une VISIOCONFÉRENCE, le lien de connexion se trouve dans l'email de confirmation. Pensez à être sur votre ordinateur, dans un endroit calme.",
+  },
+  /* Le texte de la carte : du texte, du gras, du souligné. */
+  preparation: [
+    "Cliquez sur le bouton ci-dessous pour accéder à la page de préparation à votre appel de démonstration, sur laquelle se trouve une ",
+    { gras: "formation GRATUITE" },
+    " qui présente notre « ",
+    { souligne: "modèle" },
+    " » ainsi qu'une ",
+    { souligne: "présentation de la plateforme" },
+    " et de ",
+    { souligne: "l'accompagnement" },
+    " ",
+    { gras: "Funnels Club" },
+    ".",
+  ] as (Segment | { souligne: string })[],
+  bouton: "Accéder à la page de préparation",
 };
 
 /** La confirmation, `/course-modele/thanks` : `/thanks`, au dessin du tunnel. */

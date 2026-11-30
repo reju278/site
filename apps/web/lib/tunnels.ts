@@ -43,6 +43,8 @@ export const TUNNELS = [
   "/reservation",
   "/reservation-thanks",
   "/course-modele",
+  /* La page de préparation de la confirmation B de Course modèle. */
+  "/inside-formateurs",
 ] as const;
 
 /** L'adresse est-elle dans un tunnel, racine ou sous-page ? */

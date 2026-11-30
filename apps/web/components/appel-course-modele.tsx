@@ -65,7 +65,13 @@ export function AppelCourseModele({ version }: { version: VersionAB }) {
           de Rémy. */}
       <div className="mx-auto max-w-[72rem] px-5 pt-6 sm:px-8 sm:pt-10">
         <FormulaireCalendly
-          url={appelCourseModele.calendly}
+          /* La version B a son propre formulaire (test A/B, 30 novembre
+             2026) : voir `appelCourseModele.calendlyB`. */
+          url={
+            version === "b"
+              ? appelCourseModele.calendlyB
+              : appelCourseModele.calendly
+          }
           titre={appelCourseModele.titreFormulaire}
           hauteurMin={reservationAppel.hauteurMin}
           telephone={appelCourseModele.questionTelephone}
