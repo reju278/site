@@ -2026,6 +2026,10 @@ deux prises d'appel de N (`appelCourseModele`). Les textes qui annonçaient
 « 30 minutes » disent 45. Ses questions sont celles de l'ancien
 `appel-decouverte-l-clone`, dans le même ordre ; ses choix portent des
 espaces en trop chez Calendly, recopiés tels quels dans `reservationYt`.
+Le formulaire de `/appel` reprend aussi le téléphone d'un lien d'e-mail
+(`telephone=`, relevé par `lib/contact-lien.ts`) : le pays par son indicatif,
+le champ par le reste. Le lien complet, pour ClickFunnels :
+`go.funnels.club/appel?prenom={{contact.first_name | url_encode}}&nom={{contact.last_name | url_encode}}&email={{contact.email_address | url_encode}}&telephone={{contact.phone_number | url_encode}}&he={{contact.email_address | url_encode}}&el=email-…`.
 Une page qui intègre l'iframe part, une fois réservé, là où ce rendez-vous
 redirige chez Calendly, la même adresse pour toutes.
 

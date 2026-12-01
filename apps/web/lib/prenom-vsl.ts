@@ -47,7 +47,12 @@ function lireApercu() {
     return question?.choix[rang];
   };
   return {
-    contact: { prenom: parametres.get("prenom") ?? "", nom: "", email: "" },
+    contact: {
+      prenom: parametres.get("prenom") ?? "",
+      nom: "",
+      email: "",
+      telephone: "",
+    },
     reponses: {
       activite: choix("activite"),
       objectif: choix("objectif"),
@@ -59,7 +64,12 @@ function lireApercu() {
 export function lireContactVsl() {
   const apercu = lireApercu();
   if (apercu) return apercu.contact;
-  return lireFrais<{ prenom?: unknown; nom?: unknown; email?: unknown }>(
+  return lireFrais<{
+    prenom?: unknown;
+    nom?: unknown;
+    email?: unknown;
+    telephone?: unknown;
+  }>(
     CLE_CONTACT_VSL,
   );
 }

@@ -95,6 +95,20 @@ export function ReservationAppel({
     /* Le nom n'est donné qu'à l'optin de la Formation Genesis. */
     if (typeof contact?.nom === "string") setNom(contact.nom.trim());
     if (typeof contact?.email === "string") setEmail(contact.email.trim());
+    /* Le téléphone d'un lien d'e-mail (`telephone=`, `lib/contact-lien.ts`)
+       ou de l'opt-in Genesis, au format international : le pays se choisit
+       par son indicatif, le plus long qui convient, et le champ reçoit le
+       reste. Un indicatif hors de la liste laisse le champ vide. */
+    if (typeof contact?.telephone === "string") {
+      const numero = contact.telephone.trim();
+      const pays = [...PAYS]
+        .sort((a, b) => b.indicatif.length - a.indicatif.length)
+        .find((p) => numero.startsWith(p.indicatif));
+      if (pays) {
+        setPays(pays.code);
+        setTelephone(numero.slice(pays.indicatif.length));
+      }
+    }
   }, [lire]);
 
   // Les créneaux bougent : relus chaque minute tant que l'écran est ouvert,
