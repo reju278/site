@@ -175,7 +175,7 @@ export function consignesRendezVous(r: {
 
 /**
  * Les champs que Calendly envoie sous `answer_N`, dans l'ordre des questions
- * de l'événement « Candidature Funnels Club » (`appel-decouverte-l-clone`),
+ * de l'événement « Candidature Funnels Club » (`appel-decouverte-v-clone`, qui pose les mêmes questions dans le même ordre que l'ancien `appel-decouverte-l-clone`),
  * celui de `/appel` : `answer_1` est le téléphone, les suivants ses
  * questions. Notre réservation les transmet sous les mêmes noms (voir
  * `ReservationAppel`), et le formulaire de Calendly intégré en repli aussi.

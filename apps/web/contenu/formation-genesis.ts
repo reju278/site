@@ -361,7 +361,7 @@ export const reservationGenesis = {
   chemin: "/reservation",
   /* Le formulaire donné par Rémy, sans requête : `FormulaireCalendly`
      ajoute `hide_gdpr_banner`, les balises `utm_*` et le préremplissage. */
-  calendly: "https://calendly.com/funnels-club/candidature-funnels-club-fb-clone",
+  calendly: "https://calendly.com/funnels-club/appel-decouverte-v-clone",
   /**
    * La question de l'événement qui reçoit le téléphone : « Téléphone /
    * WhatsApp » est la première, `a1`, relevée par l'API de Calendly le

@@ -192,7 +192,7 @@ export const videoVsl = {
 
   appel: [
     { texte: "Postule maintenant pour un appel gratuit de " },
-    { texte: "30 min", gras: true },
+    { texte: "45 min", gras: true },
     {
       texte: " afin de savoir si tu es admissible au programme et au coaching ",
     },
@@ -493,7 +493,7 @@ export const strategieVsl = {
     encart: {
       titre: "Parlons de ton activité",
       texte:
-        "Un appel gratuit de 30 minutes avec l'équipe pour faire le point sur ton offre, ton prix et la façon dont tu la vends aujourd'hui.",
+        "Un appel gratuit de 45 minutes avec l'équipe pour faire le point sur ton offre, ton prix et la façon dont tu la vends aujourd'hui.",
     },
   },
   /* Le paragraphe propre à chaque activité, clé = le choix exact. */

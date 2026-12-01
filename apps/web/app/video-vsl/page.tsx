@@ -24,7 +24,7 @@ import { preload } from "react-dom";
 const metadonnees: Metadata = {
   title: { absolute: "Votre vidéo de formation · Funnels Club" },
   description:
-    "La vidéo de formation gratuite de Funnels Club, puis votre appel gratuit de 30 minutes avec l'équipe.",
+    "La vidéo de formation gratuite de Funnels Club, puis votre appel gratuit de 45 minutes avec l'équipe.",
   /* Le jeton de page externe de ClickFunnels : l'étape « VSL » du tunnel
      « 2026 : Direct VSL (Claude) », celle vers laquelle ClickFunnels renvoie
      après l'opt-in de `/course`. Le SDK chargé plus bas le lit dans le
@@ -33,7 +33,7 @@ const metadonnees: Metadata = {
   ...partageTunnel({
     titre: "Ta vidéo de formation offerte · Funnels Club",
     description:
-      "La vidéo de formation gratuite de Funnels Club, puis ton appel gratuit de 30 minutes avec l'équipe.",
+      "La vidéo de formation gratuite de Funnels Club, puis ton appel gratuit de 45 minutes avec l'équipe.",
     image: "video-vsl",
     alt: "Voici ta vidéo de formation offerte, Funnels Club",
   }),

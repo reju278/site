@@ -18,7 +18,7 @@ import { messageRemy } from "@/contenu/site";
 export const identiteAppel = {
   titrePage: "Réserve ton appel",
   description:
-    "Choisis le créneau qui te convient pour un appel de 30 minutes avec l'équipe Funnels Club, et réponds à quelques questions pour le préparer.",
+    "Choisis le créneau qui te convient pour un appel de 45 minutes avec l'équipe Funnels Club, et réponds à quelques questions pour le préparer.",
 } as const;
 
 export const reservationAppel = {
@@ -30,13 +30,13 @@ export const reservationAppel = {
   /* Le formulaire donné par Rémy, sans sa requête : `hide_gdpr_banner` est
      ajouté par `FormulaireCalendly`. */
   calendly:
-    "https://calendly.com/funnels-club/candidature-funnels-club-clone-5",
+    "https://calendly.com/funnels-club/appel-decouverte-v-clone",
   /* Le formulaire de la page `/appel` seule, sur demande de Rémy : celui de
      `funnels.club/appel`. Il est distinct de `calendly`, qui reste celui du
      formulaire posé sous la vidéo de `/video-vsl`. Même règle pour la requête :
      `hide_gdpr_banner` est ajouté par `FormulaireCalendly`. */
   calendlyPageAppel:
-    "https://calendly.com/funnels-club/appel-decouverte-l-clone",
+    "https://calendly.com/funnels-club/appel-decouverte-v-clone",
   /* **La hauteur sous laquelle le formulaire ne descend jamais**, en pixels.
      Calendly annonce 693 px à son premier affichage, et à cette hauteur sa
      colonne de gauche est coupée : la photo rognée en haut, une barre de
@@ -71,7 +71,7 @@ export const relanceNewsletter: {
 } = {
   titrePage: "Réservez votre appel découverte",
   description:
-    "Regardez la vidéo qui présente l'objectif de cet appel gratuit de 30 minutes, puis choisissez votre créneau avec l'équipe Funnels Club.",
+    "Regardez la vidéo qui présente l'objectif de cet appel gratuit de 45 minutes, puis choisissez votre créneau avec l'équipe Funnels Club.",
   accroche: [
     { texte: "SI VOUS AVEZ DES " },
     { texte: "CONNAISSANCES", ton: "vert" },
@@ -99,7 +99,7 @@ export const relanceNewsletter: {
   etape2: {
     numero: "Étape 2/2",
     texte:
-      "Réservez votre appel GRATUIT de 30 minutes afin de savoir si vous êtes admissible au programme et au coaching \"Funnels Club\"",
+      "Réservez votre appel GRATUIT de 45 minutes afin de savoir si vous êtes admissible au programme et au coaching \"Funnels Club\"",
   },
   /* Le lecteur de la page d'origine. La durée et l'affiche sont relevées sur
      le média chez Wistia. */
@@ -147,7 +147,7 @@ export const messageRemyAppel: ContenuMessage = {
  * champs, et le rendez-vous envoyé à Calendly par son API (issue #7). Voir
  * `app/appel/actions.ts` et `ReservationAppel`.
  *
- * **L'événement est « Candidature Funnels Club »** (`appel-decouverte-l-clone`,
+ * **L'événement est « Candidature Funnels Club »** (`appel-decouverte-v-clone`, 45 minutes, le « One Call Close » qui remplace partout depuis le 1er décembre 2026 le 30 minutes `appel-decouverte-l-clone`,
  * anciennement « Appel découverte (YT) »), en tourniquet sur l'équipe.
  * **Ses questions sont recopiées au caractère près**, relevées par l'API le
  * 5 novembre 2026 après leur refonte par Rémy, espaces insécables comprises : c'est sous ces intitulés que
@@ -179,12 +179,12 @@ type QuestionReservation = {
 
 export const reservationYt = {
   evenement:
-    "https://api.calendly.com/event_types/78a4af97-8aa8-45e0-866c-fde37f97088f",
+    "https://api.calendly.com/event_types/45f36c8f-7023-4ef4-b12d-be9d562ea36c",
   marque: "Funnels.Club",
   titre: "Candidature Funnels Club",
-  duree: "30 min",
-  /* La même durée, pour écrire le créneau « de 12:00 à 12:30 ». */
-  dureeMinutes: 30,
+  duree: "45 min",
+  /* La même durée, pour écrire le créneau « de 12:00 à 12:45 ». */
+  dureeMinutes: 45,
   choisirJour: "Choisis un jour",
   /* « À quelle heure le jeudi 5 novembre ? » */
   choisirHeure: (jour: string) => `À quelle heure le ${jour} ?`,
@@ -221,7 +221,7 @@ export const reservationYt = {
       question:
         "Quel produit digital veux-tu développer grâce au tunnel de vente ?",
       libelle: "Quel produit digital veux-tu développer grâce au tunnel de vente ?",
-      choix: ["Formation en ligne", "Coaching / consulting", "Prestation de service"],
+      choix: ["Formation en ligne ", "Coaching / Consulting ", "Prestation de services (digitale)"],
     },
     {
       cle: "objectif",
@@ -257,8 +257,8 @@ export const reservationYt = {
         "Es-tu disposé et apte à investir pour être accompagné et développer ton activité ?",
       choix: [
         "OUI, j'ai les ressources financières pour me faire accompagner",
-        "J'ai accès aux moyens financiers pour investir dans la croissance de mon activité",
-        "NON, je n'ai PAS accès aux ressources financières pour me faire accompagner",
+        " J'ai accès aux moyens financiers pour investir dans la croissance de mon activité",
+        " NON, je n'ai PAS accès aux ressources financières pour me faire accompagner",
       ],
     },
     /* Typées une à une plutôt que figées : la page doit savoir traiter tout

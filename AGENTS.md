@@ -2016,6 +2016,19 @@ garantie.
 
 ---
 
+## Un seul rendez-vous d'appel : le « One Call Close »
+
+Depuis le 1er décembre 2026 (Rémy), toute page d'appel réserve sur
+« Candidature Funnels Club », 45 minutes (`appel-decouverte-v-clone`),
+**remplacé et non doublé** : `/appel` et `/appel-relance-newsletter`
+(`reservationYt`, qui réserve par l'API), `/reservation` (Genesis) et les
+deux prises d'appel de N (`appelCourseModele`). Les textes qui annonçaient
+« 30 minutes » disent 45. Ses questions sont celles de l'ancien
+`appel-decouverte-l-clone`, dans le même ordre ; ses choix portent des
+espaces en trop chez Calendly, recopiés tels quels dans `reservationYt`.
+Une page qui intègre l'iframe part, une fois réservé, là où ce rendez-vous
+redirige chez Calendly, la même adresse pour toutes.
+
 ## Un tunnel n'est pas une page du site
 
 `/hub`, `/immersion`, `/preparation`, `/appel`, `/thanks`, `/prochaine-etape`, `/strategie`, `/formation-genesis`, `/course-modele` et les pages de témoignage (`/roland`, `/francois` et les autres, voir `lib/pages-temoignage.ts`) sont des **tunnels** : on y arrive par un lien qu'on a

@@ -243,7 +243,7 @@ export const videoCourseModele = {
      offerte Rémy ». La page ClickFunnels disait « Votre formation offerte ». */
   titre: "Ta formation offerte",
   appel: [
-    "Postulez maintenant pour un appel gratuit de 30 min afin de savoir si vous êtes admissible au programme et au coaching ",
+    "Postulez maintenant pour un appel gratuit de 45 min afin de savoir si vous êtes admissible au programme et au coaching ",
     { gras: "“Funnels Club”" },
   ] as Segment[],
   /* Tutoyé, sur demande de Rémy. */
@@ -273,7 +273,7 @@ export const appelCourseModele = {
    * (`EVENEMENTS_APPEL_RESERVE`, dépôt `Funnels-Club`) : changer d'événement
    * oblige à changer les deux.
    */
-  calendly: "https://calendly.com/funnels-club/candidature-funnels-club-yt-clone-2",
+  calendly: "https://calendly.com/funnels-club/appel-decouverte-v-clone",
   /**
    * **Le formulaire de la version B** (test A/B, 30 novembre 2026), donné par
    * Rémy : « Candidature Funnels Club » (`appel-decouverte-v-clone`, 45 min),
