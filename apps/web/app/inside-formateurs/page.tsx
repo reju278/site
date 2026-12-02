@@ -1,6 +1,6 @@
 import { BoutonGenesis } from "@/components/bouton-genesis";
 import { CartesTemoignage } from "@/components/cartes-temoignage";
-import { CompteurVue } from "@/components/compteur-vue";
+import { CompteurPreparation } from "@/components/tunnel-appel";
 import { LecteurVideo } from "@/components/lecteur-video";
 import { LogoFunnels } from "@/components/logo-funnels";
 import { NavAncres } from "@/components/nav-ancres";
@@ -67,8 +67,10 @@ export default function InsideFormateurs() {
   return (
     <main className="bg-[var(--genesis-fond)] pb-16 text-[var(--genesis-encre)] sm:pb-24">
       {/* L'étape #5 de Course modèle dans le CRM, « Page de préparation »
-          (Rémy, 30 novembre 2026) : la visite compte sous `preparation`. */}
-      <CompteurVue tunnel="course-modele" etape="preparation" />
+          (Rémy, 30 novembre 2026) : la visite compte sous `preparation`, et
+          sous Direct Webinar (P) pour qui vient de sa prise d'appel (2
+          décembre 2026, `lib/tunnel-appel.ts`). */}
+      <CompteurPreparation />
       {/* La barre du haut de la page source : le logo, puis les quatre
           ancres, dans l'ordre de la page, l'onglet actif souligné en bleu.
           Collée en haut, sur le fond du tunnel. */}

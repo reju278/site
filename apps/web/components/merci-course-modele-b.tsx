@@ -1,11 +1,9 @@
 import { BoutonGenesis } from "@/components/bouton-genesis";
-import { CompteurReservationAppel } from "@/components/compteur-reservation-appel";
-import { CompteurVue } from "@/components/compteur-vue";
 import { LecteurVideo } from "@/components/lecteur-video";
 import { SectionEquipe } from "@/components/section-equipe";
 import { TitreConfirmationB } from "@/components/titre-confirmation-b";
 import { GeluleAlerte } from "@/components/titre-confirmation-form";
-import { VisiteAppelCrm } from "@/components/visite-appel-crm";
+import { SuiviConfirmation } from "@/components/tunnel-appel";
 import { confirmationCourseModeleB } from "@/contenu/course-modele";
 import { CHEMIN_INSIDE_FORMATEURS } from "@/contenu/inside-formateurs";
 import { scriptCapture } from "@/lib/reservation-capture";
@@ -32,6 +30,8 @@ import { Fragment } from "react";
  * réservation rangée sous la version de la prise d'appel, la version de la
  * personne, et le relevé de la réservation que Calendly met dans l'adresse
  * (`scriptCapture`), qui l'en retire et donne au CRM l'adresse e-mail.
+ * **Sous le tunnel d'où vient la réservation** (`SuiviConfirmation`) : la
+ * page sert aussi Direct Webinar (P) depuis le 2 décembre 2026.
  */
 export function MerciCourseModeleB() {
   const { titre, consigne, video, important, preparation, bouton } =
@@ -39,10 +39,9 @@ export function MerciCourseModeleB() {
 
   return (
     <main className="bg-[var(--genesis-fond)] pb-16 text-[var(--genesis-encre)] sm:pb-24">
-      <CompteurVue tunnel="course-modele" etape="merci" />
-      <CompteurVue tunnel="course-modele" etape="merci-b" />
-      <CompteurReservationAppel />
-      <VisiteAppelCrm etape="merci" version="b" />
+      {/* Ce que la visite compte, sous le tunnel d'où vient la réservation :
+          N (ses versions comprises), ou P depuis le 2 décembre 2026. */}
+      <SuiviConfirmation version="b" />
       <div
         hidden
         dangerouslySetInnerHTML={{ __html: `<script>${scriptCapture}</script>` }}

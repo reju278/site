@@ -25,9 +25,10 @@ function emailReservation() {
 /**
  * **Dit au CRM qui arrive sur la page d'appel d'un tunnel**, sur demande de
  * Rémy : la colonne « Page d'appel » de l'onglet Inscription (oui ou non, au
- * dessin des tableaux des closeurs). Course modèle (`/course-modele/appel`)
- * et Formation Genesis (`/reservation`, depuis le 27 novembre 2026), chacun
- * vers son point d'opt-in.
+ * dessin des tableaux des closeurs). Course modèle (`/course-modele/appel`),
+ * Formation Genesis (`/reservation`, depuis le 27 novembre 2026) et Direct
+ * Webinar (P) (`/inscription/appel`, 2 décembre 2026), chacun vers son point
+ * d'opt-in.
  *
  * **Et la version d'un test A/B** (30 novembre 2026) : celle de la prise
  * d'appel de Course modèle, et, posé sur sa confirmation (`etape="merci"`),
@@ -48,7 +49,7 @@ export function VisiteAppelCrm({
   version,
 }: {
   /** Le point d'opt-in du tunnel dans le CRM : `/<tunnel>/optin`. */
-  tunnel?: "course-modele" | "genesis";
+  tunnel?: "course-modele" | "genesis" | "direct-webinar-p";
   /** La page : la prise d'appel, ou la confirmation (Course modèle). */
   etape?: "appel" | "merci";
   /** La version de la page, quand elle est en test A/B. */

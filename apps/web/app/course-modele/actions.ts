@@ -1,6 +1,7 @@
 "use server";
 
 import { optinCourseModele, TAG_COURSE_MODELE } from "@/contenu/course-modele";
+import { CHAMPS_CLICKFUNNELS_P, TAGS_P } from "@/contenu/direct-webinar-p";
 import {
   type ApiClickFunnels,
   apiClickFunnels,
@@ -10,6 +11,7 @@ import {
   upsertContact,
 } from "@/lib/clickfunnels";
 import { refusEmail } from "@/lib/filtre-email-serveur";
+import type { CleTunnelInscription } from "@/lib/tunnel-inscription";
 import { after } from "next/server";
 
 /**
@@ -38,10 +40,40 @@ import { after } from "next/server";
  * reçoit l'opt-in par ailleurs : la personne n'est jamais perdue de vue.
  */
 
-const TUNNEL = "Course modèle";
+/**
+ * **Ce que chaque tunnel pose dans ClickFunnels**, lu côté serveur à partir
+ * de sa clé : la page ne dit que de quel tunnel elle est, jamais quel tag
+ * poser. N pose « Inscription (N) », qui lance sa séquence ; P (2 décembre
+ * 2026) pose « Inscription (P) », qui lance la sienne, sa copie
+ * (`contenu/direct-webinar-p.ts`). Chacun range la situation et le chiffre
+ * d'affaires dans ses propres champs.
+ */
+const TUNNELS: Record<
+  CleTunnelInscription,
+  {
+    nom: string;
+    tags: readonly number[];
+    champs: { situation: string; ca: string };
+  }
+> = {
+  "course-modele": {
+    nom: "Course modèle",
+    tags: [TAG_COURSE_MODELE.id],
+    champs: { situation: "course_modele_situation", ca: "course_modele_ca" },
+  },
+  "direct-webinar-p": {
+    nom: "Direct Webinar (P)",
+    tags: TAGS_P.map((tag) => tag.id),
+    champs: CHAMPS_CLICKFUNNELS_P,
+  },
+};
+
+const reglages = (tunnel: unknown) =>
+  TUNNELS[tunnel === "direct-webinar-p" ? "direct-webinar-p" : "course-modele"];
 
 async function inscrire(
   api: ApiClickFunnels,
+  reglage: (typeof TUNNELS)[CleTunnelInscription],
   prenom: string,
   nom: string,
   email: string,
@@ -54,9 +86,14 @@ async function inscrire(
       custom_attributes: { consentement: "oui" },
     });
     if (typeof id !== "number") return id;
-    return await poserTag(api, id, TAG_COURSE_MODELE.id);
+    // Chaque tag à son tour, et seulement s'il manque (`poserTag`).
+    for (const tag of reglage.tags) {
+      const pose = await poserTag(api, id, tag);
+      if (!pose.ok) return pose;
+    }
+    return { ok: true };
   } catch (erreur) {
-    console.error(`${TUNNEL} : réseau`, erreur);
+    console.error(`${reglage.nom} : réseau`, erreur);
     return { ok: false, raison: "reseau" };
   }
 }
@@ -65,7 +102,11 @@ export async function inscrireCourseModele(
   prenom: string,
   nom: string,
   email: string,
+  /** Le tunnel de la fenêtre : N si absent (une page encore en cache). */
+  tunnel?: CleTunnelInscription,
 ): Promise<Resultat> {
+  const reglage = reglages(tunnel);
+  const TUNNEL = reglage.nom;
   const prenomPropre = prenom.trim().slice(0, 100);
   const nomPropre = nom.trim().slice(0, 100);
   const emailPropre = email.trim().toLowerCase().slice(0, 200);
@@ -78,12 +119,12 @@ export async function inscrireCourseModele(
   if (!api) return { ok: false, raison: "configuration" };
 
   after(async () => {
-    let resultat = await inscrire(api, prenomPropre, nomPropre, emailPropre);
+    let resultat = await inscrire(api, reglage, prenomPropre, nomPropre, emailPropre);
     /* Une adresse que ClickFunnels refuse (422) ne passera pas mieux la
        seconde fois ; une panne passagère, si. */
     if (!resultat.ok && resultat.raison !== "champs") {
       await new Promise((attente) => setTimeout(attente, 2000));
-      resultat = await inscrire(api, prenomPropre, nomPropre, emailPropre);
+      resultat = await inscrire(api, reglage, prenomPropre, nomPropre, emailPropre);
     }
     if (!resultat.ok)
       console.error(`${TUNNEL} : inscription perdue (${resultat.raison})`);
@@ -104,7 +145,11 @@ export async function situerCourseModele(
   situation: string,
   /** Le chiffre d'affaires, pour qui a déjà une activité. */
   ca?: string,
+  /** Le tunnel de la fenêtre : N si absent. */
+  tunnel?: CleTunnelInscription,
 ): Promise<Resultat> {
+  const reglage = reglages(tunnel);
+  const TUNNEL = reglage.nom;
   const emailPropre = email.trim().toLowerCase().slice(0, 200);
   const choix = optinCourseModele.fenetre.situations.find(
     (s) => s.valeur === situation,
@@ -124,10 +169,10 @@ export async function situerCourseModele(
         const id = await upsertContact(api, {
           email_address: emailPropre,
           custom_attributes: {
-            course_modele_situation: choix.libelle,
-            // Le chiffre d'affaires, champ `course_modele_ca`, créé par
+            [reglage.champs.situation]: choix.libelle,
+            // Le chiffre d'affaires (`course_modele_ca` pour N), créé par
             // ClickFunnels au premier envoi comme la situation.
-            ...(niveau ? { course_modele_ca: niveau.libelle } : {}),
+            ...(niveau ? { [reglage.champs.ca]: niveau.libelle } : {}),
           },
         });
         return typeof id === "number";

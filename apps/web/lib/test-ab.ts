@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-import type { VersionAB } from "@/lib/version-ab";
+import type { VersionTest } from "@/lib/version-ab";
 
 /**
  * **La répartition d'un test A/B**, pour l'adresse que portent les liens et
@@ -31,20 +31,54 @@ export function repartir(
     partB = 0.5,
   }: { cookie: string; a: string; b: string; partB?: number },
 ) {
+  return repartirEntre(request, {
+    cookie,
+    versions: [
+      { id: "a", chemin: a, part: 1 - partB },
+      { id: "b", chemin: b, part: partB },
+    ],
+  });
+}
+
+/**
+ * **La répartition entre plus de deux versions** : le test A/B/C de l'opt-in
+ * de Direct Webinar (P), sur demande de Rémy le 2 décembre 2026. Les mêmes
+ * règles que `repartir`, qui n'en est que le cas à deux versions : le cookie
+ * de trente jours, une version qui ne reçoit plus personne rend ses
+ * visiteurs, les paramètres gardés, rien en cache.
+ *
+ * `part` est la part du trafic de chaque version ; les parts sont lues
+ * relativement à leur somme (un tiers chacune : `1`, `1`, `1` ou `1/3`…).
+ */
+export function repartirEntre(
+  request: NextRequest,
+  {
+    cookie,
+    versions,
+  }: {
+    cookie: string;
+    versions: readonly { id: VersionTest; chemin: string; part: number }[];
+  },
+) {
+  const servies = versions.filter((version) => version.part > 0);
   const gardee = request.cookies.get(cookie)?.value;
-  const encoreServie =
-    (gardee === "a" && partB < 1) || (gardee === "b" && partB > 0);
-  const version: VersionAB = encoreServie
-    ? (gardee as VersionAB)
-    : Math.random() < partB
-      ? "b"
-      : "a";
+  const encoreServie = servies.find((version) => version.id === gardee);
+  const tiree = () => {
+    const total = servies.reduce((somme, version) => somme + version.part, 0);
+    let tirage = Math.random() * total;
+    for (const version of servies) {
+      tirage -= version.part;
+      if (tirage < 0) return version;
+    }
+    return servies.at(-1) ?? versions[0]!;
+  };
+  const version = encoreServie ?? tiree();
   const cible = request.nextUrl.clone();
-  cible.pathname = version === "a" ? a : b;
+  cible.pathname = version.chemin;
   const reponse = NextResponse.redirect(cible, 307);
   reponse.headers.set("Cache-Control", "no-store");
-  if (gardee !== version) {
-    reponse.cookies.set(cookie, version, {
+  if (gardee !== version.id) {
+    reponse.cookies.set(cookie, version.id, {
       maxAge: 30 * 24 * 60 * 60,
       path: "/",
       sameSite: "lax",

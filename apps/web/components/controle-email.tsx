@@ -36,7 +36,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
  *   pas prévenu : le formulaire avance, mais plus rien ne part.
  */
 
-type Tunnel = "formation-genesis" | "course-modele";
+type Tunnel = "formation-genesis" | "course-modele" | "direct-webinar-p";
 
 /** Les phrases d'un refus, une par motif (sauf le robot, qu'on ne prévient
  *  pas). */

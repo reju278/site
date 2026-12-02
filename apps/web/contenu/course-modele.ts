@@ -1,4 +1,5 @@
 import { optinGenesis } from "@/contenu/formation-genesis";
+import type { TunnelInscription } from "@/lib/tunnel-inscription";
 
 /**
  * « Course modèle », servie sur `go.funnels.club/course-modele` : la copie de
@@ -84,6 +85,10 @@ export const CHEMINS_COURSE_MODELE = {
      (24 novembre 2026). L'ancienne, `/video`, y redirige. La clé reste
      `video`, comme l'étape du CRM. */
   video: `${RACINE_COURSE_MODELE}/vsl`,
+  /* **La même vidéo, à l'adresse des e-mails de la séquence** : sans
+     « vsl », sur demande de Rémy le 2 décembre 2026. Une page, pas une
+     redirection (`app/course-modele/formation`). */
+  formation: `${RACINE_COURSE_MODELE}/formation`,
   /* **L'adresse qui répartit 50 / 50** entre les deux versions de la prise
      d'appel (test A/B, sur demande de Rémy le 30 novembre 2026) : celle du
      bouton de la VSL et des e-mails. Voir `course-modele/appel/route.ts`.
@@ -452,4 +457,19 @@ export const optinCourseModeleB = {
     "Vendre avec de gros profits en fixant des prix justes afin de vivre confortablement de votre activité en ligne.",
   ],
   bouton: "Voir la formation GRATUITE",
+};
+
+/**
+ * Ce que la fenêtre d'inscription doit savoir de N (`FenetreCourseModele`) :
+ * la même fenêtre sert Direct Webinar (P), avec ses propres réglages
+ * (`INSCRIPTION_P`, `contenu/direct-webinar-p.ts`).
+ */
+export const INSCRIPTION_N: TunnelInscription = {
+  cle: "course-modele",
+  apres: APRES_INSCRIPTION,
+  hyros: TAG_HYROS_COURSE_MODELE,
+  video: {
+    id: videoCourseModele.video.id,
+    couleur: videoCourseModele.video.couleur,
+  },
 };

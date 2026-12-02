@@ -2879,6 +2879,51 @@ Chaque page compte sa visite (`CompteurVue tunnel="course-modele"`, étapes
 et les versions des tests A/B). Une étape de plus se déclare ici par son
 `CompteurVue`, et dans le CRM dans `TUNNELS` et `ETAPES_MESUREES`.
 
+**Direct Webinar (P), `/inscription`** (Rémy, 2 décembre 2026) : **la
+copie de Course modèle**, mêmes pages et même fenêtre, sous son propre
+tunnel du CRM (`direct-webinar-p`). Le contenu est dans
+`contenu/direct-webinar-p.ts`. **Les corps de page sont partagés** depuis ce
+jour : `OptinVersionA` et `OptinCarte` (`optin-direct-webinar.tsx`, la A de
+N, et le dessin de la B), `VslDirectWebinar` (`vsl-direct-webinar.tsx`),
+`AppelCourseModele` (son `tunnel`) ; les pages de N et de P ne disent plus
+que leur tunnel, leur version et leurs textes. **La fenêtre d'inscription
+reçoit son tunnel** (`FenetreCourseModele tunnel=…`, `TunnelInscription` de
+`lib/tunnel-inscription.ts`) : le point d'opt-in du CRM (`/<cle>/optin`),
+la page suivante, le tag Hyros, la vidéo à précharger ; la server action
+lit les tags et les champs ClickFunnels à partir de la clé, jamais de la
+page.
+
+- `/inscription` **répartit en A/B/C** (`repartirEntre` de
+  `lib/test-ab.ts`, dont `repartir` n'est que le cas à deux versions ;
+  `PARTS_OPTIN_P`, un tiers chacune ; cookie `dwp-version`) : A
+  `/inscription/wimot` (la A de N), B `/6dn9h` (la B de N), C `/6otdb`
+  (le dessin de la B avec le texte et l'image de `funnels.club/course-2026`,
+  à l'identique, gras et souligné compris ; l'image porte déjà son bouton
+  lecture, rien ne s'y pose). Le CRM affiche la même répartition.
+- `/inscription/vsl` : la VSL de N avec la vidéo de `funnels.club/vsl-2025`,
+  `di3bzcmi50` (celle de `/video-vsl`), son affiche copiée dans
+  `public/temoignages` pour `app/affiches`.
+- **Jamais « vsl » dans le lien d'un e-mail** (Rémy, 2 décembre 2026) :
+  `/inscription/formation` et `/course-modele/formation` servent la même
+  page que leur VSL (une page, pas une redirection : l'adresse vue reste
+  sans le mot), et ce sont elles que portent les séquences de P et de N.
+  Les pages en `/vsl` restent pour les publicités.
+- `/inscription/appel` : la prise d'appel de N, sans test, le « One Call
+  Close » prérempli. **La confirmation et la page de préparation sont
+  celles de N** : Calendly y renvoie tout l'événement. La prise d'appel pose
+  le cookie `tunnel-appel` (`MarqueTunnelAppel`, `lib/tunnel-appel.ts`) ;
+  la confirmation (`SuiviConfirmation`) et `/inside-formateurs`
+  (`CompteurPreparation`) comptent sous le tunnel qu'il nomme, N par
+  défaut. Les prises d'appel de N le posent aussi : la dernière vue
+  l'emporte.
+- ClickFunnels : « Inscription (P) », qui lance « Direct Webinar (P) :
+  séquence email (5 jours) » (`ZxXNpp`), **la copie de celle de N** (liens
+  vers `/inscription/vsl` et `/inscription/appel`, `el=email-dwp-sN`, tout
+  en `| url_encode`) ; champs `direct_webinar_p_situation` et
+  `direct_webinar_p_ca`. Hyros : `!course-2026`. **Pas « inscription vsl »**,
+  qui lançait la « Séquence email (S) API V2.0 », dont les e-mails mènent
+  aux pages ClickFunnels de l'autre tunnel.
+
 **Ajouter une page** : une clé dans `lib/pages-temoignage.ts`, une entrée dans
 `SOURCES`, et **la même clé dans le catalogue du CRM**,
 `PAGES_TEMOIGNAGE` de `packages/backend/convex/funnels.ts` du dépôt

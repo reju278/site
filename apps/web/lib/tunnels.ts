@@ -45,6 +45,9 @@ export const TUNNELS = [
   "/course-modele",
   /* La page de préparation de la confirmation B de Course modèle. */
   "/inside-formateurs",
+  /* Direct Webinar (P), 2 décembre 2026 : l'opt-in en test A/B/C, la
+     vidéo et la prise d'appel. Sa confirmation est celle de Course modèle. */
+  "/inscription",
 ] as const;
 
 /** L'adresse est-elle dans un tunnel, racine ou sous-page ? */

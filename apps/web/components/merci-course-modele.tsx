@@ -1,12 +1,10 @@
-import { CompteurReservationAppel } from "@/components/compteur-reservation-appel";
-import { CompteurVue } from "@/components/compteur-vue";
 import { LecteurVideo } from "@/components/lecteur-video";
 import { ReprendreVsl } from "@/components/reprendre-vsl";
 import { PreuvesTunnel } from "@/components/preuves-tunnel";
 import { RendezVousCloseur } from "@/components/rendez-vous-closeur";
 import { TitreConfirmationForm } from "@/components/titre-confirmation-form";
 import { VideoDepartZero } from "@/components/video-depart-zero";
-import { VisiteAppelCrm } from "@/components/visite-appel-crm";
+import { SuiviConfirmation } from "@/components/tunnel-appel";
 import {
   CHEMINS_COURSE_MODELE,
   confirmationCourseModele,
@@ -85,12 +83,9 @@ export function MerciCourseModele({ version }: { version: VersionAB }) {
           visiteur de cette page est un appel réservé. Puis dans sa version
           du test A/B, et dans la version de la prise d'appel d'où vient la
           réservation (`appel-a-reserve`, `appel-b-reserve`). */}
-      <CompteurVue tunnel="course-modele" etape="merci" />
-      <CompteurVue tunnel="course-modele" etape={`merci-${version}`} />
-      <CompteurReservationAppel />
-      {/* Et la version de chaque personne que le CRM connaît : la colonne
-          « Version confirmation » de l'onglet Inscription. */}
-      <VisiteAppelCrm etape="merci" version={version} />
+      {/* Sous le tunnel d'où vient la réservation : N, ou P depuis le 2
+          décembre 2026 (`SuiviConfirmation`). */}
+      <SuiviConfirmation version={version} />
       {/* **Le relevé de la réservation**, en HTML brut et en tête de page,
           comme sur `/thanks` : il lit ce que Calendly a mis dans l'adresse et
           l'en retire pendant la lecture du HTML, donc avant Google Tag

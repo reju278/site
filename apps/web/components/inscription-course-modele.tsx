@@ -13,13 +13,9 @@ import {
   useRelance,
 } from "@/components/controle-email";
 import type { Resultat } from "@/lib/clickfunnels";
+import type { TunnelInscription } from "@/lib/tunnel-inscription";
 import { adresseLecteurWistia } from "@/components/lecteur-video";
-import {
-  APRES_INSCRIPTION,
-  optinCourseModele,
-  TAG_HYROS_COURSE_MODELE,
-  videoCourseModele,
-} from "@/contenu/course-modele";
+import { INSCRIPTION_N, optinCourseModele } from "@/contenu/course-modele";
 import { API_FUNNELS, CLE_CONTACT_VSL, legalesVsl } from "@/contenu/vsl";
 import {
   Dialog,
@@ -86,11 +82,19 @@ const DUREE_CHARGEMENT = 5500;
 const OuvrirFenetre = createContext<(() => void) | null>(null);
 
 /**
- * La version de la page d'opt-in (test A/B, sur demande de Rémy) : elle part
- * au CRM avec l'inscription, qui compte les inscrits de chaque version.
+ * La version de la page d'opt-in (test A/B, sur demande de Rémy ; A/B/C pour
+ * Direct Webinar (P)) : elle part au CRM avec l'inscription, qui compte les
+ * inscrits de chaque version.
  */
-export type VersionOptin = "a" | "b";
+export type VersionOptin = "a" | "b" | "c";
 const VersionFenetre = createContext<VersionOptin | undefined>(undefined);
+
+/**
+ * **Le tunnel de la fenêtre** : N par défaut, P sur `/inscription` (2
+ * décembre 2026). Il dit où part l'inscription (le CRM, ClickFunnels,
+ * Hyros), et quelle page suit. Voir `lib/tunnel-inscription.ts`.
+ */
+const TunnelFenetre = createContext<TunnelInscription>(INSCRIPTION_N);
 
 const useOuvrir = () => {
   const ouvrir = useContext(OuvrirFenetre);
@@ -107,10 +111,13 @@ const useOuvrir = () => {
  */
 export function FenetreCourseModele({
   version,
+  tunnel = INSCRIPTION_N,
   children,
 }: {
   /** La version de la page (test A/B), pour le CRM. */
   version?: VersionOptin;
+  /** Le tunnel : N par défaut. */
+  tunnel?: TunnelInscription;
   children: ReactNode;
 }) {
   const { fenetre } = optinCourseModele;
@@ -118,6 +125,7 @@ export function FenetreCourseModele({
   const ouvrir = useCallback(() => setOuvert(true), []);
 
   return (
+    <TunnelFenetre.Provider value={tunnel}>
     <VersionFenetre.Provider value={version}>
     <OuvrirFenetre.Provider value={ouvrir}>
       {children}
@@ -148,6 +156,7 @@ export function FenetreCourseModele({
       </Dialog>
     </OuvrirFenetre.Provider>
     </VersionFenetre.Provider>
+    </TunnelFenetre.Provider>
   );
 }
 
@@ -208,10 +217,11 @@ type Hyros = {
  * morceaux sont dans le cache du navigateur.
  */
 function Prechargement() {
-  const { id, couleur } = videoCourseModele.video;
+  const { apres, video } = useContext(TunnelFenetre);
+  const { id, couleur } = video;
   return (
     <>
-      <link rel="prefetch" href={APRES_INSCRIPTION} as="document" />
+      <link rel="prefetch" href={apres} as="document" />
       <link rel="prefetch" href={`/affiches/${id}.webp`} as="image" />
       <link rel="prefetch" href={`/affiches/${id}-640.webp`} as="image" />
       <iframe
@@ -262,6 +272,7 @@ type Etape = "nom" | "email" | "situation" | "ca" | "chargement";
 function Formulaire() {
   const { fenetre } = optinCourseModele;
   const version = useContext(VersionFenetre);
+  const tunnel = useContext(TunnelFenetre);
   const [etape, setEtape] = useState<Etape>("nom");
   const [prenom, setPrenom] = useState("");
   const [nom, setNom] = useState("");
@@ -282,7 +293,7 @@ function Formulaire() {
   const formulaireRef = useRef<HTMLFormElement>(null);
   /** Le filtre des faux e-mails (`controle-email.tsx`), le même que Genesis,
    *  et l'envoi relancé après une correction acceptée ou refusée. */
-  const controle = useControleEmail("course-modele", fenetre.erreurs);
+  const controle = useControleEmail(tunnel.cle, fenetre.erreurs);
   const relancer = useRelance(formulaireRef);
   /** Un robot pris au piège : la fenêtre avance, plus rien ne part. */
   const robot = useRef(false);
@@ -329,7 +340,7 @@ function Formulaire() {
     ca?: string,
   ) => {
     if (robot.current) return;
-    void fetch(`${API_FUNNELS}/course-modele/optin`, {
+    void fetch(`${API_FUNNELS}/${tunnel.cle}/optin`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       keepalive: true,
@@ -368,7 +379,7 @@ function Formulaire() {
   const inscrire = async (): Promise<Resultat> => {
     if (robot.current) return { ok: true };
     const essai = () =>
-      inscrireCourseModele(prenom, nom, email.trim()).catch(
+      inscrireCourseModele(prenom, nom, email.trim(), tunnel.cle).catch(
         (): Resultat => ({ ok: false, raison: "reseau" }),
       );
     let resultat = await essai();
@@ -377,7 +388,7 @@ function Formulaire() {
     if (resultat.ok && signale.current !== email.trim()) {
       signale.current = email.trim();
       const fenetreGtm = window as unknown as { dataLayer?: unknown[] };
-      fenetreGtm.dataLayer?.push({ event: "lead", funnel: "course-modele" });
+      fenetreGtm.dataLayer?.push({ event: "lead", funnel: tunnel.cle });
     }
     return resultat;
   };
@@ -444,7 +455,7 @@ function Formulaire() {
          tout le temps du choix pour partir. */
       try {
         if (!robot.current) {
-          (window as unknown as Hyros).hrs?.addLeadTag?.(TAG_HYROS_COURSE_MODELE);
+          (window as unknown as Hyros).hrs?.addLeadTag?.(tunnel.hyros);
           window.dispatchEvent(
             new CustomEvent("hyros_email", { detail: { email: adresse } }),
           );
@@ -500,11 +511,13 @@ function Formulaire() {
     }
     signalerCrm("situation", valeur, ca);
     if (!robot.current) {
-      void situerCourseModele(email.trim(), valeur, ca).catch(() => {});
+      void situerCourseModele(email.trim(), valeur, ca, tunnel.cle).catch(
+        () => {},
+      );
     }
     ranger();
     await plein;
-    window.location.assign(APRES_INSCRIPTION);
+    window.location.assign(tunnel.apres);
   };
 
   const leNom = prenom.trim();
