@@ -2570,7 +2570,7 @@ la coupure du titre de la fenêtre saute, sinon il prenait trois lignes.
 
 **L'inscription part à l'e-mail, à quatre endroits**, dans cet ordre, et le
 choix s'affiche aussitôt : Hyros
-(`hrs.addLeadTag("!course-2025")` puis l'événement `hyros_email`, les deux
+(`hrs.addLeadTag("!course-2025")` et `hrs.addLeadTag("!direct-webinar-n")` (Rémy, 2 décembre 2026 : le tag du tunnel, l'ancien gardé pour les rapports) puis l'événement `hyros_email`, les deux
 points d'entrée de son script universel ; il ne lit pas seul les champs d'une
 fenêtre née après son passage), le CRM (`API_FUNNELS/course-modele/optin`, en
 tâche de fond), ClickFunnels (le contact et le tag jaune « Inscription (N) », id 483202,
@@ -2920,7 +2920,7 @@ page.
   séquence email (5 jours) » (`ZxXNpp`), **la copie de celle de N** (liens
   vers `/inscription/vsl` et `/inscription/appel`, `el=email-dwp-sN`, tout
   en `| url_encode`) ; champs `direct_webinar_p_situation` et
-  `direct_webinar_p_ca`. Hyros : `!course-2026`. **Pas « inscription vsl »**,
+  `direct_webinar_p_ca`. Hyros : `!direct-webinar-p` (`!course-2026` ne s'accrochait à aucun inscrit ; le nouveau, vérifié le 2 décembre 2026 sur un lead de test). **Pas « inscription vsl »**,
   qui lançait la « Séquence email (S) API V2.0 », dont les e-mails mènent
   aux pages ClickFunnels de l'autre tunnel.
 

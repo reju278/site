@@ -66,6 +66,13 @@ export const TAG_COURSE_MODELE = { id: 483202, nom: "Inscription (N)" } as const
 export const TAG_HYROS_COURSE_MODELE = "!course-2025";
 
 /**
+ * **Le tag du tunnel chez Hyros**, `!direct-webinar-n` (Rémy, 2 décembre
+ * 2026), posé avec l'ancien : `!course-2025` reste, les rapports de Hyros
+ * le lisent.
+ */
+export const TAGS_HYROS_COURSE_MODELE = [TAG_HYROS_COURSE_MODELE, "!direct-webinar-n"] as const;
+
+/**
  * Le parcours, de page en page, sur le modèle de ClickFunnels
  * (`course-2025-fb`, `vsl-2025-fb`, `appel-2025-fb`, `thanks`), sur demande
  * de Rémy : l'opt-in, la vidéo, la prise d'appel, la confirmation. Tout sous
@@ -467,7 +474,7 @@ export const optinCourseModeleB = {
 export const INSCRIPTION_N: TunnelInscription = {
   cle: "course-modele",
   apres: APRES_INSCRIPTION,
-  hyros: TAG_HYROS_COURSE_MODELE,
+  hyros: TAGS_HYROS_COURSE_MODELE,
   video: {
     id: videoCourseModele.video.id,
     couleur: videoCourseModele.video.couleur,

@@ -16,8 +16,12 @@ export type TunnelInscription = {
   cle: CleTunnelInscription;
   /** La page où l'on arrive après l'inscription : la vidéo. */
   apres: string;
-  /** Le tag posé par le script de Hyros (`!course-2025`…). */
-  hyros: string;
+  /**
+   * Les tags posés par le script de Hyros, avant l'adresse : le nom du
+   * tunnel (`!direct-webinar-n`, `!direct-webinar-p`, Rémy le 2 décembre
+   * 2026), et pour N l'ancien (`!course-2025`), que ses rapports lisent.
+   */
+  hyros: readonly string[];
   /** La vidéo de la page suivante, préchargée pendant le chargement. */
   video: { id: string; couleur: string };
 };

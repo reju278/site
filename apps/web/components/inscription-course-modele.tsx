@@ -455,7 +455,9 @@ function Formulaire() {
          tout le temps du choix pour partir. */
       try {
         if (!robot.current) {
-          (window as unknown as Hyros).hrs?.addLeadTag?.(tunnel.hyros);
+          for (const tag of tunnel.hyros) {
+            (window as unknown as Hyros).hrs?.addLeadTag?.(tag);
+          }
           window.dispatchEvent(
             new CustomEvent("hyros_email", { detail: { email: adresse } }),
           );

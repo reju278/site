@@ -80,10 +80,12 @@ export const PARTS_OPTIN_P = { a: 1, b: 1, c: 1 } as const;
 export const TAGS_P = [{ id: 485787, nom: "Inscription (P)" }] as const;
 
 /**
- * Le tag posé côté Hyros par son script, comme `!course-2025` pour N : le
- * nom de la page ClickFunnels dont P reprend la version C.
+ * **Le tag posé côté Hyros par son script** : `!direct-webinar-p` (Rémy, 2
+ * décembre 2026). `!course-2026`, le nom de la page ClickFunnels dont P
+ * reprend la version C, ne s'accrochait à aucun inscrit ; le nouveau
+ * s'accroche (vérifié le même jour sur un lead de test).
  */
-export const TAG_HYROS_P = "!course-2026";
+export const TAG_HYROS_P = "!direct-webinar-p";
 
 /** Les champs personnalisés du contact ClickFunnels, créés au premier envoi. */
 export const CHAMPS_CLICKFUNNELS_P = {
@@ -113,7 +115,7 @@ export const videoP = {
 export const INSCRIPTION_P: TunnelInscription = {
   cle: TUNNEL_P,
   apres: CHEMINS_P.video,
-  hyros: TAG_HYROS_P,
+  hyros: [TAG_HYROS_P],
   video: { id: videoP.video.id, couleur: videoP.video.couleur },
 };
 
