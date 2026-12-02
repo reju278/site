@@ -1411,6 +1411,11 @@ body:has([role="dialog"][data-state="open"])
      `--genesis-surligne`, trop pâle sur la carte blanche pour un mot seul. */
   --genesis-surligne-bleu: #d4e5fd;
   --genesis-surligne-vert: #c8f0d6;
+  /* Le bleu des mots en gras du titre et de l'astérisque de la version C de
+     Direct Webinar (P), celui de `funnels.club/course-2026` (Rémy, 2
+     décembre 2026). Plus soutenu que `--genesis-bleu` : il porte du texte
+     (5,3:1 sur le blanc). */
+  --genesis-bleu-texte: #045ee6;
 }
 
 /* Sur le `body` et non sur le gabarit : la fenêtre d'inscription vit dans un

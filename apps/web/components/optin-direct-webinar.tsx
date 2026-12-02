@@ -173,6 +173,15 @@ export type ContenuCarte = {
   promesse: string;
   points: string[];
   bouton: string;
+  /**
+   * **Le titre aux proportions de sa référence** (la version C de P,
+   * `funnels.club/course-2026`, Rémy le 2 décembre 2026) : sur toute la
+   * largeur de la carte, **trois lignes sur ordinateur** (40 px, la plus
+   * grande taille qui y tienne en PT Serif ; 45 px en Source Sans là-bas),
+   * 28 px sur téléphone comme là-bas, et **les mots en gras en bleu**, dans
+   * le titre comme dans l'astérisque. Sans lui, le titre de la B.
+   */
+  titreReference?: boolean;
 };
 
 /**
@@ -191,7 +200,8 @@ export function OptinCarte({
   version: VersionOptin;
   contenu: ContenuCarte;
 }) {
-  const { titre, note, image, surImage, promesse, points, bouton } = contenu;
+  const { titre, note, image, surImage, promesse, points, bouton, titreReference } =
+    contenu;
 
   return (
     <>
@@ -200,13 +210,34 @@ export function OptinCarte({
           {/* La visite compte dans l'opt-in du CRM, et dans sa version. */}
           <Compteurs tunnel={tunnel} version={version} />
 
-          <header className="mx-auto max-w-[1000px] px-5 pt-10 text-center sm:px-8 sm:pt-16">
-            {/* Le titre au milieu, en grand, ses mots-clés en gras. */}
-            <h1 className="text-[clamp(1.875rem,7.2vw,3.25rem)] leading-[1.15] font-normal tracking-[0.01em] text-balance">
+          <header
+            className={
+              titreReference
+                ? "mx-auto max-w-[1142px] px-5 pt-10 text-center sm:px-8 sm:pt-16"
+                : "mx-auto max-w-[1000px] px-5 pt-10 text-center sm:px-8 sm:pt-16"
+            }
+          >
+            {/* Le titre au milieu, en grand, ses mots-clés en gras. Aux
+                proportions de sa référence pour la C (`titreReference`) :
+                trois lignes sur ordinateur, le gras en bleu. */}
+            <h1
+              className={
+                titreReference
+                  ? "text-[28px] leading-[1.2] font-normal text-balance md:text-[clamp(2rem,3.5vw,2.5rem)] md:leading-[1.1] [&_strong]:text-[var(--genesis-bleu-texte)]"
+                  : "text-[clamp(1.875rem,7.2vw,3.25rem)] leading-[1.15] font-normal tracking-[0.01em] text-balance"
+              }
+            >
               <Phrase segments={titre} />
             </h1>
-            {/* Bien plus gros que la référence, sur demande de Rémy. */}
-            <p className="mt-3 text-xl sm:mt-4 sm:text-3xl">
+            {/* Bien plus gros que la référence pour la B, sur demande de
+                Rémy ; à la taille de la sienne pour la C (26 px, 20 px). */}
+            <p
+              className={
+                titreReference
+                  ? "mt-3 text-[20px] leading-[1.2] sm:mt-4 md:text-[26px] [&_strong]:text-[var(--genesis-bleu-texte)]"
+                  : "mt-3 text-xl sm:mt-4 sm:text-3xl"
+              }
+            >
               {typeof note === "string" ? note : <Phrase segments={note} />}
             </p>
           </header>

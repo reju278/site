@@ -19,7 +19,7 @@ export default function OptinPC() {
     <OptinCarte
       tunnel={INSCRIPTION_P}
       version="c"
-      contenu={{ ...optinP_C, surImage: false }}
+      contenu={{ ...optinP_C, surImage: false, titreReference: true }}
     />
   );
 }
