@@ -1,11 +1,12 @@
-import { avecTag } from "./site";
-
 /**
  * **`go.funnels.club/inside-formateurs`**, la page de préparation à l'appel
  * de démonstration, sur demande de Rémy le 30 novembre 2026 : la copie de
  * `www.funnels.club/inside-formateurs` (ClickFunnels), **à peu près telle
  * quelle**, au dessin de la confirmation de Course modèle. C'est là que mène
  * le bouton de la version B de la confirmation.
+ *
+ * **Depuis le 10 décembre 2026 (Rémy)**, l'extrait de formation (la vidéo du
+ * modèle, sa fiche, son schéma) a laissé sa place à la FAQ en vidéo.
  *
  * **Les textes sont relevés au mot près** sur la page ClickFunnels le 30
  * novembre 2026, au vouvoiement comme elle. `/immersion`, une autre copie de
@@ -21,17 +22,17 @@ export const identiteInsideFormateurs = {
   /* Le titre d'onglet de la page ClickFunnels. */
   titrePage: "Page d'immersion de Funnels Club : formation, accompagnement",
   description:
-    "La plateforme de formation, le modèle de Funnels Club, des extraits de coaching et les histoires des membres accompagnés.",
+    "La plateforme de formation, les réponses en vidéo à vos questions, des extraits de coaching et les histoires des membres accompagnés.",
 } as const;
 
 /**
- * Les quatre ancres du haut, **dans l'ordre de la page** (Rémy, 30 novembre
+ * Les ancres du haut, **dans l'ordre de la page** (Rémy, 30 novembre
  * 2026) : la page source mettait Avis avant Coaching, que la page montre
  * pourtant d'abord.
  */
 export const ancresInsideFormateurs = [
   { id: "programme", libelle: "Programme" },
-  { id: "strategie", libelle: "Stratégie" },
+  { id: "faq", libelle: "FAQ" },
   { id: "coaching", libelle: "Coaching" },
   { id: "avis", libelle: "Avis" },
 ] as const;
@@ -46,25 +47,69 @@ export const plateformeInsideFormateurs = {
   },
 } as const;
 
-export const modeleInsideFormateurs = {
-  titre: "Extrait de Formation : Présentation du modèle de Funnels Club",
-  video: {
-    id: "wgtwixbfof",
-    titre: "Extrait de formation : le modèle de Funnels Club",
-    secondes: 5189,
-  },
-  /* `docs.funnels.club` est à Rémy : sa balise de provenance, par `avecTag`
-     (voir `contenu/immersion.ts`). Miro ne l'est pas. */
-  fiche: {
-    libelle: "Fiche Modèle de Funnels Club",
-    action: "Cliquez ici pour accéder la fiche",
-    href: avecTag("https://docs.funnels.club/modele"),
-  },
-  schema: {
-    avant: "Pour accéder au schéma de la vidéo : ",
-    lien: "Schéma",
-    href: "https://miro.com/app/board/uXjVIXZgwNE=/",
-  },
+/**
+ * **La FAQ en vidéo** (Rémy, 10 décembre 2026) : chaque question en toutes
+ * lettres, sa réponse en vidéo juste dessous. Les vidéos du dossier Wistia
+ * « Vidéo FAQ Funnels Club », **dans son ordre**, et la question est le nom de
+ * la vidéo, au mot près.
+ *
+ * Une vidéo de plus : sa ligne ici, et sa miniature dans
+ * `public/temoignages/<id>.jpg`, sans quoi `/affiches` ne la sert pas.
+ */
+export const faqInsideFormateurs = {
+  titre: "Réponses aux questions les plus fréquentes",
+  questions: [
+    {
+      id: "mykt37wz80",
+      question: "Est-ce que ça fonctionnera pour moi ?",
+      secondes: 174,
+    },
+    {
+      id: "yeuiaqcu08",
+      question: "Et si je suis « nul » en technique ?",
+      secondes: 271,
+    },
+    {
+      id: "tx6oo6dpnz",
+      question: "Et si je n'y connais rien au marketing et en vente ?",
+      secondes: 166,
+    },
+    {
+      id: "3wdv1twxn1",
+      question: "Et si je ne sais pas quoi vendre ?",
+      secondes: 257,
+    },
+    {
+      id: "abn2zo6ou4",
+      question: "Et si je veux essayer par moi-même ?",
+      secondes: 302,
+    },
+    {
+      id: "m3wq2mui5f",
+      question: "Et si mes clients n'ont pas les moyens ?",
+      secondes: 323,
+    },
+    {
+      id: "3n5gmsiods",
+      question: "Je ne me sens pas légitime",
+      secondes: 362,
+    },
+    {
+      id: "lo1qkpcgfi",
+      question: "Vais-je réussir à trouver mes clients en ligne ?",
+      secondes: 337,
+    },
+    {
+      id: "o4hjeqgqh3",
+      question: "Et si je n'ai pas beaucoup de temps ?",
+      secondes: 235,
+    },
+    {
+      id: "5074qji42b",
+      question: "Vais-je devoir investir beaucoup en publicité ?",
+      secondes: 354,
+    },
+  ],
 } as const;
 
 export const coachingInsideFormateurs = {

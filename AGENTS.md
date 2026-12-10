@@ -2815,30 +2815,52 @@ sans titre), et la confirmation garde sa bannière sans pied de page :
 - **`/inside-formateurs`** (`app/inside-formateurs`, textes dans
   `contenu/inside-formateurs.ts`) : `www.funnels.club/inside-formateurs`
   reproduite à peu près telle quelle, au dessin de la confirmation (Rémy, 30
-  novembre 2026). La barre d'ancres collée en haut (Programme, Stratégie,
-  Avis, Coaching), la plateforme et ses trois points, trois témoignages, le
-  modèle (fiche et schéma), deux extraits de coaching, les quatorze
-  entretiens de la page source. Un tunnel (`lib/tunnels.ts`), gabarit
-  Genesis sans pied, non indexé. **Ses dix-huit vidéos sont les lecteurs
-  Wistia tels quels** (`natif`, Rémy, 30 novembre 2026) : ni carte blanche
-  autour, ni affiche ni bouton à nous, l'ombre légère de la confirmation B
-  dessous. Chacun ne se charge qu'à l'approche de l'écran (`loading="lazy"`) :
-  un seul part à l'ouverture. **Sous la vidéo, les trois cartes de
-  `/immersion`** (`CartesTemoignage fenetre={false} bordure`, Rémy) : le
+  novembre 2026). La barre d'ancres collée en haut, la plateforme et ses
+  trois points, trois témoignages, la FAQ en vidéo, deux extraits de
+  coaching, les quatorze entretiens de la page source. Un tunnel
+  (`lib/tunnels.ts`), gabarit Genesis sans pied, non indexé. **Ses vidéos
+  sont les lecteurs Wistia tels quels** (`natif`, Rémy, 30 novembre 2026) :
+  ni carte blanche autour, ni affiche ni bouton à nous, l'ombre légère de la
+  confirmation B dessous.
+  **La FAQ** (`faqInsideFormateurs`, Rémy, 10 décembre 2026), juste sous les
+  trois témoignages, a remplacé l'extrait de formation (la vidéo du modèle,
+  sa fiche, son schéma) : « Réponses aux questions les plus fréquentes »
+  (dicté), la question puis sa réponse en vidéo juste dessous, deux par
+  rangée sur ordinateur, une sur téléphone. Ce sont les vidéos du dossier
+  Wistia « Vidéo FAQ Funnels Club », dans son ordre, la question étant le nom
+  de la vidéo. Les rangées sont partagées (`subgrid`) : une question sur deux
+  lignes ne décale pas la vidéo voisine.
+  **Son chargement, mesuré le même jour** sur un build de production : le
+  JavaScript de la page est passé de 405 à 212 Ko. Trois règles à tenir.
+  *La page n'importe que ce qu'elle affiche* : un composant importé part dans
+  le navigateur avec tout ce qu'il importe, même quand une option le coupe.
+  `CartesTemoignage fenetre={false}` envoyait ainsi le texte de tous les
+  entretiens, et `MurCommunaute entete={false}` toute la bibliothèque
+  d'animation ; d'où `CartesTemoignageFixes` (`carte-temoignage.tsx`),
+  `MurDefilant` seul dans `SectionMur`, `CompteurPreparation` et
+  `lib/api-funnels.ts` dans leur fichier. *La vidéo du haut montre son
+  affiche d'abord* (`afficheDabord`), le lecteur de Wistia une fois l'image
+  arrivée : avec `prioritaire`, il lui prenait la connexion (0,6 s de plus
+  en 4G lente). *Les autres sont `enGrille`* : affiche à la taille de leur
+  case, et lecteur créé seulement si l'on s'arrête à leur approche (250 ms).
+  Essayés et écartés : le lecteur partagé de Wistia (`<wistia-player>`), qui
+  ne coûte pas moins et met tout son travail sur le fil de la page, et
+  l'option `preload`, sans effet utile.
+  **Sous la vidéo du haut, les trois cartes de
+  `/immersion`** (`CartesTemoignageFixes`, Rémy) : le
   résultat en gros, sans la fenêtre de l'entretien ni le grossissement au
   survol, cernées du filet de la carte grise de la confirmation B. **En bas,
   le mur de la communauté puis « Notre équipe »** (`SectionMur`,
   `SectionEquipe`, sortis de `PreuvesTunnel`). **La barre du haut suit la
   page** (`NavAncres`, `components/nav-ancres.tsx`, Rémy) : ancres dans
-  l'ordre de la page (Programme, Stratégie, Coaching, Avis), l'onglet de la
+  l'ordre de la page (Programme, FAQ, Coaching, Avis), l'onglet de la
   section où l'on est en bleu souligné, au clic comme au défilement (la
   dernière section dont le haut est passé sous la barre ; un clic tient son
   onglet pendant le défilement qu'il lance). Testé dans Chrome : l'onglet
   d'arrière-plan de l'aperçu ne déclenche pas d'événements de défilement.
   Sur téléphone, les trois pastilles du haut sont un bandeau blanc, trois
   mots sur une ligne chacun séparés d'un filet, sans la coche (12 px à
-  375 px d'écran, la taille suit la largeur), et le bouton de la fiche sur une ligne (19 px gardés, sans espacement des
-  lettres, à 8 px des bords : dès 354 px d'écran). Ses textes
+  375 px d'écran, la taille suit la largeur). Ses textes
   sont ceux de la page source et non ceux de `/immersion`, qui s'en est
   éloignée sur demande de Rémy ; portraits et affiches sont les mêmes
   fichiers. **C'est l'étape #5 de Course modèle dans le CRM** (« Page de

@@ -1,6 +1,6 @@
 "use client";
 
-import { API_FUNNELS } from "@/contenu/vsl";
+import { API_FUNNELS } from "@/lib/api-funnels";
 import { useEffect } from "react";
 
 /**

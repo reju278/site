@@ -163,6 +163,24 @@ function sourcesAffiche(id: string, affiche: string) {
 const TAILLES = "(min-width: 1216px) 1216px, 100vw";
 
 /**
+ * Les largeurs d'affiche d'une vidéo en grille (`enGrille`), deux par rangée :
+ * 440 px sur ordinateur. Sur téléphone, l'affiche de 640 px et non celle de
+ * 1 280 que demanderait un écran à trois pixels par point : elle ne tient la
+ * place que le temps que Wistia peigne la sienne.
+ */
+const TAILLES_GRILLE = "(min-width: 768px) 440px, 50vw";
+
+/**
+ * Celles de l'affiche qui part avant son lecteur (`afficheDabord`) : 896 px
+ * sur ordinateur, la largeur de la colonne, et sur téléphone la version de
+ * 960 px, qu'un écran à trois pixels par point affiche sans perte visible.
+ */
+const TAILLES_DABORD = "(min-width: 960px) 896px, 80vw";
+
+/** Combien de temps une vidéo en grille reste à l'approche avant de se charger. */
+const POSE_GRILLE = 250;
+
+/**
  * L'écoute des iframes Wistia prêtes, **écrite dans le HTML** et non par React.
  *
  * L'iframe du haut de page est rendue par le serveur : elle peut finir de se
@@ -213,6 +231,8 @@ export function LecteurVideo({
   actif = true,
   natif = false,
   prioritaire = false,
+  afficheDabord = false,
+  enGrille = false,
   afficheAlt,
   format,
   reglagesWistia = false,
@@ -301,6 +321,24 @@ export function LecteurVideo({
    */
   prioritaire?: boolean;
   /**
+   * En mode natif, pour la vidéo du haut d'une page **qu'on ne lance pas
+   * d'emblée** (`/inside-formateurs`, 10 décembre 2026) : l'affiche part en
+   * priorité, et le lecteur de Wistia seulement une fois l'affiche arrivée.
+   * Avec `prioritaire`, les deux partent ensemble et le lecteur prend la
+   * connexion de l'image : sur un téléphone en 4G lente, elle arrivait 0,6 s
+   * plus tard (mesuré).
+   */
+  afficheDabord?: boolean;
+  /**
+   * En mode natif, **une vidéo parmi beaucoup d'autres**, deux par rangée
+   * (`/inside-formateurs`, 10 décembre 2026) : son affiche est servie à la
+   * taille de sa case (`TAILLES_GRILLE`), et le lecteur de Wistia n'est créé
+   * que si la vidéo **reste** à l'approche de l'écran (`POSE_GRILLE`). Une
+   * ancre ou un grand coup de molette en traverse vingt sans s'arrêter :
+   * chacune chargeait son lecteur au passage.
+   */
+  enGrille?: boolean;
+  /**
    * Les dimensions d'origine, quand la vidéo n'est pas en 16/9 : le cadre
    * les suit au lieu de la loger dans le 16/9 avec deux bandes noires. Une
    * vidéo verticale (la vidéo 1/2 de `/form-funnel-thanks`, tournée au
@@ -372,18 +410,45 @@ export function LecteurVideo({
     const el = cadre.current;
     if (!el) return;
 
+    if (afficheDabord) {
+      const image = el.querySelector("img");
+      if (!image || image.complete) {
+        setProche(true);
+        return;
+      }
+      const lancer = () => setProche(true);
+      image.addEventListener("load", lancer);
+      image.addEventListener("error", lancer);
+      return () => {
+        image.removeEventListener("load", lancer);
+        image.removeEventListener("error", lancer);
+      };
+    }
+    const charger = () => {
+      setProche(true);
+      observateur.disconnect();
+    };
+    let pose = 0;
     const observateur = new IntersectionObserver(
       (entrees) => {
-        if (entrees.some((e) => e.isIntersecting)) {
-          setProche(true);
-          observateur.disconnect();
+        if (!enGrille) {
+          if (entrees.some((e) => e.isIntersecting)) charger();
+          return;
+        }
+        window.clearTimeout(pose);
+        // La dernière entrée fait foi : un passage rapide en livre plusieurs.
+        if (entrees.at(-1)?.isIntersecting) {
+          pose = window.setTimeout(charger, POSE_GRILLE);
         }
       },
       { rootMargin: "300px" },
     );
     observateur.observe(el);
-    return () => observateur.disconnect();
-  }, [natif, prioritaire]);
+    return () => {
+      window.clearTimeout(pose);
+      observateur.disconnect();
+    };
+  }, [natif, prioritaire, afficheDabord, enGrille]);
 
   /* **L'iframe reste invisible jusqu'à ce que Wistia ait fini de peindre.**
 
@@ -550,7 +615,11 @@ export function LecteurVideo({
             }
             sizes={
               relais
-                ? TAILLES
+                ? enGrille
+                  ? TAILLES_GRILLE
+                  : afficheDabord
+                    ? TAILLES_DABORD
+                    : TAILLES
                 : afficheMobile
                   ? "(min-width: 896px) 832px, 100vw"
                   : undefined
@@ -559,12 +628,12 @@ export function LecteurVideo({
             aria-hidden
             width={1280}
             height={720}
-            fetchPriority={prioritaire ? "high" : undefined}
+            fetchPriority={prioritaire || afficheDabord ? "high" : undefined}
             /* Différée hors du haut de page : sans cela, l'affiche de Roland,
                deux écrans plus bas sur `/debuts`, partait à la même
                milliseconde que celle du haut et lui prenait la bande passante
                de l'image que Google chronomètre. */
-            loading={prioritaire ? undefined : "lazy"}
+            loading={prioritaire || afficheDabord ? undefined : "lazy"}
             className="absolute inset-0 size-full object-cover"
           />
         ) : null}

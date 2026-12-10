@@ -3,19 +3,16 @@
 import { CompteurReservationAppel } from "@/components/compteur-reservation-appel";
 import { CompteurVue } from "@/components/compteur-vue";
 import { VisiteAppelCrm } from "@/components/visite-appel-crm";
-import {
-  marquerTunnelAppel,
-  tunnelAppelGarde,
-  type TunnelAppel,
-} from "@/lib/tunnel-appel";
+import { marquerTunnelAppel, type TunnelAppel } from "@/lib/tunnel-appel";
+import { useTunnelAppel } from "@/lib/use-tunnel-appel";
 import type { VersionAB } from "@/lib/version-ab";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 
 /**
  * **Les pages partagées par Direct Webinar (N) et (P)** : la prise d'appel
  * dit de quel tunnel elle est (`MarqueTunnelAppel`), la confirmation et la
- * page de préparation comptent sous ce tunnel (`SuiviConfirmation`,
- * `CompteurPreparation`). Voir `lib/tunnel-appel.ts`.
+ * page de préparation comptent sous ce tunnel (`SuiviConfirmation`, et
+ * `CompteurPreparation` dans son fichier). Voir `lib/tunnel-appel.ts`.
  */
 
 /** Posé sur une prise d'appel : la confirmation saura d'où vient la personne. */
@@ -26,13 +23,6 @@ export function MarqueTunnelAppel({ tunnel }: { tunnel: TunnelAppel }) {
     marquerTunnelAppel(tunnel);
   }, [tunnel]);
   return null;
-}
-
-/** Le tunnel de la réservation, lu une fois la page dans le navigateur. */
-function useTunnelAppel() {
-  const [tunnel, setTunnel] = useState<TunnelAppel | null>(null);
-  useEffect(() => setTunnel(tunnelAppelGarde()), []);
-  return tunnel;
 }
 
 /**
@@ -65,10 +55,4 @@ export function SuiviConfirmation({ version }: { version: VersionAB }) {
       <VisiteAppelCrm etape="merci" version={version} />
     </>
   );
-}
-
-/** La page de préparation compte sa visite sous le tunnel de la réservation. */
-export function CompteurPreparation() {
-  const tunnel = useTunnelAppel();
-  return tunnel ? <CompteurVue tunnel={tunnel} etape="preparation" /> : null;
 }

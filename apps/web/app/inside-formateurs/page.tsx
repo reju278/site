@@ -1,6 +1,5 @@
-import { BoutonGenesis } from "@/components/bouton-genesis";
-import { CartesTemoignage } from "@/components/cartes-temoignage";
-import { CompteurPreparation } from "@/components/tunnel-appel";
+import { CartesTemoignageFixes } from "@/components/carte-temoignage";
+import { CompteurPreparation } from "@/components/compteur-preparation";
 import { LecteurVideo } from "@/components/lecteur-video";
 import { LogoFunnels } from "@/components/logo-funnels";
 import { NavAncres } from "@/components/nav-ancres";
@@ -10,8 +9,8 @@ import {
   ancresInsideFormateurs,
   avisInsideFormateurs,
   coachingInsideFormateurs,
+  faqInsideFormateurs,
   identiteInsideFormateurs,
-  modeleInsideFormateurs,
   plateformeInsideFormateurs,
 } from "@/contenu/inside-formateurs";
 import { temoignages } from "@/contenu/site";
@@ -24,8 +23,8 @@ import { Fragment } from "react";
  * **`go.funnels.club/inside-formateurs`**, la page de préparation à l'appel
  * de démonstration (Rémy, 30 novembre 2026) : la copie de la page
  * ClickFunnels du même nom, **à peu près telle quelle**, dans le même ordre
- * (la plateforme, trois témoignages, le modèle, le coaching, les
- * entretiens), mais **au dessin de la confirmation de Course modèle** : fond
+ * (la plateforme, trois témoignages, la FAQ en vidéo qui a remplacé l'extrait
+ * de formation le 10 décembre 2026, le coaching, les entretiens), mais **au dessin de la confirmation de Course modèle** : fond
  * et titres du tunnel, lecteurs carrés, bouton bleu à angles droits. Le
  * bouton de la confirmation B y mène.
  *
@@ -35,9 +34,13 @@ import { Fragment } from "react";
  *
  * **Les vidéos sont les lecteurs Wistia tels quels** (Rémy, 30 novembre
  * 2026) : ni carte blanche autour, ni affiche ni bouton à nous par-dessus,
- * seulement l'ombre légère de la vidéo de la confirmation B. Chaque lecteur
- * ne se charge qu'à l'approche de l'écran (`loading="lazy"` du mode
- * `natif`) : les dix-huit ne partent pas à l'ouverture de la page.
+ * seulement l'ombre légère de la vidéo de la confirmation B. Celle du haut
+ * montre son affiche d'abord (`afficheDabord`) ; les autres (`enGrille`) ne chargent leur lecteur que si
+ * on s'arrête à leur approche.
+ *
+ * **La page n'importe que ce qu'elle affiche** (10 décembre 2026) : pas de
+ * composant dont une option coupe une partie. Un composant importé part dans
+ * le navigateur avec tout ce qu'il importe, affiché ou non.
  */
 export const metadata: Metadata = {
   title: { absolute: identiteInsideFormateurs.titrePage },
@@ -60,7 +63,7 @@ const entretien = (id: string) => temoignages.find((t) => t.id === id);
 
 export default function InsideFormateurs() {
   const plateforme = plateformeInsideFormateurs;
-  const modele = modeleInsideFormateurs;
+  const faq = faqInsideFormateurs;
   const coaching = coachingInsideFormateurs;
   const avis = avisInsideFormateurs;
 
@@ -71,7 +74,7 @@ export default function InsideFormateurs() {
           sous Direct Webinar (P) pour qui vient de sa prise d'appel (2
           décembre 2026, `lib/tunnel-appel.ts`). */}
       <CompteurPreparation />
-      {/* La barre du haut de la page source : le logo, puis les quatre
+      {/* La barre du haut de la page source : le logo, puis les
           ancres, dans l'ordre de la page, l'onglet actif souligné en bleu.
           Collée en haut, sur le fond du tunnel. */}
       <nav
@@ -125,6 +128,7 @@ export default function InsideFormateurs() {
             affiche={`/temoignages/${plateforme.video.id}.jpg`}
             afficheAlt={plateforme.video.titre}
             natif
+            afficheDabord
             carre
           />
         </div>
@@ -136,49 +140,40 @@ export default function InsideFormateurs() {
           pas et ne grossit pas au survol. Les entretiens sont plus bas. Le
           filet de la carte grise de la confirmation B autour (Rémy). */}
       <section aria-label="Témoignages" className={`${SECTION} pt-8 sm:pt-10`}>
-        <CartesTemoignage fenetre={false} bordure />
+        <CartesTemoignageFixes />
       </section>
 
-      {/* LE MODÈLE : la vidéo, la fiche, le schéma. */}
-      <section id="strategie" className={`${SECTION} pt-14 sm:pt-20`}>
-        <h2 className={TITRE}>{insecables(modele.titre)}</h2>
-        <div className="mt-6 flex flex-col items-center gap-6 sm:mt-8">
-          <div className={`${OMBRE} w-full`}>
-            <LecteurVideo
-              id={modele.video.id}
-              titre={modele.video.titre}
-              secondes={modele.video.secondes}
-              affiche={`/temoignages/${modele.video.id}.jpg`}
-              afficheAlt={modele.video.titre}
-              natif
-              carre
-            />
-          </div>
-          <BoutonGenesis
-            href={modele.fiche.href}
-            nouvelOnglet
-            // Sur une ligne sur téléphone (Rémy) : à 19 px, le plancher du
-            // bouton, sans l'espacement des lettres et à 8 px des bords, le
-            // libellé tient dès 354 px d'écran (mesuré : 298 px).
-            className="w-full flex-col gap-1 max-sm:px-2 max-sm:tracking-normal sm:w-fit sm:min-w-[26rem] sm:px-12"
-          >
-            {modele.fiche.libelle}
-            <span className="font-[family-name:var(--font-genesis)] text-[14px] font-normal tracking-normal normal-case opacity-90">
-              {modele.fiche.action}
-            </span>
-          </BoutonGenesis>
-          <p className="text-center text-[16px] sm:text-[17px]">
-            {modele.schema.avant}
-            <a
-              href={modele.schema.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-bold text-[var(--genesis-bleu)] underline underline-offset-[3px] hover:no-underline"
+      {/* LA FAQ, sous les trois témoignages (Rémy, 10 décembre 2026) : la
+          question, et sa réponse en vidéo juste dessous, deux par rangée sur
+          ordinateur. **Les rangées sont partagées** (`subgrid`) : quand une
+          question passe à deux lignes, sa voisine se cale en bas, et les deux
+          vidéos restent à la même hauteur. */}
+      <section id="faq" className={`${SECTION} pt-14 sm:pt-20`}>
+        <h2 className={TITRE}>{insecables(faq.titre)}</h2>
+        <ul className="mt-6 grid grid-cols-1 gap-x-5 sm:mt-8 md:grid-cols-2">
+          {faq.questions.map(({ id, question, secondes }) => (
+            <li
+              key={id}
+              className="row-span-2 grid grid-rows-subgrid gap-y-3 pb-8 last:pb-0 md:pb-10 md:nth-last-2:pb-0"
             >
-              {modele.schema.lien}
-            </a>
-          </p>
-        </div>
+              <h3 className="self-end text-[19px] leading-snug font-bold text-balance sm:text-xl">
+                {insecables(question)}
+              </h3>
+              <div className={OMBRE}>
+                <LecteurVideo
+                  id={id}
+                  titre={question}
+                  secondes={secondes}
+                  affiche={`/temoignages/${id}.jpg`}
+                  afficheAlt={question}
+                  natif
+                  enGrille
+                  carre
+                />
+              </div>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* LE COACHING : le texte, puis les deux extraits côte à côte. */}
@@ -205,6 +200,7 @@ export default function InsideFormateurs() {
                 affiche={`/temoignages/${extrait.id}.jpg`}
                 afficheAlt={extrait.titre}
                 natif
+                enGrille
                 carre
               />
             </div>
@@ -234,6 +230,7 @@ export default function InsideFormateurs() {
                   affiche={`/temoignages/${id}.jpg`}
                   afficheAlt={titre}
                   natif
+                  enGrille
                   carre
                 />
               </div>

@@ -1,4 +1,4 @@
-import { MurCommunaute } from "@/components/mur-communaute";
+import { MurDefilant } from "@/components/mur-defilant";
 import { TitreRoulant } from "@/components/titre-roulant";
 import { confirmationThanks } from "@/contenu/thanks";
 
@@ -9,7 +9,9 @@ import { confirmationThanks } from "@/contenu/thanks";
  * qui la veut sous ses vidéos (Rémy). Les deux la tirent d'ici.
  *
  * Le mur sans ses portraits flottants ni son en-tête, retirés sur demande de
- * Rémy, et sous un titre à lui, qu'il a dicté.
+ * Rémy, et sous un titre à lui, qu'il a dicté. **`MurDefilant` directement**,
+ * et non `MurCommunaute` : celui-ci importe les portraits flottants, donc
+ * toute la bibliothèque d'animation, même quand il ne les affiche pas.
  */
 export function SectionMur() {
   return (
@@ -21,7 +23,9 @@ export function SectionMur() {
           className="titre text-[1.625rem] text-balance text-foreground sm:text-4xl"
         />
       </div>
-      <MurCommunaute defilant entete={false} />
+      <div className="px-5">
+        <MurDefilant />
+      </div>
     </div>
   );
 }

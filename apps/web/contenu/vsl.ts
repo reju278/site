@@ -11,14 +11,8 @@ import { messageRemy } from "@/contenu/site";
  * Funnels Club (onglet Funnels, « VSL Funnel »).
  */
 
-/** Le serveur du CRM : l'opt-in et le compteur de visites. */
-export const API_FUNNELS =
-  /* Un CRM lancé en local, pour un essai de bout en bout : jamais posé sur
-     Vercel. */
-  process.env.NEXT_PUBLIC_API_FUNNELS ||
-  (process.env.NODE_ENV === "production"
-    ? "https://lovely-pheasant-821.eu-west-1.convex.site"
-    : "https://savory-herring-410.eu-west-1.convex.site");
+/* Écrite à part : voir `lib/api-funnels.ts`. */
+export { API_FUNNELS } from "@/lib/api-funnels";
 
 /**
  * La clé sous laquelle l'opt-in garde prénom et e-mail, pour les titres du
