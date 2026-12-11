@@ -31,7 +31,7 @@ export default function ProchaineEtape() {
   return (
     <>
       {/* Le relevé de `/thanks`, pour le prénom : il le lit dans l'adresse
-          et l'en retire avant GTM. Voir `app/thanks/page.tsx`. */}
+          et l'en retire avant GTM. Voir `app/thanks/(vsl)/page.tsx`. */}
       <div
         hidden
         dangerouslySetInnerHTML={{ __html: `<script>${scriptCapture}</script>` }}

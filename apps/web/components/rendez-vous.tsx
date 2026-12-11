@@ -56,10 +56,24 @@ export function cleNom(nom: string) {
     .trim();
 }
 
+/**
+ * **Le même hôte** : le nom entier, ou le prénom seul quand c'est tout ce
+ * qui arrive (« Geoffrey » pour « Geoffrey Bonniot »). Sur demande de Rémy
+ * le 11 décembre 2026 : le closeur paraît toujours sous son nom complet,
+ * Geoffrey Bonniot ou Sébastien Bader, avec sa photo et son WhatsApp.
+ * Calendly envoie d'ordinaire le nom entier (« Geoffrey BONNIOT ») ; le
+ * prénom seul est le repli.
+ */
+export function memeHote(nom: string, hote: string) {
+  const connu = cleNom(nom);
+  const recu = cleNom(hote);
+  return connu === recu || (!recu.includes(" ") && connu.split(" ")[0] === recu);
+}
+
 /** L'hôte connu sous ce nom, s'il est dans `whatsappHotes`. */
 export function hoteConnu(hote: string | undefined) {
   return hote
-    ? whatsappHotes.hotes.find((h) => cleNom(h.nom) === cleNom(hote))
+    ? whatsappHotes.hotes.find((h) => memeHote(h.nom, hote))
     : undefined;
 }
 

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import LayoutThanks, { metadata as metadonnees } from "../thanks/layout";
+import LayoutThanks, { metadata as metadonnees } from "../thanks/(vsl)/layout";
 
 export const metadata: Metadata = {
   ...metadonnees,

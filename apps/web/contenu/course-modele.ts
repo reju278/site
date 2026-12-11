@@ -56,7 +56,10 @@ export const RACINE_COURSE_MODELE = "/course-modele";
  * ce n'est pas un secret : c'est l'identifiant qui compte, un renommage du
  * tag là-bas ne casse rien.
  */
-export const TAG_COURSE_MODELE = { id: 483202, nom: "Inscription (N)" } as const;
+export const TAG_COURSE_MODELE = {
+  id: 483202,
+  nom: "Inscription (N)",
+} as const;
 
 /**
  * Le tag posé côté Hyros, par son script (`window.hrs.addLeadTag`), sur
@@ -70,7 +73,10 @@ export const TAG_HYROS_COURSE_MODELE = "!course-2025";
  * 2026), posé avec l'ancien : `!course-2025` reste, les rapports de Hyros
  * le lisent.
  */
-export const TAGS_HYROS_COURSE_MODELE = [TAG_HYROS_COURSE_MODELE, "!direct-webinar-n"] as const;
+export const TAGS_HYROS_COURSE_MODELE = [
+  TAG_HYROS_COURSE_MODELE,
+  "!direct-webinar-n",
+] as const;
 
 /**
  * Le parcours, de page en page, sur le modèle de ClickFunnels
@@ -110,7 +116,26 @@ export const CHEMINS_COURSE_MODELE = {
   thanks: `${RACINE_COURSE_MODELE}/thanks`,
   thanksA: `${RACINE_COURSE_MODELE}/thanks/iehtr`,
   thanksB: `${RACINE_COURSE_MODELE}/thanks/mu2go`,
+  /* **La confirmation de N à son adresse à elle** (Rémy, 11 décembre
+     2026) : la version A, dupliquée pour N, P (`CHEMINS_P.thanks`) et
+     le tunnel ClickFunnels (`confirmationClickFunnels`). Calendly y
+     renverra une fois la redirection changée par Rémy. */
+  thanksN: "/thanks/n",
 } as const;
+
+/**
+ * **La confirmation du tunnel « YouTube webinaire direct (P) »** de
+ * ClickFunnels (Rémy, 11 décembre 2026) : la même page que N et P, posée
+ * dans ClickFunnels comme page externe. Ce tunnel n'est pas dans le CRM :
+ * le SDK de ClickFunnels compte ses visites.
+ */
+export const confirmationClickFunnels = {
+  chemin: "/thanks/classique",
+  /** Le jeton de page externe (`cfp_…`) que ClickFunnels donne pour
+   *  cette page. **À recevoir de Rémy** : vide, ni le jeton ni le SDK ne
+   *  sont posés (`app/thanks/(confirmations)/classique/layout.tsx`). */
+  jetonPage: "",
+};
 
 /** Où l'on arrive après l'inscription : la vidéo. */
 export const APRES_INSCRIPTION = CHEMINS_COURSE_MODELE.video;
@@ -157,8 +182,14 @@ export const optinCourseModele = {
    *  les deux derniers mots sont liés par une espace insécable : sans elle,
    *  « fait. » ou « faire » finissait seul sur sa ligne à 375 px. */
   points: [
-    { surligne: "Sans", suite: "site internet complexe qui ne convertit\u00a0pas" },
-    { surligne: "Sans", suite: "vendre son âme dans la création de\u00a0contenu" },
+    {
+      surligne: "Sans",
+      suite: "site internet complexe qui ne convertit\u00a0pas",
+    },
+    {
+      surligne: "Sans",
+      suite: "vendre son âme dans la création de\u00a0contenu",
+    },
     { suite: "Avec un tunnel de vente qui attire les clients à\u00a0vous" },
     { suite: "Pour ainsi vous concentrer sur ce que vous aimez\u00a0faire" },
   ] as { surligne?: string; suite: string }[],
@@ -181,14 +212,28 @@ export const optinCourseModele = {
       /* Le premier titre est celui de la page ClickFunnels, sur deux
          lignes coupées là où elle les coupe, sur demande de Rémy ; les deux
          suivants sont les questions de Genesis. */
-      nom: { question: ["Entrez vos informations", "pour découvrir la stratégie :"], bouton: "Voir la vidéo GRATUITE" },
-      email: { question: [optinGenesis.formulaire.etapes.email.question], bouton: "Voir la vidéo GRATUITE" },
+      nom: {
+        question: ["Entrez vos informations", "pour découvrir la stratégie :"],
+        bouton: "Voir la vidéo GRATUITE",
+      },
+      email: {
+        question: [optinGenesis.formulaire.etapes.email.question],
+        bouton: "Voir la vidéo GRATUITE",
+      },
       /* Le dernier temps, de Rémy : un choix à la place du téléphone,
          tutoyé et au prénom. Pas de bouton : on choisit, et c'est parti. */
-      situation: { question: ["Dernière étape, qu'est-ce qui te décrit le mieux, {prenom} ?"], bouton: "Voir la vidéo GRATUITE" },
+      situation: {
+        question: [
+          "Dernière étape, qu'est-ce qui te décrit le mieux, {prenom} ?",
+        ],
+        bouton: "Voir la vidéo GRATUITE",
+      },
       /* Pour qui a déjà une activité seulement, de Rémy : son chiffre
          d'affaires, puis le chargement. */
-      ca: { question: ["À quel niveau de chiffre d'affaires es-tu actuellement ?"], bouton: "Voir la vidéo GRATUITE" },
+      ca: {
+        question: ["À quel niveau de chiffre d'affaires es-tu actuellement ?"],
+        bouton: "Voir la vidéo GRATUITE",
+      },
     },
     /** Les deux réponses du dernier temps, de Rémy, « PAS » et « DÉJÀ » en
      *  gras à sa demande. `libelle` est ce que
@@ -198,14 +243,22 @@ export const optinCourseModele = {
     situations: [
       {
         valeur: "zero",
-        texte: ["Je n'ai ", { gras: "PAS" }, " encore d'offre à vendre, je démarre de zéro"] as Segment[],
+        texte: [
+          "Je n'ai ",
+          { gras: "PAS" },
+          " encore d'offre à vendre, je démarre de zéro",
+        ] as Segment[],
         libelle: "Démarre de zéro",
         suite:
           "Cette formation va te présenter la stratégie exacte pour te lancer, regarde-la attentivement si ce projet est important pour toi.",
       },
       {
         valeur: "activite",
-        texte: ["J'ai ", { gras: "DÉJÀ" }, " une activité, et je veux la développer"] as Segment[],
+        texte: [
+          "J'ai ",
+          { gras: "DÉJÀ" },
+          " une activité, et je veux la développer",
+        ] as Segment[],
         libelle: "Activité à développer",
         suite:
           "Cette formation va te présenter la stratégie exacte pour développer ton activité, regarde-la attentivement pour passer au niveau supérieur avec ton activité.",
@@ -216,8 +269,14 @@ export const optinCourseModele = {
      *  et à ClickFunnels (`course_modele_ca`, le `libelle`). */
     chiffresAffaires: [
       { valeur: "moins-5k", libelle: "Moins de 5\u00a0000\u00a0€ / mois" },
-      { valeur: "5k-10k", libelle: "Entre 5\u00a0000\u00a0€ et 10\u00a0000\u00a0€ / mois" },
-      { valeur: "10k-50k", libelle: "Entre 10\u00a0000\u00a0€ et 50\u00a0000\u00a0€ / mois" },
+      {
+        valeur: "5k-10k",
+        libelle: "Entre 5\u00a0000\u00a0€ et 10\u00a0000\u00a0€ / mois",
+      },
+      {
+        valeur: "10k-50k",
+        libelle: "Entre 10\u00a0000\u00a0€ et 50\u00a0000\u00a0€ / mois",
+      },
       { valeur: "plus-50k", libelle: "Plus de 50\u00a0000\u00a0€ / mois" },
     ],
     /** Le chargement après le choix, de Rémy : le titre, la barre, puis la
@@ -346,18 +405,33 @@ export const confirmationCourseModeleB = {
   bouton: "Accéder à la page de préparation",
 };
 
-/** La confirmation, `/course-modele/thanks` : `/thanks`, au dessin du tunnel. */
+/**
+ * La confirmation, `/course-modele/thanks` : `/thanks`, au dessin du tunnel.
+ *
+ * **Au vouvoiement**, sur demande de Rémy le 11 décembre 2026 : le titre,
+ * le mot sur le rendez-vous, la bande rouge, l'encadré de la citation, la
+ * FAQ et le titre de Roland. Les textes dictés au tutoiement plus bas
+ * (commentaires) l'ont été avant ce changement.
+ */
 export const confirmationCourseModele = {
   titrePage: "Votre appel est réservé",
   barre: "Votre appel est réservé",
-  /* La vidéo de l'étape 1, « Page de confirmation : 2027 (N) » chez Wistia,
-     donnée par Rémy le 24 novembre 2026 à la place de celle de `/thanks`.
-     Le numéro, le titre et les consignes de l'étape restent ceux de
-     `/thanks`. */
+  /* La vidéo du haut, « Page de remerciement 2.0 » chez Wistia, donnée
+     par Rémy le 11 décembre 2026 à la place de « Page de confirmation :
+     2027 (N) » (`2f33p4uyzi`). **Sa lecture automatique est réglée chez
+     Wistia** (Rémy, même jour) : le lecteur `natif` n'envoie pas
+     `autoPlay`, il laisse donc passer ce réglage. Les navigateurs
+     refusent le son sans clic : elle démarre muette, avec le bouton de
+     Wistia pour mettre le son. */
   video1: {
-    id: "2f33p4uyzi",
-    titre: "La vidéo de confirmation de ton appel",
-    secondes: 452,
+    id: "mfcr8s506m",
+    titre: "La vidéo de confirmation de votre appel",
+    secondes: 165,
+    /** La couleur réglée sur la vidéo chez Wistia, #438bf7, au lieu du
+     *  #045ee6 que le lecteur impose par défaut : Rémy l'a vue différente
+     *  de son réglage le 11 décembre 2026. C'est aussi celle de la VSL
+     *  juste en dessous (`videoCourseModele.video.couleur`). */
+    couleur: "438bf7",
   },
   /* **Le mot sous la vidéo de l'étape 1**, en texte suivi, dicté par Rémy le
      24 novembre 2026 à la place des consignes de `/thanks`
@@ -366,70 +440,147 @@ export const confirmationCourseModele = {
      personne à la fin, retiré par Rémy. Sans réservation lue, la version
      sans nom. */
   rendezVous: {
-    avec: "Tu as rendez-vous avec",
+    avec: "Vous avez rendez-vous avec",
     le: "le",
     message: {
-      avant: "Il va t'envoyer un message sur",
+      avant: "Il va vous envoyer un message sur",
       whatsapp: "WhatsApp",
-      /* « et » en minuscule et sans gras, sur demande de Rémy. */
-      apres: "et par e-mail pour confirmer.",
+      /* « et » en minuscule et sans gras, sur demande de Rémy. Deux-points
+         et non point, puis « réponds » en minuscule : une seule phrase, la
+         ponctuation relevée par Rémy le 11 décembre 2026. */
+      apres: "et par e-mail pour confirmer\u00a0:",
       /* Surligné en vert comme « WhatsApp », sur demande de Rémy. */
-      reponds: "Réponds simplement à son message",
+      reponds: "répondez simplement à son message",
       valider: "pour valider.",
+      /* Quand la notification WhatsApp ouvre la discussion avec le closeur
+         (son numéro connu), dicté par Rémy le 11 décembre 2026. */
+      validerOuEcrire:
+        "pour valider ou envoyez‑lui un message dès maintenant en cliquant sur l'illustration ci‑dessous.",
     },
-    sansHote:
-      "Un conseiller de l'équipe va t'envoyer un message sur",
+    sansHote: "Un conseiller de l'équipe va vous envoyer un message sur",
     personne: {
       /* « Sébastien est une VRAIE personne », « ton conseiller » sans nom. */
       qui: (prenomHote?: string) =>
-        `Pour information, ${prenomHote ?? "ton conseiller"} est une`,
+        `Pour information, ${prenomHote ?? "votre conseiller"} est une`,
       vraie: "VRAIE",
       suite:
-        "personne (pas un robot ou une IA), il va prendre de son temps personnel pour ce rendez-vous avec toi et répondre à toutes tes questions",
+        "personne (pas un robot ou une IA), il va prendre de son temps personnel pour ce rendez-vous avec vous et répondre à toutes vos questions",
     },
-    /* La dernière phrase, dictée par Rémy : « cliquant ici » ouvre WhatsApp
-       vers le closeur (`whatsappHotes` de `contenu/thanks.ts`, Calendly ne
-       transmet pas son numéro), le message préparé. Sans numéro connu, la
-       phrase ne paraît pas. */
-    devants: {
-      avant:
-        "Si tu souhaites prendre les devants, tu peux lui envoyer un message par toi\u2011même en",
-      lien: "cliquant ici",
-      apres: "pour confirmer.",
-    },
-    /* « Bonjour Sébastien, c'est Rémy, je confirme simplement mon
-       rendez-vous le jeudi 26 novembre à 15 h, merci », dicté par Rémy.
-       Chaque morceau tombe s'il manque. */
-    messageWhatsapp: (r: {
-      hote?: string;
-      prenom?: string;
-      jour?: string;
-      heure?: string;
-    }) => {
-      const qui = r.prenom ? `, c'est ${r.prenom}` : "";
-      const quand = [r.jour && ` le ${r.jour}`, r.heure && ` à ${r.heure}`]
-        .filter(Boolean)
-        .join("");
-      return `Bonjour${r.hote ? ` ${r.hote}` : ""}${qui}, je confirme simplement mon rendez-vous${quand}, merci`;
-    },
+    /* « Si tu souhaites prendre les devants… cliquant ici », l'ancienne
+       dernière phrase, et son message, sont retirés depuis la notification
+       WhatsApp (Rémy, 11 décembre 2026). */
+    /* **L'aperçu de la notification WhatsApp**, dessinée au-dessus de « Il
+       va t'envoyer un message » : « Nouveau message de Geoffrey », sur
+       demande de Rémy le 11 décembre 2026, plutôt que le texte du message. */
+    apercuWhatsapp: (prenomHote?: string) =>
+      prenomHote ? `Nouveau message de ${prenomHote}` : "Nouveau message",
+    /* **Le message prêt quand on touche la notification** (lien `wa.me`
+       vers le closeur), dicté par Rémy le 11 décembre 2026 : « Bonjour
+       Geoffrey, c'est Jean, ce message simplement pour confirmer le
+       rendez-vous. » Chaque nom tombe s'il manque. */
+    messageNotification: (r: { hote?: string; prenom?: string }) =>
+      `Bonjour${r.hote ? ` ${r.hote}` : ""}${r.prenom ? `, c'est ${r.prenom}` : ""}, ce message simplement pour confirmer le rendez-vous.`,
   },
-  /* La seconde vidéo, de Rémy : la VSL elle-même, reprise là où la
-     personne s'est arrêtée (`ReprendreVsl`). `{temps}` devient « 2 min 30 ». */
-  vsl: {
-    arretee: {
-      titre: "Tu as arrêté la vidéo de formation à {temps}",
-      texte: "Finis-la avant ton rendez-vous : elle reprend là où tu t'es arrêté.",
+  /* **Le titre de la page**, dicté par Rémy le 11 décembre 2026 :
+     « Félicitations, ton rendez-vous est réservé, tu dois encore le
+     confirmer », sans prénom ni date. « confirmer » en bleu, sur demande
+     de Rémy. */
+  titreAConfirmer: {
+    avant:
+      "Félicitations, votre rendez\u2011vous est réservé, vous devez encore le",
+    confirmer: "confirmer",
+    apres: "",
+  },
+  /* **La bande rouge fixe en haut de l'écran**, à la place de la gélule
+     rouge sous le titre : dictée par Rémy le 11 décembre 2026, sur
+     téléphone d'abord, puis sur ordinateur aussi, et la gélule retirée
+     (Rémy, même jour). La clé garde son nom d'origine. */
+  bandeTelephone: {
+    important: "Important",
+    avant: " : ",
+    confirme: "confirmez votre rendez‑vous",
+    apres: ", sinon il risque d'être annulé.",
+  },
+  /* **L'encadré « risque », sous les trois témoignages**, sur demande de
+     Rémy le 11 décembre 2026, d'après celui de la confirmation de Dan Henry
+     (`getclients.com/mdw-call-ty`). La citation de Warren Buffett (« Risk
+     comes from not knowing what you're doing ») dans sa traduction
+     française courante, la première version de Rémy lui paraissant
+     maladroite, puis le texte qui suit chez Dan, en français, avec
+     la preuve sociale de Rémy, chiffres donnés par lui : une entreprise à
+     plusieurs millions d'euros, plus de 1 000 entrepreneurs accompagnés,
+     dont des prestataires de services digitaux (ajouté par Rémy le même
+     jour), le livre « Digital Self Made » à plus de 5 000 exemplaires,
+     plusieurs centaines de vidéos sur ses chaînes YouTube et ses réseaux
+     sociaux (corrigé par Rémy), des dizaines de milliers d'abonnés.
+     Mots de l'agent pour les phrases autour (« un truc du genre »).
+     Chaque paragraphe : du texte, et `{ gras }` pour ce qui ressort. */
+  citationRisque: {
+    citation: {
+      avant: "Le risque vient du fait de ",
+      /* En bleu, comme « not knowing what you're doing » chez Dan. */
+      accent: "ne pas savoir ce que l'on fait",
+      apres: ".",
     },
-    finie: {
-      titre: "Tu as regardé la vidéo de formation jusqu'au bout",
-      texte: "Revois-la si besoin avant ton rendez-vous.",
+    auteur: "Warren Buffett",
+    paragraphes: [
+      [
+        "Vous n'avez pas réservé cet appel parce qu'il vous manque de la motivation. Vous l'avez réservé pour ",
+        { gras: "prendre le moins de risques possible" },
+        ", et la seule façon d'y arriver, c'est de vous faire accompagner par quelqu'un qui a déjà fait les erreurs avant vous.",
+      ],
+      [
+        "Rémy a construit ",
+        { gras: "une entreprise à plusieurs millions d'euros" },
+        ". Il a accompagné ",
+        { gras: "plus de 1 000 entrepreneurs" },
+        " à vendre leur formation, leur coaching, leur accompagnement ou leurs prestations de services digitaux. Il est l'auteur du livre ",
+        { gras: "Digital Self Made", livre: true },
+        ", vendu à plus de 5 000 exemplaires, et a publié plusieurs centaines de vidéos sur ses différentes chaînes YouTube et ses réseaux sociaux, suivis par ",
+        { gras: "plusieurs dizaines de milliers d'abonnés" },
+        ".",
+      ],
+      [
+        "Pas parce qu'il est exceptionnel. Parce qu'il a pratiqué, encore et encore, sans jamais lâcher.",
+      ],
+    ] as ReadonlyArray<
+      ReadonlyArray<string | { gras: string; livre?: boolean }>
+    >,
+  },
+  /* **L'entretien remonté sous la citation** (Rémy, 11 décembre 2026) :
+     Roland, la tête de la pile d'entretiens (`entretiensPile`), sorti de
+     la pile du bas de cette page (`EntretienEnAvant`). */
+  entretienEnAvant: "rgio4y4o8f",
+  /* Son titre sur cette page, au vouvoiement (Rémy, 11 décembre 2026) :
+     celui de la pile (« Découvre l'histoire de Roland… ») reste au
+     tutoiement sur les autres pages. */
+  titreEntretienEnAvant:
+    "Découvrez l'histoire de Roland, qui est passé de 0 à 109\u00a0778\u00a0€ en 6 mois avec ce système",
+  /* **Les histoires retirées de la grille du bas** de cette page : Lilian
+     (Rémy, 11 décembre 2026). Les autres pages le gardent. */
+  entretiensRetires: [
+    "9a6g6hsyzp", // Lilian
+  ] as readonly string[],
+  /* **La FAQ en accordéon**, sous la citation (Rémy, 11 décembre 2026) :
+     les questions sont celles de la page de préparation
+     (`faqInsideFormateurs`). Le titre est de Rémy, mot pour mot ; la
+     phrase dessous reformulée à sa demande (« je te laisse adapter »),
+     sans redire « plus grandes questions » du titre. */
+  faq: {
+    /* La première question, mise en avant d'un fond bleuté (Rémy, 11
+       décembre 2026) : la formation gratuite, qui avait son bloc à part
+       sous la FAQ. La question est de Rémy, mot pour mot ; la réponse,
+       la sienne, au vouvoiement de la page et sans « L'explication
+       … est expliquée ». */
+    formation: {
+      question: "Comment fonctionne votre tunnel de vente ?",
+      reponse:
+        "Notre stratégie de tunnel de vente est expliquée dans la formation gratuite que vous avez commencé à regarder. Finissez-la avant votre rendez-vous pour en savoir plus.",
     },
-    aVoir: {
-      /* « Finis » et non « Regarde », sur demande de Rémy : on l'a déjà
-         commencée, Wistia la reprend même tout seul là où on l'a laissée. */
-      titre: "Finis la vidéo de formation avant ton rendez-vous",
-      texte: "Elle répond déjà à beaucoup de questions que tu te poses.",
-    },
+    titre:
+      "La réponse aux plus grandes questions qu'on nous pose pour préparer votre appel",
+    sousTitre:
+      "Rémy y répond en vidéo : ce sont les questions que nous ont posées, avant de nous rejoindre, des personnes exactement dans votre situation.",
   },
 };
 

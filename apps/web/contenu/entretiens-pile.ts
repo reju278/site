@@ -13,7 +13,9 @@ import { temoignages } from "@/contenu/site";
 /** Les titres dictés par Rémy ; les autres entretiens gardent leur ligne. */
 const TITRES_PILE: Record<string, string> = {
   rgio4y4o8f:
-    "Découvre l'histoire de Roland, qui est passé de 0 à 109 778 € en 6 mois avec ce système",
+    /* Espaces insécables dans « 109 778 € » : sur téléphone, le « € »
+       partait seul à la ligne (vu à 375 px, 11 décembre 2026). */
+    "Découvre l'histoire de Roland, qui est passé de 0 à 109\u00a0778\u00a0€ en 6 mois avec ce système",
 };
 
 /** La note au feutre de Roland, à gauche de sa vidéo sur ordinateur. */
@@ -48,4 +50,3 @@ export const entretiensPile: EntretienPile[] = ordrePile.flatMap((id) => {
   };
   return [entretien];
 });
-

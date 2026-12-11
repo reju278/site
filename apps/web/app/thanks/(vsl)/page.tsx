@@ -62,7 +62,9 @@ export default function Thanks() {
           `dangerouslySetInnerHTML`, il ne le lit pas. */}
       <div
         hidden
-        dangerouslySetInnerHTML={{ __html: `<script>${scriptCapture}</script>` }}
+        dangerouslySetInnerHTML={{
+          __html: `<script>${scriptCapture}</script>`,
+        }}
       />
 
       {/* LE HAUT ET L'ÉTAPE 1.

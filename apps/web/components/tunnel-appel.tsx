@@ -35,9 +35,21 @@ export function MarqueTunnelAppel({ tunnel }: { tunnel: TunnelAppel }) {
  *   (`VisiteAppelCrm`).
  * - **Venu de P** : la visite sous P (`merci`), et qui est passé, sous
  *   l'adresse de son opt-in. P n'a pas de test sur ces pages.
+ *
+ * **`tunnel` impose le tunnel**, sans lire le navigateur : les
+ * confirmations de N et de P à leur adresse à elles (Rémy, 11 décembre
+ * 2026) savent d'où vient la personne. Sans test A/B (`version`
+ * absente), pas de compte par version de la confirmation.
  */
-export function SuiviConfirmation({ version }: { version: VersionAB }) {
-  const tunnel = useTunnelAppel();
+export function SuiviConfirmation({
+  version,
+  tunnel: impose,
+}: {
+  version?: VersionAB;
+  tunnel?: TunnelAppel;
+}) {
+  const garde = useTunnelAppel();
+  const tunnel = impose ?? garde;
   if (!tunnel) return null;
   if (tunnel === "direct-webinar-p") {
     return (
@@ -50,7 +62,9 @@ export function SuiviConfirmation({ version }: { version: VersionAB }) {
   return (
     <>
       <CompteurVue tunnel="course-modele" etape="merci" />
-      <CompteurVue tunnel="course-modele" etape={`merci-${version}`} />
+      {version ? (
+        <CompteurVue tunnel="course-modele" etape={`merci-${version}`} />
+      ) : null}
       <CompteurReservationAppel />
       <VisiteAppelCrm etape="merci" version={version} />
     </>

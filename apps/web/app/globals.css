@@ -1286,6 +1286,21 @@ body:has([role="dialog"][data-state="open"]) :is([data-barre-appel], [data-tache
   }
 }
 
+/* Le reflet qui passe de gauche à droite sur la notification WhatsApp de la
+   confirmation de Course modèle (`RendezVousCloseur`), pour dire qu'elle se
+   touche : très léger, sur demande de Rémy le 11 décembre 2026. Un passage
+   d'une seconde et demie, puis une pause. Posé par `motion-safe:` : sous
+   mouvement réduit, le reflet reste caché hors de la carte. */
+@keyframes reflet-notification {
+  0% {
+    translate: -100% 0;
+  }
+  45%,
+  100% {
+    translate: 300% 0;
+  }
+}
+
 /* Les animations s'arrêtent quand elles sortent de l'écran.
 
    **Sur demande de Rémy, et c'est mesuré.** La page d'immersion fait quatre
@@ -1411,6 +1426,12 @@ body:has([role="dialog"][data-state="open"])
      `--genesis-surligne`, trop pâle sur la carte blanche pour un mot seul. */
   --genesis-surligne-bleu: #d4e5fd;
   --genesis-surligne-vert: #c8f0d6;
+  /* Le fond grisé sous la carte de la confirmation de Course modèle : il
+     commence au milieu de la carte et marque l'entrée dans la partie de
+     contenu (Rémy, 11 décembre 2026). */
+  --genesis-fond-gris: #f1f1f1;
+  /* Le trait de 1 px au haut de ce fond gris (Rémy, le même jour). */
+  --genesis-trait-gris: #e0e0e0;
   /* Le bleu des mots en gras du titre et de l'astérisque de la version C de
      Direct Webinar (P), celui de `funnels.club/course-2026` (Rémy, 2
      décembre 2026). Plus soutenu que `--genesis-bleu` : il porte du texte

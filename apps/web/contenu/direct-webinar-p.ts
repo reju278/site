@@ -57,6 +57,9 @@ export const CHEMINS_P = {
      de Rémy le 2 décembre 2026. Une page, pas une redirection. */
   formation: `${RACINE_P}/formation`,
   appel: `${RACINE_P}/appel`,
+  /* **Sa confirmation à elle** (Rémy, 11 décembre 2026) : la copie de
+     celle de N. P partageait jusque-là `/course-modele/thanks`. */
+  thanks: "/thanks/p",
 } as const;
 
 /**
