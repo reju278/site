@@ -25,9 +25,10 @@ export const COOKIE_VERSION_THANKS = "cm-version-thanks";
 
 /**
  * **La part du trafic que reçoit la version B** de chaque test A/B, de 0
- * (tout sur A) à 1 (tout sur B). L'opt-in reste à moitié-moitié ;
- * `/course-modele/thanks` envoie **tout le trafic sur la B** depuis le 30
- * novembre 2026, sur demande de Rémy. La prise d'appel n'a plus de test
+ * (tout sur A) à 1 (tout sur B). L'opt-in envoie **tout le trafic sur la
+ * B** depuis le 11 décembre 2026 (Rémy, au vu des chiffres : 4,3 %
+ * d'inscrits contre 3,7 % pour la A) ; `/course-modele/thanks` depuis le
+ * 30 novembre 2026, sur demande de Rémy. La prise d'appel n'a plus de test
  * depuis le 11 décembre 2026.
  *
  * **Le CRM affiche la même répartition** (`part` des `variantes` de chaque
@@ -36,7 +37,7 @@ export const COOKIE_VERSION_THANKS = "cm-version-thanks";
  * la vraie.
  */
 export const PART_B_COURSE_MODELE = {
-  optin: 0.5,
+  optin: 1,
   thanks: 1,
 } as const;
 

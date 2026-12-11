@@ -66,10 +66,13 @@ export const CHEMINS_P = {
 
 /**
  * **La part du trafic de chaque version de l'opt-in**, un tiers chacune au
- * lancement. **Le CRM affiche la même** (`part` des `variantes`,
+ * lancement, **tout sur la B** depuis le 11 décembre 2026 (Rémy) : la page
+ * de N, qui fait le mieux sur les deux tunnels réunis. Une version à 0
+ * n'est plus servie, même à qui l'avait déjà vue (`lib/test-ab.ts`).
+ * **Le CRM affiche la même** (`part` des `variantes`,
  * `funnels.ts`, en pour cent) : une part changée ici se change là-bas.
  */
-export const PARTS_OPTIN_P = { a: 1, b: 1, c: 1 } as const;
+export const PARTS_OPTIN_P = { a: 0, b: 1, c: 0 } as const;
 
 /**
  * Le tag ClickFunnels posé à l'inscription : **« Inscription (P) »**, jaune
