@@ -1,6 +1,5 @@
 "use client";
 
-import { CompteurReservationAppel } from "@/components/compteur-reservation-appel";
 import { CompteurVue } from "@/components/compteur-vue";
 import { VisiteAppelCrm } from "@/components/visite-appel-crm";
 import { marquerTunnelAppel, type TunnelAppel } from "@/lib/tunnel-appel";
@@ -29,10 +28,10 @@ export function MarqueTunnelAppel({ tunnel }: { tunnel: TunnelAppel }) {
  * **Ce que compte la confirmation** : un visiteur est un appel réservé.
  *
  * - **Venu de N** (ou de nulle part, comme avant) : la visite (`merci`), sa
- *   version du test A/B de la confirmation (`merci-a`, `merci-b`), la
- *   réservation sous la version de la prise d'appel d'où elle vient
- *   (`CompteurReservationAppel`), et la version de la personne
- *   (`VisiteAppelCrm`).
+ *   version du test A/B de la confirmation (`merci-a`, `merci-b`) quand
+ *   il y en a une, et la version de la personne (`VisiteAppelCrm`). Plus
+ *   de compte par version de la prise d'appel depuis la fin de son test,
+ *   le 11 décembre 2026.
  * - **Venu de P** : la visite sous P (`merci`), et qui est passé, sous
  *   l'adresse de son opt-in. P n'a pas de test sur ces pages.
  *
@@ -65,7 +64,6 @@ export function SuiviConfirmation({
       {version ? (
         <CompteurVue tunnel="course-modele" etape={`merci-${version}`} />
       ) : null}
-      <CompteurReservationAppel />
       <VisiteAppelCrm etape="merci" version={version} />
     </>
   );

@@ -9,15 +9,13 @@ import {
 } from "@/contenu/course-modele";
 import { scriptContactEspace } from "@/lib/contact-lien";
 import type { TunnelAppel } from "@/lib/tunnel-appel";
-import type { VersionAB } from "@/lib/version-ab";
 import type { Metadata } from "next";
 
 /**
- * **La prise d'appel de Course modèle**, servie par ses deux versions du test
- * A/B (30 novembre 2026) : `/course-modele/appel/occhw` (A) et
- * `/course-modele/appel/7sd92` (B), où `/course-modele/appel` répartit
- * (`app/course-modele/appel/route.ts`). La version B est pour l'instant la
- * copie de la A : elle s'en écartera quand Rémy dira quoi changer.
+ * **La prise d'appel de Course modèle**, sans test A/B depuis le 11
+ * décembre 2026 (Rémy) : il opposait `/course-modele/appel/occhw` (A) et
+ * `/7sd92` (B) du 30 novembre à cette date, adresses qui renvoient
+ * désormais ici (`lib/fin-test-appel.ts`).
  *
  * La prise d'appel, `go.funnels.club/course-modele/appel`,
  * où mène le bouton de la vidéo : `funnels.club/appel-2025-fb` (le
@@ -36,25 +34,24 @@ import type { Metadata } from "next";
  *
  * **L'événement est celui de ce tunnel**, « Candidature Funnels Club (N) »
  * (voir `appelCourseModele.calendly`), dont la confirmation renvoie sur
- * `/course-modele/thanks`.
+ * `/thanks/n`.
  */
 export const metadataAppel: Metadata = {
   title: { absolute: `${appelCourseModele.titrePage} · Funnels Club` },
-  alternates: { canonical: `https://go.funnels.club${CHEMINS_COURSE_MODELE.appel}` },
+  alternates: {
+    canonical: `https://go.funnels.club${CHEMINS_COURSE_MODELE.appel}`,
+  },
 };
 
 /**
  * **Direct Webinar (P) prend la même page** (`/inscription/appel`, 2
- * décembre 2026), sans test A/B : le formulaire de la version B, le « One
- * Call Close ». Chaque prise d'appel dit son tunnel à la confirmation,
- * partagée (`MarqueTunnelAppel`, `lib/tunnel-appel.ts`).
+ * décembre 2026), avec son propre formulaire (`appelCourseModele.
+ * calendlyP`). Chaque prise d'appel dit son tunnel au navigateur
+ * (`MarqueTunnelAppel`, `lib/tunnel-appel.ts`).
  */
 export function AppelCourseModele({
-  version,
   tunnel = "course-modele",
 }: {
-  /** La version du test A/B de N ; aucune pour P. */
-  version?: VersionAB;
   tunnel?: TunnelAppel;
 }) {
   return (
@@ -68,16 +65,11 @@ export function AppelCourseModele({
           __html: `<script>${scriptContactEspace}</script>`,
         }}
       />
-      {/* La visite compte dans le tunnel du CRM, et dans sa version du
-          test A/B quand il y en a un. */}
+      {/* La visite compte dans le tunnel du CRM. */}
       <CompteurVue tunnel={tunnel} etape="appel" />
-      {version ? (
-        <CompteurVue tunnel={tunnel} etape={`appel-${version}`} />
-      ) : null}
-      {/* Et, sous l'adresse de l'opt-in, qui y est passé, et sur quelle
-          version : les colonnes « Page d'appel » et « Version appel » de
-          l'onglet Inscription du CRM. */}
-      <VisiteAppelCrm tunnel={tunnel} version={version} />
+      {/* Et, sous l'adresse de l'opt-in, qui y est passé : la colonne
+          « Page d'appel » de l'onglet Inscription du CRM. */}
+      <VisiteAppelCrm tunnel={tunnel} />
       {/* La confirmation, partagée, saura de quel tunnel vient la
           réservation. */}
       <MarqueTunnelAppel tunnel={tunnel} />
@@ -85,12 +77,14 @@ export function AppelCourseModele({
           de Rémy. */}
       <div className="mx-auto max-w-[72rem] px-5 pt-6 sm:px-8 sm:pt-10">
         <FormulaireCalendly
-          /* La version B a son propre formulaire (test A/B, 30 novembre
-             2026) : voir `appelCourseModele.calendlyB`. */
+          /* Chaque tunnel son formulaire : N, ses deux versions, sur
+             « Candidature Funnels Club (N) » (30 min) depuis le 11 décembre
+             2026 ; P sur « Candidature Funnels Club (P) » (30 min). Voir
+             `appelCourseModele`. */
           url={
-            version === "a"
-              ? appelCourseModele.calendly
-              : appelCourseModele.calendlyB
+            tunnel === "direct-webinar-p"
+              ? appelCourseModele.calendlyP
+              : appelCourseModele.calendly
           }
           titre={appelCourseModele.titreFormulaire}
           hauteurMin={reservationAppel.hauteurMin}

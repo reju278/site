@@ -17,19 +17,18 @@ import type { TunnelInscription } from "@/lib/tunnel-inscription";
 export const COOKIE_VERSION_OPTIN = "cm-version";
 
 /**
- * Les cookies des tests A/B de la prise d'appel et de la confirmation
- * (30 novembre 2026). **Lisibles par la page** (pas `httpOnly`) : la
- * confirmation lit celui de la prise d'appel pour dire au CRM de quelle
- * version vient la réservation.
+ * Le cookie du test A/B de `/course-modele/thanks` (30 novembre 2026),
+ * où Calendly renvoyait. Celui de la prise d'appel a disparu avec son
+ * test, le 11 décembre 2026.
  */
-export const COOKIE_VERSION_APPEL = "cm-version-appel";
 export const COOKIE_VERSION_THANKS = "cm-version-thanks";
 
 /**
  * **La part du trafic que reçoit la version B** de chaque test A/B, de 0
- * (tout sur A) à 1 (tout sur B). L'opt-in reste à moitié-moitié ; la prise
- * d'appel et la confirmation envoient **tout le trafic sur la B** depuis le
- * 30 novembre 2026, sur demande de Rémy.
+ * (tout sur A) à 1 (tout sur B). L'opt-in reste à moitié-moitié ;
+ * `/course-modele/thanks` envoie **tout le trafic sur la B** depuis le 30
+ * novembre 2026, sur demande de Rémy. La prise d'appel n'a plus de test
+ * depuis le 11 décembre 2026.
  *
  * **Le CRM affiche la même répartition** (`part` des `variantes` de chaque
  * étape, `funnels.ts`, en pour cent) : une part changée ici se change
@@ -38,7 +37,6 @@ export const COOKIE_VERSION_THANKS = "cm-version-thanks";
  */
 export const PART_B_COURSE_MODELE = {
   optin: 0.5,
-  appel: 1,
   thanks: 1,
 } as const;
 
@@ -102,13 +100,11 @@ export const CHEMINS_COURSE_MODELE = {
      « vsl », sur demande de Rémy le 2 décembre 2026. Une page, pas une
      redirection (`app/course-modele/formation`). */
   formation: `${RACINE_COURSE_MODELE}/formation`,
-  /* **L'adresse qui répartit 50 / 50** entre les deux versions de la prise
-     d'appel (test A/B, sur demande de Rémy le 30 novembre 2026) : celle du
-     bouton de la VSL et des e-mails. Voir `course-modele/appel/route.ts`.
-     Les versions vivent dessous, `appel` reste ainsi dans leur adresse. */
+  /* **La prise d'appel**, celle du bouton de la VSL et des e-mails. Plus
+     de test A/B depuis le 11 décembre 2026 (Rémy) : les adresses de ses
+     deux versions (`/appel/occhw`, `/appel/7sd92`) y renvoient
+     (`lib/fin-test-appel.ts`). */
   appel: `${RACINE_COURSE_MODELE}/appel`,
-  appelA: `${RACINE_COURSE_MODELE}/appel/occhw`,
-  appelB: `${RACINE_COURSE_MODELE}/appel/7sd92`,
   /* **« thanks » doit être dans l'adresse de la confirmation**, sur demande
      expresse de Rémy : ne pas la renommer. Elle répartit aussi 50 / 50
      (même jour, `course-modele/thanks/route.ts`) : c'est là que Calendly
@@ -314,7 +310,10 @@ export const videoCourseModele = {
      offerte Rémy ». La page ClickFunnels disait « Votre formation offerte ». */
   titre: "Ta formation offerte",
   appel: [
-    "Postulez maintenant pour un appel gratuit de 45 min afin de savoir si vous êtes admissible au programme et au coaching ",
+    /* 30 min : la durée de l'événement Calendly de N (`appelCourseModele.
+       calendly`), sur demande de Rémy le 11 décembre 2026. P a la sienne
+       (`videoP.appel`), celle de son événement. */
+    "Postulez maintenant pour un appel gratuit de 30 min afin de savoir si vous êtes admissible au programme et au coaching ",
     { gras: "“Funnels Club”" },
   ] as Segment[],
   /* Tutoyé, sur demande de Rémy. */
@@ -333,27 +332,33 @@ export const appelCourseModele = {
   titre: "Réserve ton appel ci-dessous",
   titreFormulaire: "Formulaire de réservation de l'appel",
   /**
-   * **« Candidature Funnels Club (N) »**, l'événement de ce tunnel, donné par
-   * Rémy le 24 novembre 2026. Ses questions sont dans l'ordre de celui du VSL
+   * **« Candidature Funnels Club (N) »** (`candidature-funnels-club-yt-clone-2`,
+   * 30 min), l'événement de N, **ses deux versions** : redonné par Rémy le 11
+   * décembre 2026, à la place de `appel-decouverte-v-clone` (45 min). Ses
+   * questions sont dans l'ordre de celui du VSL
    * (téléphone, produit, objectif, obstacle, investissement) : la
    * confirmation, qui lit les réponses par leur rang (`answer_1`…), les
    * nomme juste. Chez Calendly, sa page de confirmation se règle sur
-   * `go.funnels.club/course-modele/thanks`, détails de l'événement transmis,
-   * sans quoi la confirmation ne connaît ni la date ni l'hôte. Le CRM
-   * reconnaît l'événement pour poser « Appel réservé » dans ClickFunnels
+   * `go.funnels.club/thanks/n`, détails de l'événement transmis, sans quoi
+   * la confirmation ne connaît ni la date ni l'hôte. Le CRM reconnaît
+   * l'événement pour poser « Appel réservé » dans ClickFunnels
    * (`EVENEMENTS_APPEL_RESERVE`, dépôt `Funnels-Club`) : changer d'événement
-   * oblige à changer les deux.
+   * oblige à changer les deux. **Sa durée est annoncée sous la VSL**
+   * (`videoCourseModele.appel`) : elles changent ensemble.
    */
-  calendly: "https://calendly.com/funnels-club/appel-decouverte-v-clone",
+  calendly:
+    "https://calendly.com/funnels-club/candidature-funnels-club-yt-clone-2",
   /**
-   * **Le formulaire de la version B** (test A/B, 30 novembre 2026), donné par
-   * Rémy : « Candidature Funnels Club » (`appel-decouverte-v-clone`, 45 min),
-   * les mêmes questions dans le même ordre, téléphone en `a1`. **Il est
-   * partagé** avec un autre tunnel (des réservations y arrivent d'ailleurs) :
-   * sa confirmation chez Calendly vaut pour les deux. Le CRM le reconnaît
-   * pour poser « Appel réservé » (`EVENEMENTS_APPEL_RESERVE`).
+   * **Le formulaire de P** (`/inscription/appel`) : « Candidature Funnels
+   * Club (P) » (`appel-decouverte-l-clone`, 30 min), donné par Rémy le 11
+   * décembre 2026 à la place du « One Call Close »
+   * (`appel-decouverte-v-clone`, 45 min). Les mêmes questions dans le même
+   * ordre, téléphone en `a1`. Sa page de confirmation se règle chez
+   * Calendly sur `go.funnels.club/thanks/p`. Le CRM le reconnaît pour poser
+   * « Appel réservé » (`EVENEMENTS_APPEL_RESERVE`). Sa durée est annoncée
+   * sous la VSL de P (`videoP.appel`).
    */
-  calendlyB: "https://calendly.com/funnels-club/appel-decouverte-v-clone",
+  calendlyP: "https://calendly.com/funnels-club/appel-decouverte-l-clone",
   /** « Téléphone / WhatsApp », la première question (`a1`), relevée par
    *  l'API de Calendly le 24 novembre 2026. */
   questionTelephone: "a1",

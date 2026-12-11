@@ -22,8 +22,10 @@ import type { Metadata } from "next";
  *   jours) » (workflow `ZxXNpp`), la copie de celle de N, ses liens vers
  *   les pages de P, lancée par le tag « Inscription (P) ».
  *
- * La prise d'appel est celle de N (le « One Call Close », prérempli), sans
- * test ; **la confirmation et la page de préparation sont celles de N**,
+ * La prise d'appel est celle de N, préremplie, avec son propre formulaire
+ * (« Candidature Funnels Club (P) », 11 décembre 2026), sans test ; **la
+ * page de préparation est celle de N**, la confirmation sa copie
+ * (`/thanks/p`) ;
  * là où Calendly renvoie pour tout l'événement. Elles reconnaissent le
  * tunnel d'où vient la réservation par le cookie de la prise d'appel
  * (`lib/tunnel-appel.ts`) et comptent sous P.
@@ -99,6 +101,13 @@ export const CHAMPS_CLICKFUNNELS_P = {
 /** La vidéo, `/inscription/vsl` : celle de `funnels.club/vsl-2025`. */
 export const videoP = {
   ...videoCourseModele,
+  /* La durée de son événement Calendly (`appelCourseModele.calendlyP`),
+     30 min depuis le 11 décembre 2026, comme N : elles changent
+     ensemble. */
+  appel: [
+    "Postulez maintenant pour un appel gratuit de 30 min afin de savoir si vous êtes admissible au programme et au coaching ",
+    { gras: "“Funnels Club”" },
+  ] as Segment[],
   video: {
     id: "di3bzcmi50",
     titre: "La formation gratuite Funnels Club",

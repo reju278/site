@@ -7,12 +7,12 @@ import type { Metadata } from "next";
  * **La prise d'appel de Direct Webinar (P)**,
  * `go.funnels.club/inscription/appel` (« appel » dans l'adresse, Rémy), où
  * mènent le bouton de la vidéo et l'e-mail « Appel abandonné (P) » : la
- * page de N, sans test A/B, avec son formulaire « One Call Close »
- * (`appel-decouverte-v-clone`, 45 min), **prérempli** par le contact de
- * l'opt-in ou d'un lien d'e-mail (prénom, nom, e-mail, téléphone).
+ * page de N avec son formulaire à lui, « Candidature Funnels Club (P) »
+ * (`appel-decouverte-l-clone`, 30 min, 11 décembre 2026), **prérempli**
+ * par le contact de l'opt-in ou d'un lien d'e-mail (prénom, nom, e-mail,
+ * téléphone).
  *
- * Calendly renvoie sur la confirmation de N, partagée : cette page lui dit
- * que la réservation vient de P (`MarqueTunnelAppel`).
+ * Calendly renvoie sur la confirmation de P, `/thanks/p`.
  */
 export const metadata: Metadata = {
   title: { absolute: `${appelCourseModele.titrePage} · Funnels Club` },
