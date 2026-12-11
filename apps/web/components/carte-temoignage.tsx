@@ -103,7 +103,7 @@ export function CartesTemoignageFixes() {
           <Apparition delai={rang * 80} className="h-full">
             <div
               style={FOND_TEMOIGNAGE}
-              className={`${CARTE_TEMOIGNAGE} border border-[#cdcdcd]`}
+              className={`${CARTE_TEMOIGNAGE} border border-[var(--genesis-bord,#cdcdcd)]`}
             >
               <CorpsCarteTemoignage personne={personne} />
             </div>

@@ -26,15 +26,19 @@ import { insecables } from "@/lib/typographie";
 export function GrilleEntretiens({
   entretiens,
   couleur,
+  id = "avis",
 }: {
   entretiens: readonly EntretienPile[];
   /** La couleur du lecteur (`playerColor`, sans `#`). */
   couleur: string;
+  /** L'ancre de la section : `/preparation` garde « avis » pour ses trois
+      avis écrits. */
+  id?: string;
 }) {
   if (entretiens.length === 0) return null;
   return (
     <section
-      id="avis"
+      id={id}
       aria-label="Histoires de membres en vidéo"
       className="mx-auto max-w-[960px] scroll-mt-24 px-5 pt-12 sm:px-8 sm:pt-16"
     >
@@ -48,7 +52,7 @@ export function GrilleEntretiens({
               <h3 className="titre self-end text-[1.125rem] leading-snug text-balance sm:text-xl">
                 {titre}
               </h3>
-              <div className="border border-[#cdcdcd]">
+              <div className="border border-[var(--genesis-bord,#cdcdcd)]">
                 <LecteurVideo
                   id={e.id}
                   titre={`Entretien avec ${e.nom}`}

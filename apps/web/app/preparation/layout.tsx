@@ -37,6 +37,14 @@ export default function LayoutPreparation({
           "--largeur-video": "min(100vw - 2.5rem, 76rem)",
           "--video-h": "calc(var(--largeur-video) * 9 / 16)",
           "--part-cachee": "calc(var(--video-h) / 6)",
+          /* Les sections venues de la confirmation (Genesis) lisent ces
+             couleurs, en dur là-bas : ici, celles du thème, pour qu'elles
+             suivent le clair et le sombre de la page. */
+          "--genesis-carte": "var(--card)",
+          "--genesis-bord": "var(--border)",
+          "--genesis-encre": "var(--foreground)",
+          "--genesis-gris": "var(--muted-foreground)",
+          "--genesis-bleu-texte": "var(--primary)",
         } as React.CSSProperties
       }
     >

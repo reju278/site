@@ -1,11 +1,16 @@
+import { CartesTemoignageFixes } from "@/components/carte-temoignage";
+import { CitationRisque } from "@/components/citation-risque";
 import { ConsigneVideo } from "@/components/consigne-video";
-import { GalerieEntretiens } from "@/components/galerie-entretiens";
+import { EntretienEnAvant } from "@/components/entretien-en-avant";
+import { FaqAccordeon } from "@/components/faq-accordeon";
+import { GrilleEntretiens } from "@/components/grille-entretiens";
 import { LecteurVideo } from "@/components/lecteur-video";
 import { ParticulesHero } from "@/components/particules-hero";
-import { RangeeEquipe } from "@/components/rangee-equipe";
+import { SectionEquipe } from "@/components/section-equipe";
 import { SemisPoints } from "@/components/semis-points";
 import { TitreRoulant } from "@/components/titre-roulant";
-import { avisImmersion, equipeImmersion } from "@/contenu/immersion";
+import { confirmationCourseModele } from "@/contenu/course-modele";
+import { entretiensPile } from "@/contenu/entretiens-pile";
 import {
   identitePreparation,
   presentationPreparation,
@@ -20,15 +25,18 @@ import { avecReglages } from "@/lib/reglages-seo";
  * La page de préparation, qu'on reçoit après avoir réservé un appel.
  *
  * Elle reprend `www.funnels.club/parfait-confirmation` dans le dessin
- * d'`/immersion`, sur demande de Rémy : **le hero, la galerie des entretiens et
- * la rangée de l'équipe sont ceux d'`/immersion`**, mêmes composants et mêmes
- * classes, pour que les deux pages suivent les mêmes corrections. Seul le
- * contenu du hero change. Voir l'issue #4.
+ * d'`/immersion`, sur demande de Rémy : **le hero est celui d'`/immersion`**,
+ * mêmes composants et mêmes classes, pour que les deux pages suivent les
+ * mêmes corrections. Seul son contenu change. Voir l'issue #4.
  *
- * Tout ce qui est écrit dans le code d'`/immersion` sur ces trois blocs vaut
- * ici et n'est pas recopié : `data-hero` et `--jonction`, la lèvre posée hors
- * du conteneur de l'image, la vidéo inclinée qui se redresse au défilement, la
- * fenêtre unique des entretiens.
+ * **Sous le hero, les sections de la confirmation de Course modèle** (Rémy,
+ * 11 décembre 2026) : les trois avis écrits, la citation de Warren Buffett,
+ * Roland, la FAQ sans la formation gratuite, les autres histoires en vidéo et
+ * l'équipe. Elles remplacent la galerie des entretiens d'`/immersion`.
+ *
+ * Tout ce qui est écrit dans le code d'`/immersion` sur le hero vaut ici et
+ * n'est pas recopié : `data-hero` et `--jonction`, la lèvre posée hors du
+ * conteneur de l'image, la vidéo inclinée qui se redresse au défilement.
  *
  * **Le plan de titres est refait**, comme sur `/immersion` : la page source
  * met sa bande et son titre en `h2`, et le titre des entretiens en `h1`. Ici un
@@ -49,10 +57,7 @@ export default function Preparation() {
 
       {/* La consigne de la page, en notification en bas de l'écran, sur
           demande de Rémy. */}
-      <ConsigneVideo
-        {...consigne}
-        video={video.id}
-      />
+      <ConsigneVideo {...consigne} video={video.id} />
 
       {/* LE HERO, celui d'`/immersion` au caractère près. */}
       <section
@@ -119,8 +124,16 @@ export default function Preparation() {
         </div>
       </section>
 
-      {/* LES ENTRETIENS, la zone d'`/immersion` telle quelle : le semis de
-          points derrière, le titre qui roule, la galerie et sa fenêtre. */}
+      {/* LES SECTIONS DE LA CONFIRMATION DE COURSE MODÈLE, dans son ordre,
+          sur demande de Rémy le 11 décembre 2026, à la place de la galerie
+          des entretiens d'`/immersion`. Mêmes composants que la confirmation
+          (`merci-course-modele.tsx`), pour que les deux pages ne divergent
+          pas ; leurs couleurs suivent ici le thème de la page (voir le
+          gabarit). */}
+
+      {/* Les trois avis écrits, sur le semis de points qui était derrière la
+          galerie. Plus d'air au-dessus que le reste : la vidéo du hero
+          déborde sur la page. */}
       <div className="relative isolate">
         <SemisPoints
           className={cn(
@@ -129,59 +142,38 @@ export default function Preparation() {
             "[mask-composite:intersect] [-webkit-mask-composite:source-in]",
           )}
         />
-
-        {/* Plus d'air au-dessus que le rythme de la page : la vidéo est un
-            objet, et à rembourrage égal le titre paraissait collé à elle.
-            C'est la même raison que sous la vidéo d'`/immersion`. */}
-        <SectionPreparation
+        <section
           id="avis"
-          className="scroll-mt-24 [&>div]:pt-16 sm:[&>div]:pt-20"
+          aria-label="Avis"
+          className="mx-auto max-w-[960px] scroll-mt-24 px-5 pt-16 pb-4 sm:px-8 sm:pt-20"
         >
-          <div className="mx-auto max-w-3xl text-center">
-            <TitreRoulant
-              as="h2"
-              segments={[{ texte: avisImmersion.titre }]}
-              className="titre text-[1.625rem] text-balance text-foreground sm:text-4xl"
-            />
-            <p className="mt-4 text-lg leading-relaxed text-pretty text-muted-foreground">
-              {insecables(avisImmersion.sousTitre)}
-            </p>
-          </div>
-
-          <GalerieEntretiens />
-        </SectionPreparation>
+          <CartesTemoignageFixes />
+        </section>
       </div>
 
-      {/* L'ÉQUIPE, celle d'`/immersion`. */}
-      <SectionPreparation id="equipe" className="scroll-mt-24">
-        <div className="mx-auto max-w-3xl pt-10 text-center sm:pt-16">
-          <TitreRoulant
-            as="h2"
-            segments={[{ texte: equipeImmersion.titre }]}
-            className="titre text-[1.625rem] text-balance text-foreground sm:text-4xl"
-          />
-        </div>
+      <CitationRisque />
 
-        <RangeeEquipe />
-      </SectionPreparation>
+      <EntretienEnAvant />
+
+      {/* La FAQ sans sa première question, la formation gratuite : on arrive
+          ici après l'avoir vue (Rémy). */}
+      <FaqAccordeon formation={false} />
+
+      {/* Les autres histoires en vidéo, sur deux colonnes, sans Roland (déjà
+          au-dessus) ni ceux que Rémy a retirés, comme sur la confirmation.
+          L'ancre « avis » reste aux trois avis écrits. */}
+      <GrilleEntretiens
+        id="histoires"
+        entretiens={entretiensPile.filter(
+          (e) =>
+            e.id !== confirmationCourseModele.entretienEnAvant &&
+            !confirmationCourseModele.entretiensRetires.includes(e.id),
+        )}
+        couleur={confirmationCourseModele.video1.couleur}
+      />
+
+      <SectionEquipe />
     </>
-  );
-}
-
-/**
- * Une section, au rythme resserré de `SectionImmersion`. Recopiée parce que
- * celle-là est locale à la page d'`/immersion` : le jour où une troisième page
- * en veut, elle sort dans un composant.
- */
-function SectionPreparation({
-  className,
-  children,
-  ...props
-}: React.ComponentProps<"section">) {
-  return (
-    <section className={className} {...props}>
-      <div className="mx-auto max-w-6xl px-5 py-9 sm:py-12">{children}</div>
-    </section>
   );
 }
 

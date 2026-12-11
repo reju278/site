@@ -41,7 +41,8 @@ import {
  */
 
 /** L'encadré d'une question : le filet gris et le fond blanc de la page. */
-const ENCADRE = "border border-[#cdcdcd] bg-white last:border-b";
+const ENCADRE =
+  "rounded-2xl border border-[var(--genesis-bord,#cdcdcd)] bg-[var(--genesis-carte,#fff)] last:border-b";
 
 /** L'encadré de la question mise en avant : le bleu des boutons (#438bf7),
  *  éclairci à 12 % pour le fond et à 45 % pour le filet. */
@@ -53,7 +54,13 @@ const DECLENCHEUR =
 
 const CONTENU = "px-4 pb-4 sm:px-6 sm:pb-6";
 
-export function FaqAccordeon() {
+export function FaqAccordeon({
+  formation: avecFormation = true,
+}: {
+  /** La première question, la formation gratuite en vidéo. `/preparation`
+      s'en passe : on y arrive après l'avoir vue (Rémy, 11 décembre 2026). */
+  formation?: boolean;
+} = {}) {
   const { questions } = faqInsideFormateurs;
   const { titre, sousTitre, formation } = confirmationCourseModele.faq;
   const { video } = videoCourseModele;
@@ -81,27 +88,29 @@ export function FaqAccordeon() {
         collapsible
         className="mt-6 flex flex-col gap-2.5 sm:mt-8 sm:gap-3"
       >
-        <AccordionItem value={video.id} className={ENCADRE_BLEUTE}>
-          <AccordionTrigger className={DECLENCHEUR}>
-            <Question texte={formation.question} />
-          </AccordionTrigger>
-          <AccordionContent className={CONTENU}>
-            <p className="mb-4 text-[15px] leading-relaxed text-[var(--genesis-encre)] sm:mb-5">
-              {insecables(formation.reponse)}
-            </p>
-            <LecteurVideo
-              id={video.id}
-              titre={video.titre}
-              secondes={video.secondes}
-              affiche={video.affiche}
-              afficheAlt={video.titre}
-              couleur={video.couleur}
-              natif
-              carre
-              pilotable
-            />
-          </AccordionContent>
-        </AccordionItem>
+        {avecFormation ? (
+          <AccordionItem value={video.id} className={ENCADRE_BLEUTE}>
+            <AccordionTrigger className={DECLENCHEUR}>
+              <Question texte={formation.question} />
+            </AccordionTrigger>
+            <AccordionContent className={CONTENU}>
+              <p className="mb-4 text-[15px] leading-relaxed text-[var(--genesis-encre)] sm:mb-5">
+                {insecables(formation.reponse)}
+              </p>
+              <LecteurVideo
+                id={video.id}
+                titre={video.titre}
+                secondes={video.secondes}
+                affiche={video.affiche}
+                afficheAlt={video.titre}
+                couleur={video.couleur}
+                natif
+                carre
+                pilotable
+              />
+            </AccordionContent>
+          </AccordionItem>
+        ) : null}
 
         {questions.map(({ id, question, secondes }) => (
           <AccordionItem key={id} value={id} className={ENCADRE}>

@@ -40,7 +40,7 @@ export function EntretienEnAvant() {
       >
         {insecables(titre)}
       </h2>
-      <div className="mt-6 border border-[#cdcdcd] sm:mt-8">
+      <div className="mt-6 border border-[var(--genesis-bord,#cdcdcd)] sm:mt-8">
         <LecteurVideo
           id={entretien.id}
           titre={`Entretien avec ${entretien.nom}`}

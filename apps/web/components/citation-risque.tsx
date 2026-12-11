@@ -48,7 +48,7 @@ export function CitationRisque() {
       aria-label={`Citation de ${auteur}`}
       className="mx-auto max-w-[960px] px-5 pt-8 sm:px-8 sm:pt-10"
     >
-      <div className="border border-[#cdcdcd] bg-white px-5 py-7 sm:px-10 sm:py-10">
+      <div className="rounded-[25px] border border-[var(--genesis-bord,#cdcdcd)] bg-[var(--genesis-carte,#fff)] px-5 py-7 sm:px-10 sm:py-10">
         {/* La photo à gauche de la citation, le nom sous la citation, puis
             le texte sur toute la largeur de l'encadré (Rémy). */}
         <figure className="flex items-center gap-4 sm:gap-7">
