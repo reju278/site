@@ -18,7 +18,7 @@ import { messageRemy } from "@/contenu/site";
 export const identiteAppel = {
   titrePage: "Réserve ton appel",
   description:
-    "Choisis le créneau qui te convient pour un appel de 45 minutes avec l'équipe Funnels Club, et réponds à quelques questions pour le préparer.",
+    "Choisis le créneau qui te convient pour un appel de 30 minutes avec l'équipe Funnels Club, et réponds à quelques questions pour le préparer.",
 } as const;
 
 export const reservationAppel = {

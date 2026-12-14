@@ -1,5 +1,6 @@
-import { BlocReservation } from "@/components/bloc-reservation";
-import { identiteAppel } from "@/contenu/appel";
+import { FormulaireCalendly } from "@/components/formulaire-calendly";
+import { identiteAppel, reservationAppel } from "@/contenu/appel";
+import { appelCourseModele } from "@/contenu/course-modele";
 
 import type { Metadata } from "next";
 import { scriptContactLien } from "@/lib/contact-lien";
@@ -9,14 +10,17 @@ import { avecReglages } from "@/lib/reglages-seo";
 /**
  * La page de réservation d'appel, servie sur `go.funnels.club/appel`.
  *
- * **Notre propre réservation, sur fond neutre** (issue #7), sur décision de
- * Rémy : la marque, le titre, le sous-titre et la photo du hero de
- * `/preparation` sont partis, pour qu'elle ressemble à `/video-vsl`, d'où
- * l'on arrive. Le rendez-vous part à Calendly par son API, **et seulement
- * par elle** : le formulaire de Calendly intégré a été retiré, sur décision
- * de Rémy, y compris comme repli. Le pied de page, avec les mentions du site, est dans le
- * gabarit. Le message de Rémy et la galerie des entretiens vivent sur
- * `/thanks`.
+ * **Le formulaire Calendly de `/inscription/appel`**, sur demande de Rémy le
+ * 14 décembre 2026 : « Candidature Funnels Club (P) »
+ * (`appelCourseModele.calendlyP`, 30 min), avec les mêmes réglages
+ * (préremplissage, hauteur, téléphone en `a1`). Il remplace notre
+ * réservation par l'API de Calendly (`BlocReservation`, sur l'événement de
+ * 45 min), que garde `/appel-relance-newsletter`.
+ *
+ * **Le formulaire seul, sans les compteurs de P** : la page n'est pas une
+ * étape de son tunnel et ne pose pas son cookie (`MarqueTunnelAppel`). Mais
+ * une réservation part sur l'événement de P, et Calendly la renvoie sur la
+ * confirmation de P, qui la compte sous P.
  */
 
 const metadonnees: Metadata = {
@@ -32,24 +36,30 @@ const metadonnees: Metadata = {
 
 export default function Appel() {
   return (
-    <main
-      id="reservation"
-      /* **Sur fond neutre**, sur demande de Rémy, comme `/video-vsl` : ni
-         marque en haut, ni photo de fond. */
-      className="px-5 pt-8 sm:pt-12"
-    >
-      {/* **Le relevé du lien d'e-mail**, en HTML brut et en tête de page : il
-          retire le prénom et l'e-mail de l'adresse pendant la lecture du
-          HTML, avant Google Tag Manager, et le formulaire les retrouve au
-          montage. Voir `lib/contact-lien.ts`. */}
+    <main id="reservation">
+      {/* **Le relevé du lien d'e-mail**, en HTML brut et avant le formulaire :
+          Calendly lit le contact pendant la lecture du HTML, il doit donc y
+          être rangé avant. Prénom, nom, e-mail et téléphone sortent de
+          l'adresse ; `he` et `el` y restent pour Hyros. Voir
+          `lib/contact-lien.ts`. */}
       <div
         hidden
         dangerouslySetInnerHTML={{
           __html: `<script>${scriptContactLien}</script>`,
         }}
       />
-      {/* Notre réservation, sur demande de Rémy (issue #7). */}
-      <BlocReservation />
+      {/* Le formulaire d'abord, sans bannière ni logo ni titre, comme sur
+          `/inscription/appel`. */}
+      <div className="mx-auto max-w-[72rem] px-5 pt-6 sm:px-8 sm:pt-10">
+        <FormulaireCalendly
+          url={appelCourseModele.calendlyP}
+          titre={appelCourseModele.titreFormulaire}
+          hauteurMin={reservationAppel.hauteurMin}
+          telephone={appelCourseModele.questionTelephone}
+          reponsesVsl={false}
+          clair
+        />
+      </div>
     </main>
   );
 }

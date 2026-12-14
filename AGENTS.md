@@ -2020,12 +2020,14 @@ garantie.
 
 Depuis le 1er décembre 2026 (Rémy), toute page d'appel réserve sur
 « Candidature Funnels Club », 45 minutes (`appel-decouverte-v-clone`),
-**remplacé et non doublé** : `/appel` et `/appel-relance-newsletter`
+**remplacé et non doublé** : `/appel-relance-newsletter`
 (`reservationYt`, qui réserve par l'API), `/reservation` (Genesis) et les
 deux prises d'appel de N (`appelCourseModele`). Les textes qui annonçaient
 « 30 minutes » disent 45. Ses questions sont celles de l'ancien
 `appel-decouverte-l-clone`, dans le même ordre ; ses choix portent des
 espaces en trop chez Calendly, recopiés tels quels dans `reservationYt`.
+**`/appel` a quitté cette règle le 14 décembre 2026** (Rémy) : il prend le
+formulaire de `/inscription/appel`, voir plus bas.
 Le formulaire de `/appel` reprend aussi le téléphone d'un lien d'e-mail
 (`telephone=`, relevé par `lib/contact-lien.ts`) : le pays par son indicatif,
 le champ par le reste. Le lien complet, pour ClickFunnels :
@@ -2067,9 +2069,18 @@ correction faite sur l'un de ces blocs vaut donc pour les deux pages, et
 c'est voulu. Les trois mesures de la vidéo, en revanche, sont recopiées dans
 les deux gabarits : le jour où l'une change, elle change aux deux.
 
-**`/appel` est notre propre réservation, sur fond neutre** (issue #7),
-servie sur `go.funnels.club/appel` : ni marque ni photo, comme `/video-vsl`,
-dont le bouton y mène dans un nouvel onglet. Deux étapes : le jour et
+**`/appel` est le formulaire Calendly de `/inscription/appel`** depuis le
+14 décembre 2026, sur demande de Rémy : « Candidature Funnels Club (P) »
+(`appel-decouverte-l-clone`, 30 min, `appelCourseModele.calendlyP`), intégré
+et prérempli comme sur la page de P (`FormulaireCalendly`), sur fond neutre.
+La page ne compte pas dans le tunnel de P et ne pose pas son cookie, mais une
+réservation part sur l'événement de P : Calendly la renvoie sur la
+confirmation de P, qui la compte sous P. Les textes qui y mènent disent
+30 minutes.
+
+**Avant, `/appel` était notre propre réservation** (issue #7), ce que reste
+`/appel-relance-newsletter` : ni marque ni photo, comme `/video-vsl`,
+dont le bouton mène à `/appel` dans un nouvel onglet. Deux étapes : le jour et
 l'heure, lus en direct chez Calendly, puis les coordonnées (prénom et e-mail
 repris de l'inscription de `/course`) et les questions de l'événement.
 **Le rendez-vous part à Calendly par son API**, côté serveur
